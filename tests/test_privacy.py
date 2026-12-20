@@ -1,0 +1,151 @@
+"""Unit tests for privacy guards, private path isolation and config hygiene."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from aes.config import (
+    default_seed,
+    get_paths,
+    load_audit_config,
+    load_data_manifest,
+    load_protocol,
+)
+from aes.data.privacy import (
+    PUBLIC_FORBIDDEN_KEYS,
+    PrivacyViolationError,
+    assert_public_payload_safe,
+    private_output_path,
+    public_output_path,
+    write_private_json,
+    write_public_json,
+    write_public_text,
+)
+from aes.serialization import to_jsonable
+from aes.logging_utils import configure_logging
+
+
+def test_public_payload_guard_rejects_every_forbidden_key() -> None:
+    for key in sorted(PUBLIC_FORBIDDEN_KEYS):
+        with pytest.raises(PrivacyViolationError):
+            assert_public_payload_safe({key: "value"})
+        with pytest.raises(PrivacyViolationError):
+            assert_public_payload_safe({"nested": [{"deep": {key: 1}}]})
+    # Aggregate count-style keys are intentionally allowed.
+    assert_public_payload_safe(
+        {
+            "flag_1_positive_n": 1,
+            "flag_2_positive_n": 2,
+            "both_flags_positive_n": 0,
+            "rater_1_unique_n": 23,
+            "text_correspondence": {"exact_n": 78},
+        }
+    )
+
+
+def test_public_and_private_json_writers(tmp_path: Path) -> None:
+    public_path = write_public_json(tmp_path / "public.json", {"rows": 5})
+    assert json.loads(public_path.read_text(encoding="utf-8")) == {"rows": 5}
+    with pytest.raises(PrivacyViolationError):
+        write_public_json(tmp_path / "bad.json", {"records": [{"full_text": "secret"}]})
+    private_path = write_private_json(
+        tmp_path / "private" / "ledger.json", {"records": [{"essay_id": "D1"}]}
+    )
+    assert json.loads(private_path.read_text(encoding="utf-8"))["records"][0]["essay_id"] == "D1"
+    report_path = write_public_text(tmp_path / "report.md", "# Aggregate\n")
+    assert report_path.read_text(encoding="utf-8") == "# Aggregate\n"
+
+
+def test_private_and_public_path_containment(tmp_path: Path) -> None:
+    paths = get_paths(root=tmp_path, results_dir=tmp_path / "results")
+    private_path = private_output_path(paths, "audit", "ledger.json")
+    assert private_path == tmp_path / "results" / "private" / "audit" / "ledger.json"
+    with pytest.raises(PrivacyViolationError):
+        private_output_path(paths, "..", "public.json")
+    with pytest.raises(PrivacyViolationError):
+        public_output_path(paths, "private", "leak.json")
+    with pytest.raises(PrivacyViolationError):
+        public_output_path(paths, "raw", "leak.json")
+    assert public_output_path(paths, "audit", "summary.json") == (
+        tmp_path / "results" / "audit" / "summary.json"
+    )
+    assert paths.results_private == (tmp_path / "results" / "private").resolve()
+
+
+def test_environment_overrides_and_relative_defaults(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = tmp_path / "repo"
+    corpus = tmp_path / "corpus"
+    results = tmp_path / "results"
+    manifests = tmp_path / "manifests"
+    monkeypatch.setenv("AES_PROJECT_ROOT", str(root))
+    monkeypatch.setenv("AES_CORPUS_DIR", str(corpus))
+    monkeypatch.setenv("AES_RESULTS_DIR", str(results))
+    monkeypatch.setenv("AES_MANIFESTS_DIR", str(manifests))
+    paths = get_paths()
+    assert paths.root == root.resolve()
+    assert paths.corpus_dir == corpus.resolve()
+    assert paths.results_dir == results.resolve()
+    assert paths.manifests_dir == manifests.resolve()
+    assert paths.manifests_private == (manifests / "private").resolve()
+    assert paths.data_manifest == (root / "config" / "data_manifest.json").resolve()
+
+
+def test_repository_configs_are_loadable_and_consistent() -> None:
+    manifest = load_data_manifest()
+    audit = load_audit_config()
+    protocol = load_protocol()
+    assert manifest["criteria"] == protocol["criteria_order"]
+    assert manifest["score_grid"] == protocol["score_grid"]
+    assert manifest["official_counts"] == {
+        "development": 3911,
+        "test": 2571,
+        "total": 6482,
+    }
+    assert protocol["held_out_execution_authorized"] is False
+    assert audit["normalization"]["method"] == "lower_whitespace_collapse"
+    assert audit["near_duplicates"]["word_ngram_size"] == 5
+    assert audit["near_duplicates"]["jaccard_threshold"] == 0.5
+    assert audit["near_duplicates"]["candidate_action"] == "flag_for_review_never_delete"
+    assert audit["preliminary_eligibility"]["quarantine_reasons"] == [
+        "privacy_flag_positive",
+        "missing_raw_link",
+        "duplicate_raw_identifier",
+        "invalid_or_missing_raw_rating",
+    ]
+    assert default_seed() == protocol["split"]["seed"] == 42
+
+
+def test_to_jsonable_handles_numpy_pandas_containers() -> None:
+    import numpy as np
+    import pandas as pd
+
+    payload = {
+        "int": np.int64(3),
+        "float": np.float64(1.5),
+        "nan": np.float64("nan"),
+        "bool": np.bool_(True),
+        "na": pd.NA,
+        "nat": pd.NaT,
+        "nested": [np.int64(1), {"x": np.float64(2.0)}],
+    }
+    result = to_jsonable(payload)
+    assert result == {
+        "int": 3,
+        "float": 1.5,
+        "nan": None,
+        "bool": True,
+        "na": None,
+        "nat": None,
+        "nested": [1, {"x": 2.0}],
+    }
+    json.dumps(result)
+
+
+def test_configure_logging_returns_logger() -> None:
+    logger = configure_logging()
+    assert logger.name == "aes"
