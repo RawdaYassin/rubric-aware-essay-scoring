@@ -1,11 +1,11 @@
 # 09 — Implementation plan and acceptance gates
 
 ## Current boundary
-This repository contains research planning, verified descriptive CSV audit and initial registration only. No model dependencies, inference functions or experimental results yet. Each next task should be verified independently; avoid claiming tests ran when only specifications exist.
+This repository contains research planning, initial registration and the validated T01 data infrastructure (loader, quality/leakage audit, descriptive EDA, human-rater linkage/privacy audit, deterministic sampling utilities, synthetic unit tests and local-corpus integration tests). See [T01 Data Infrastructure](implementation/T01_Data_Infrastructure.md) for verified outputs, commands and limitations. No model dependencies, inference functions, model scoring or experimental results exist yet. Each next task should be verified independently; avoid claiming tests ran when only specifications exist.
 
 | Sequence | Engineering task | Required acceptance evidence |
 |---:|---|---|
-| 1 | Data loader/audit and privacy gate | Hashes match source, columns/grid verified, split intact; no labels in scorer input; near-duplicate/eligibility rules and restricted raw data |
+| 1 | Data loader/audit and privacy gate | **T01 implemented and validated locally (20 Dec 2026)** — hashes match source, columns/grid verified, split intact; no labels in scorer input; near-duplicate screening and preliminary eligibility rules implemented with restricted raw data. Final eligibility/exclusion rules and privacy/licensing clearance remain held-out freeze gates (docs/11). |
 | 2 | Canonical rubric JSON + arm generator | Exactly six×five official cells; verify against DOCX; same names/order/grid; all blocks once; no fixed points; prompt/hash diff test; no unauthorized redistribution |
 | 3 | Scorer core and result schema | Six analytic scores, confidence, justification and quotes; mock response unit tests incl. invalid grid, missing fields, malformed JSON, hallucinated quote, unicode/newline; separate score/evidence failures |
 | 4 | Inference adapters and runner | Fixed config, retry and resume tests, logs, no API spend, same sample/order across conditions, no test label access, private raw output; backend availability recorded |
@@ -20,19 +20,19 @@ This repository contains research planning, verified descriptive CSV audit and i
 
 ## Proposed repository layout after implementation
 ```
-docs/                   # protocol and decision history
-config/                 # final model/prompt/analysis settings
-src/aes/                # data, rubrics, prompts, scorer, inference, statistics
-tests/                  # unit/integration/reproducibility tests
-scripts/                # audit, benchmark, freeze, run, analyze
-notebooks/              # Kaggle/Colab thin execution notebooks calling shared code
-manifests/              # privacy-safe versions/hash records
-results/                # permitted predictions/aggregates/figures
-demo/                   # live minimal UI/CLI
+docs/                   # protocol, decision history and implementation/T01_Data_Infrastructure.md
+config/                 # verified data manifest, audit parameters and future model/prompt/analysis settings
+src/aes/                # data (implemented); rubrics, prompts, scorer, inference, statistics (planned)
+tests/                  # synthetic unit tests + local-corpus integration tests (implemented for T01)
+scripts/                # validate/audit/eda/linkage (implemented); benchmark, freeze, run, analyze (planned)
+notebooks/              # Kaggle/Colab thin execution notebooks calling shared code (planned)
+manifests/              # public README; private Git-ignored manifests (none frozen)
+results/                # public audit/EDA/linkage aggregates (T01); predictions/figures (planned)
+demo/                   # live minimal UI/CLI (planned)
 Makefile
 requirements.lock
 ```
-Do not commit raw data, secrets, raw outputs or model files. Notebooks must share the same code/config, not duplicate experimental logic.
+Do not commit raw data, secrets, raw outputs or model files. `ELLIPSE-Corpus/`, `*.csv`, `results/private/`, `results/raw/` and `manifests/private/` are Git-ignored. Notebooks must share the same code/config, not duplicate experimental logic.
 
 ## Resource/time priorities
 Time budget in the brief is approximately 20–25 hours over one week. Remaining deadline is 22 Dec, 23:59 Cairo. Prioritize a complete, interpretable paired primary experiment and live demo rather than maximizing model count. Experimental model execution may run unattended within provider limits, while the candidate completes analysis/report code; do not claim feasibility before measured throughput. If necessary, omit optional models, extra diagnostics or primary expansion by pre-test amendment. Never relax held-out separation, the three required arms, evidence output, core analysis, or declaration merely to finish more models.

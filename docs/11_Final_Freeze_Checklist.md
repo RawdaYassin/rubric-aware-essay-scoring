@@ -36,13 +36,15 @@
 
 **Decision gate:** the project is ready to start implementation of the pre-experiment infrastructure. It is not yet ready for held-out scoring. Remaining runtime/data checks are planned feasibility gates, not new research questions.
 
+**T01 status (20 December 2026):** T01 data infrastructure is implemented and validated locally (loader/hash/schema/grid/split validation, quality/leakage audit, descriptive EDA, human-rater linkage/privacy audit, deterministic sampling/manifest utilities, synthetic unit tests and local-corpus integration tests). No box above is newly checked by T01: cloud/hosted processing and privacy/licensing review, scorer/rubric/pilot/simulation work, final eligibility/exclusion rules, human reliability rule and held-out manifest freeze remain open. See [T01 Data Infrastructure](implementation/T01_Data_Infrastructure.md).
+
 ## Challenge compliance mapping
 | Brief requirement | Where documented | Execution status |
 |---|---|---|
 | 1 Literature/gap | 01–02 | Synthesis complete |
 | 2 Pre-register | 03, amendments, initial local Git commit | Initial drafted; candidate review and final amendment pending |
 | 3 Design and split | 04–05, 07 | Design specified; sample/feasibility freeze pending |
-| 4 Scorer | 06 | Specification only |
+| 4 Scorer | 06 | Specification only (T01 data loader/audit/sampling utilities implemented; no scorer/inference yet) |
 | 5 Analysis | 07 | Plan only |
 | 6 Errors/evidence | 08 | Plan only |
 | 7 Interpretation | 02, 07–08 | Prespecified rules; results pending |
