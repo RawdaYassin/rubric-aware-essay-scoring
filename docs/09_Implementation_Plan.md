@@ -1,12 +1,12 @@
 # 09 — Implementation plan and acceptance gates
 
 ## Current boundary
-This repository contains research planning, initial registration and the validated T01 data infrastructure (loader, quality/leakage audit, descriptive EDA, human-rater linkage/privacy audit, deterministic sampling utilities, synthetic unit tests and local-corpus integration tests). See [T01 Data Infrastructure](implementation/T01_Data_Infrastructure.md) for verified outputs, commands and limitations. No model dependencies, inference functions, model scoring or experimental results exist yet. Each next task should be verified independently; avoid claiming tests ran when only specifications exist.
+This repository contains research planning, initial registration and the validated T01/T02 implementation (data loader/hardening, quality/leakage audit, descriptive EDA, human-rater linkage/privacy audit, deterministic sampling utilities, official rubric extraction, controlled rubric conditions, shared response contract and deterministic prompt builder, synthetic unit tests and local-corpus integration tests). See [T01 Data Infrastructure](implementation/T01_Data_Infrastructure.md) and [T02 Rubric and Prompt Generation](implementation/T02_Rubric_and_Prompt_Generation.md) for verified outputs, commands and limitations. No model dependencies, inference functions, response parser, model scoring or experimental results exist yet. Each next task should be verified independently; avoid claiming tests ran when only specifications exist.
 
 | Sequence | Engineering task | Required acceptance evidence |
 |---:|---|---|
 | 1 | Data loader/audit and privacy gate | **T01 implemented and validated locally (20 Dec 2026)** — hashes match source, columns/grid verified, split intact; no labels in scorer input; near-duplicate screening and preliminary eligibility rules implemented with restricted raw data. Final eligibility/exclusion rules and privacy/licensing clearance remain held-out freeze gates (docs/11). |
-| 2 | Canonical rubric JSON + arm generator | Exactly six×five official cells; verify against DOCX; same names/order/grid; all blocks once; no fixed points; prompt/hash diff test; no unauthorized redistribution |
+| 2 | Canonical rubric JSON + arm generator | **T02 implemented and validated locally (20 Dec 2026)** — exactly six×five official cells extracted and re-verified against DOCX (`SHA-256 0c0ac5...`); deterministic full/names/shuffled payloads with fixed preregistered mapping, same names/order/grid, whole blocks once, no fixed points, 18 integrity checks, exact shared templates/contract and prompt parity tests passing; descriptor-bearing outputs remain Git-ignored pending licensing/freeze |
 | 3 | Scorer core and result schema | Six analytic scores, confidence, justification and quotes; mock response unit tests incl. invalid grid, missing fields, malformed JSON, hallucinated quote, unicode/newline; separate score/evidence failures |
 | 4 | Inference adapters and runner | Fixed config, retry and resume tests, logs, no API spend, same sample/order across conditions, no test label access, private raw output; backend availability recorded |
 | 5 | Synthetic benchmark | Timing, memory, token, batch, schema and checkpoint measurements; actual model revisions and configuration |
@@ -20,11 +20,11 @@ This repository contains research planning, initial registration and the validat
 
 ## Proposed repository layout after implementation
 ```
-docs/                   # protocol, decision history and implementation/T01_Data_Infrastructure.md
-config/                 # verified data manifest, audit parameters and future model/prompt/analysis settings
-src/aes/                # data (implemented); rubrics, prompts, scorer, inference, statistics (planned)
-tests/                  # synthetic unit tests + local-corpus integration tests (implemented for T01)
-scripts/                # validate/audit/eda/linkage (implemented); benchmark, freeze, run, analyze (planned)
+docs/                   # protocol, decision history, implementation/T01_Data_Infrastructure.md and T02_Rubric_and_Prompt_Generation.md
+config/                 # verified data/rubric manifest and parameters; future model/prompt/analysis settings
+src/aes/                # data/rubrics/prompts (implemented); scorer, inference, statistics (planned)
+tests/                  # synthetic unit tests + local-corpus integration tests (implemented through T02)
+scripts/                # validate/audit/eda/linkage/rubric extraction+conditions (implemented); benchmark, freeze, run, analyze (planned)
 notebooks/              # Kaggle/Colab thin execution notebooks calling shared code (planned)
 manifests/              # public README; private Git-ignored manifests (none frozen)
 results/                # public audit/EDA/linkage aggregates (T01); predictions/figures (planned)

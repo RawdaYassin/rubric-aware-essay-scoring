@@ -38,13 +38,15 @@
 
 **T01 status (20 December 2026):** T01 data infrastructure is implemented and validated locally (loader/hash/schema/grid/split validation, quality/leakage audit, descriptive EDA, human-rater linkage/privacy audit, deterministic sampling/manifest utilities, synthetic unit tests and local-corpus integration tests). No box above is newly checked by T01: cloud/hosted processing and privacy/licensing review, scorer/rubric/pilot/simulation work, final eligibility/exclusion rules, human reliability rule and held-out manifest freeze remain open. See [T01 Data Infrastructure](implementation/T01_Data_Infrastructure.md).
 
+**T02 status (20 December 2026):** T02 rubric extraction, condition generation and prompt builder are implemented and validated locally: source DOCX hash verified, 30/30 descriptors extracted and re-verified, deterministic full/names/shuffled payloads and 18 integrity checks passing, exact shared templates/response contract and backend-independent builder tested, and T01 dev-only loader/path containment hardened. Canonical descriptor JSON and descriptor-bearing payloads remain Git-ignored `results/private/rubric/` because licensing is unresolved; public provenance/integrity hashes are provisional pending final freeze. No box above is newly checked by T02: response parser/validator, mock scorer, inference runner, privacy/license clearance, development-only feasibility/token policy, final prompt/rubric/schema freeze, eligibility/human-linkage rules, sample/manifest freeze and dated final amendment remain open. No model scoring, pilot or held-out inference has run. See [T02 Rubric and Prompt Generation](implementation/T02_Rubric_and_Prompt_Generation.md).
+
 ## Challenge compliance mapping
 | Brief requirement | Where documented | Execution status |
 |---|---|---|
 | 1 Literature/gap | 01–02 | Synthesis complete |
 | 2 Pre-register | 03, amendments, initial local Git commit | Initial drafted; candidate review and final amendment pending |
 | 3 Design and split | 04–05, 07 | Design specified; sample/feasibility freeze pending |
-| 4 Scorer | 06 | Specification only (T01 data loader/audit/sampling utilities implemented; no scorer/inference yet) |
+| 4 Scorer | 06 | Specification only (T01 data loader/audit/sampling utilities; T02 rubric extraction, controlled conditions, response contract and prompt builder implemented; no response parser, scorer or inference yet) |
 | 5 Analysis | 07 | Plan only |
 | 6 Errors/evidence | 08 | Plan only |
 | 7 Interpretation | 02, 07–08 | Prespecified rules; results pending |

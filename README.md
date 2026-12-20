@@ -1,7 +1,7 @@
 # Rubric-aware automated essay scoring
 **Candidate:** Rawda Yassin Ali | **Challenge:** CIS-AI-MER-01, Nile University | **Protocol date:** 20 December 2026 (Cairo)
 
-**Status: initial pre-experiment protocol with T01 data infrastructure implemented and validated (20 December 2026). No model scoring, pilot, power simulation or held-out evaluation has been executed, and no held-out sample has been selected or frozen.** Dataset audit findings are descriptive checks, not model results. This is the research planning repository, not a completed submission. See the final-freeze checklist before any held-out scoring.
+**Status: initial pre-experiment protocol with T01 data infrastructure and T02 rubric extraction/prompt generation implemented and validated (20 December 2026). No model scoring, pilot, power simulation or held-out evaluation has been executed, and no held-out sample has been selected or frozen.** Dataset audit findings are descriptive checks, not model results. This is the research planning repository, not a completed submission. See the final-freeze checklist before any held-out scoring.
 
 ## Research objective
 Evaluate whether correctly aligned expert rubric descriptors improve zero-shot criterion-level scoring against human ratings on ELLIPSE. Compare full rubric, criterion names only, and semantically shuffled rubric on identical held-out essays within each model.
@@ -23,6 +23,7 @@ Evaluate whether correctly aligned expert rubric descriptors improve zero-shot c
 | [AI Declaration](docs/AI_Tools_Declaration.md) | Living disclosure, to be finalized before submission |
 | [Amendments](docs/Protocol_Amendments.md) | Transparent deviations and feasibility decisions |
 | [T01 Data Infrastructure](docs/implementation/T01_Data_Infrastructure.md) | Implemented loader, audit/EDA/linkage outputs, sampling utilities, tests and reproduction record |
+| [T02 Rubric and Prompt Generation](docs/implementation/T02_Rubric_and_Prompt_Generation.md) | Official rubric extraction, controlled conditions, shared response contract, prompt builder, hashes, tests and hardening |
 | [Protocol configuration](config/protocol.initial.json) | Machine-readable draft; not an executable scoring config |
 
 ## Data and licenses
@@ -32,6 +33,8 @@ Obtain ELLIPSE from https://github.com/scrosseye/ELLIPSE-Corpus. Use the officia
 The package is prepared with a local initial documentation commit. Inspect that commit and the documents, then preserve its history when moving to your own Git repository. No remote has been configured or pushed. The initial commit precedes all future model experiments in this workflow; the candidate must ensure no earlier scoring has occurred and record the actual timeline. Review and commit amendments before using test results. Do not rewrite history to imply earlier registration.
 
 T01 data infrastructure is implemented and tested: `make validate-data`, `make audit`, `make eda`, `make linkage`, `make data-pipeline`, `make test` (synthetic unit tests) and `make test-integration` (local ELLIPSE corpus). Public aggregate outputs are under `results/audit`, `results/eda` and `results/linkage`; restricted local ledgers stay in Git-ignored `results/private/`. No held-out manifest exists. See [T01 Data Infrastructure](docs/implementation/T01_Data_Infrastructure.md) for verified findings, decisions and limitations.
+
+T02 rubric extraction and prompt/condition infrastructure is implemented and tested: `make rubric` verifies the official DOCX against its documented SHA-256, extracts the 30 analytic descriptors and generates the deterministic full/names/shuffled conditions with integrity checks. Public non-sensitive hashes/counts/provenance are under `results/rubric/`; descriptor-bearing canonical JSON and condition payloads stay in Git-ignored `results/private/rubric/`. Prompt templates, shared response contract and builder are covered by synthetic unit and local-corpus integration tests; no response parser, scorer or inference runner exists yet and no model was called. See [T02 Rubric and Prompt Generation](docs/implementation/T02_Rubric_and_Prompt_Generation.md) for hashes, controls and limitations.
 
 The intended commands `make reproduce`, `make experiment`, `make demo` are **planned interfaces**, not implemented. Data/plotting/test dependencies are installed in the local `.venv`; no model/inference dependencies were installed, no model was loaded and no LLM inference has been run.
 
