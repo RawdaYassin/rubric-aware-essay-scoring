@@ -1,0 +1,229 @@
+{
+  "all_checks_passed": true,
+  "canonical_rubric_json_sha256": "889e17b7d8710d4b96f82169c719ef87bf7a12108656d780dafc9cd6c9cd977b",
+  "checks": {
+    "all_conditions_same_criterion_names": true,
+    "criterion_order_identical": true,
+    "full_descriptor_count_is_30": true,
+    "full_matches_canonical_descriptors": true,
+    "full_shuffled_same_descriptor_inventory": true,
+    "full_shuffled_same_descriptor_level_associations": true,
+    "generation_is_deterministic": true,
+    "names_contains_no_descriptors": true,
+    "names_descriptor_count_is_zero": true,
+    "no_holistic_scoring_criterion": true,
+    "payloads_match_deterministic_regeneration": true,
+    "score_grid_identical": true,
+    "shuffled_descriptor_count_is_30": true,
+    "shuffled_mapping_has_no_fixed_points": true,
+    "shuffled_mapping_is_bijection": true,
+    "shuffled_mapping_matches_preregistered_protocol": true,
+    "shuffled_no_criterion_retains_own_block": true,
+    "shuffled_uses_exact_mapped_source_blocks": true
+  },
+  "condition_payload_sha256": {
+    "full": "9d5344bebdbd6a0caf3ed53a6a3e0f7e01680b885b554911d1b5f8eec432f2d1",
+    "names": "55099b61ce9ad0236022e84d00e5efd0d661f02c3b9b79eff75c1af0602f46e8",
+    "shuffled": "021a3241bcaba8c02cf0ec345c0b7285408cf6acd6fac29a6b548a5456ee26d9"
+  },
+  "condition_structures": {
+    "full": {
+      "criterion_count": 6,
+      "criterion_entry_key_sets": [
+        [
+          "descriptors",
+          "name"
+        ]
+      ],
+      "descriptor_count": 30,
+      "descriptor_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "descriptors_per_criterion": {
+        "Cohesion": 5,
+        "Conventions": 5,
+        "Grammar": 5,
+        "Phraseology": 5,
+        "Syntax": 5,
+        "Vocabulary": 5
+      },
+      "payload_sha256": "9d5344bebdbd6a0caf3ed53a6a3e0f7e01680b885b554911d1b5f8eec432f2d1",
+      "top_level_keys": [
+        "criteria",
+        "schema_version",
+        "score_grid"
+      ]
+    },
+    "names": {
+      "criterion_count": 6,
+      "criterion_entry_key_sets": [
+        [
+          "name"
+        ]
+      ],
+      "descriptor_count": 0,
+      "descriptor_levels": [],
+      "descriptors_per_criterion": {
+        "Cohesion": 0,
+        "Conventions": 0,
+        "Grammar": 0,
+        "Phraseology": 0,
+        "Syntax": 0,
+        "Vocabulary": 0
+      },
+      "payload_sha256": "55099b61ce9ad0236022e84d00e5efd0d661f02c3b9b79eff75c1af0602f46e8",
+      "top_level_keys": [
+        "criteria",
+        "schema_version",
+        "score_grid"
+      ]
+    },
+    "shuffled": {
+      "criterion_count": 6,
+      "criterion_entry_key_sets": [
+        [
+          "descriptors",
+          "name"
+        ]
+      ],
+      "descriptor_count": 30,
+      "descriptor_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "descriptors_per_criterion": {
+        "Cohesion": 5,
+        "Conventions": 5,
+        "Grammar": 5,
+        "Phraseology": 5,
+        "Syntax": 5,
+        "Vocabulary": 5
+      },
+      "payload_sha256": "021a3241bcaba8c02cf0ec345c0b7285408cf6acd6fac29a6b548a5456ee26d9",
+      "top_level_keys": [
+        "criteria",
+        "schema_version",
+        "score_grid"
+      ]
+    }
+  },
+  "criteria_order": [
+    "Cohesion",
+    "Syntax",
+    "Vocabulary",
+    "Phraseology",
+    "Grammar",
+    "Conventions"
+  ],
+  "descriptor_counts": {
+    "canonical": 30,
+    "full": 30,
+    "names": 0,
+    "shuffled": 30
+  },
+  "extraction_provenance": {
+    "allowed_scores": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0
+    ],
+    "canonical_rubric_json_sha256": "889e17b7d8710d4b96f82169c719ef87bf7a12108656d780dafc9cd6c9cd977b",
+    "criteria_order": [
+      "Cohesion",
+      "Syntax",
+      "Vocabulary",
+      "Phraseology",
+      "Grammar",
+      "Conventions"
+    ],
+    "descriptor_counts": {
+      "extracted": 30,
+      "per_criterion": {
+        "Cohesion": 5,
+        "Conventions": 5,
+        "Grammar": 5,
+        "Phraseology": 5,
+        "Syntax": 5,
+        "Vocabulary": 5
+      },
+      "total": 30,
+      "verified_against_source": 30
+    },
+    "layout": {
+      "analytic_criteria_columns": 6,
+      "descriptor_rows": 5,
+      "excluded_overall_cells": 5,
+      "excluded_sections": [
+        "holistic/analytic group header row",
+        "Overall holistic column",
+        "supplementary glossary and key terms outside the rubric table"
+      ],
+      "ignored_non_table_paragraphs": 14,
+      "table_columns": 8,
+      "table_count": 1,
+      "table_rows": 7
+    },
+    "normalization": {
+      "content_edits": "none",
+      "notes": "Source wording, typos, punctuation, capitalization and embedded criterion terms are preserved; no spelling or grammar corrections.",
+      "paragraph_join": "single_ascii_space",
+      "scope": "descriptor_cell_text_only",
+      "whitespace": "collapse_whitespace_runs_to_single_ascii_space_and_strip_ends"
+    },
+    "schema_version": "aes.rubric_extraction_provenance.v1",
+    "score_levels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "source": {
+      "documented_sha256": "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc",
+      "filename": "ELL_Rubrics.docx",
+      "hash_matches_documented": true,
+      "sha256": "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc"
+    }
+  },
+  "schema_version": "aes.rubric_integrity_report.v1",
+  "score_grid": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+  ],
+  "shuffle_mapping_display_to_source": {
+    "Cohesion": "Vocabulary",
+    "Conventions": "Grammar",
+    "Grammar": "Syntax",
+    "Phraseology": "Conventions",
+    "Syntax": "Cohesion",
+    "Vocabulary": "Phraseology"
+  },
+  "source": {
+    "filename": "ELL_Rubrics.docx",
+    "sha256": "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc"
+  },
+  "tokenization": {
+    "note": "No token-count parity is claimed. Token counts depend on the actual model tokenizer and must be measured in T04.",
+    "status": "not_assessed"
+  }
+}
