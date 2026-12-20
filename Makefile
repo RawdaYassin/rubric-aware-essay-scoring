@@ -2,7 +2,7 @@ PYTHON ?= .venv/bin/python
 PYTEST ?= .venv/bin/pytest
 PYTHONPATH := src
 
-.PHONY: help install test test-integration validate-data audit eda linkage data-pipeline test-all
+.PHONY: help install test test-integration validate-data audit eda linkage data-pipeline rubric-extract rubric-conditions rubric test-all
 
 help:
 	@echo "Available targets:"
@@ -14,6 +14,9 @@ help:
 	@echo "  eda              Run descriptive exploratory data analysis"
 	@echo "  linkage          Run human-rater linkage and privacy eligibility audit"
 	@echo "  data-pipeline    Validate data and run audit, EDA and linkage audit"
+	@echo "  rubric-extract   Extract official rubric DOCX to private JSON and public provenance"
+	@echo "  rubric-conditions Generate controlled conditions and public integrity report"
+	@echo "  rubric           Run rubric extraction and condition generation"
 	@echo "  test-all         Run unit and integration tests"
 
 install:
@@ -44,5 +47,13 @@ data-pipeline:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_audit.py
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_eda.py
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_linkage_audit.py
+
+rubric-extract:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_rubric_extraction.py
+
+rubric-conditions:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_rubric_conditions.py
+
+rubric: rubric-extract rubric-conditions
 
 test-all: test test-integration

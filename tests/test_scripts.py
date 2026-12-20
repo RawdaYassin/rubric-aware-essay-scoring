@@ -129,3 +129,182 @@ def test_pipeline_scripts_generate_public_and_private_outputs(
         for essay_row in synthetic_corpus.dev_rows + synthetic_corpus.test_rows:
             assert essay_row["full_text"] not in content
             assert essay_row["text_id_kaggle"] not in content
+
+
+def _synthetic_rubric_config(tmp_path: Path, docx_path: Path) -> Path:
+    import hashlib
+
+    config = json.loads(
+        (REPO_ROOT / "config" / "rubric.json").read_text(encoding="utf-8")
+    )
+    config["source"]["documented_sha256"] = hashlib.sha256(
+        docx_path.read_bytes()
+    ).hexdigest()
+    config_path = tmp_path / "rubric_synthetic_config.json"
+    config_path.write_text(json.dumps(config, indent=2), encoding="utf-8")
+    return config_path
+
+
+def test_rubric_extraction_and_condition_scripts_run_end_to_end(
+    tmp_path: Path,
+) -> None:
+    from aes.canonical_json import canonical_json_sha256
+    from aes.rubrics.canonical import validate_canonical_rubric
+    from aes.rubrics.conditions import (
+        CONDITIONS,
+        generate_condition_payloads,
+        load_protocol_shuffle_mapping,
+    )
+    from rubric_docx import build_synthetic_rubric_docx
+
+    corpus_dir = tmp_path / "corpus"
+    docx_path = corpus_dir / "ELL_Rubrics.docx"
+    benchmark = build_synthetic_rubric_docx(docx_path)
+    rubric_config = _synthetic_rubric_config(tmp_path, docx_path)
+    results_dir = tmp_path / "results"
+
+    extraction_result = _run_script(
+        "run_rubric_extraction.py",
+        [
+            "--corpus-dir",
+            str(corpus_dir),
+            "--results-dir",
+            str(results_dir),
+            "--rubric-config",
+            str(rubric_config),
+        ],
+        tmp_path,
+    )
+    assert extraction_result.returncode == 0, extraction_result.stderr
+    assert "Verified source SHA-256 and 30/30 descriptor cells" in extraction_result.stderr
+
+    private_canonical = results_dir / "private" / "rubric" / "canonical_rubric.json"
+    public_provenance = results_dir / "rubric" / "extraction_provenance.json"
+    assert private_canonical.is_file() and public_provenance.is_file()
+    canonical_bytes = private_canonical.read_bytes()
+    assert not canonical_bytes.endswith(b"\n")
+    canonical = json.loads(canonical_bytes.decode("utf-8"))
+    validate_canonical_rubric(canonical)
+    for (criterion, level), descriptor in benchmark.items():
+        assert canonical["descriptors"][criterion][level] == descriptor
+
+    provenance_text = public_provenance.read_text(encoding="utf-8")
+    provenance = json.loads(provenance_text)
+    assert provenance["descriptor_counts"]["verified_against_source"] == 30
+    assert provenance["canonical_rubric_json_sha256"] == canonical_json_sha256(
+        canonical
+    )
+    for descriptor in benchmark.values():
+        assert descriptor not in provenance_text
+    for needle in ("SENTINEL", "MUST_NOT_APPEAR", "GLOSSARY"):
+        assert needle not in provenance_text
+
+    conditions_result = _run_script(
+        "run_rubric_conditions.py",
+        ["--results-dir", str(results_dir)],
+        tmp_path,
+    )
+    assert conditions_result.returncode == 0, conditions_result.stderr
+    assert "all checks passed=True" in conditions_result.stderr
+    public_report = results_dir / "rubric" / "integrity_report.json"
+    report_text = public_report.read_text(encoding="utf-8")
+    report = json.loads(report_text)
+    assert report["all_checks_passed"] is True
+    assert all(report["checks"].values())
+    assert report["descriptor_counts"] == {
+        "canonical": 30,
+        "full": 30,
+        "names": 0,
+        "shuffled": 30,
+    }
+    mapping = load_protocol_shuffle_mapping()
+    assert report["shuffle_mapping_display_to_source"] == mapping
+    assert report["template_and_contract_sha256"]["system_instruction_sha256"] == (
+        "eb0f5776671bfdb6ffa83d463519c6034d9181fb843ef783ee590833a62461bc"
+    )
+    assert report["extraction_provenance"] == provenance
+
+    generated = generate_condition_payloads(canonical, mapping=mapping)
+    for condition in CONDITIONS:
+        payload_path = (
+            results_dir / "private" / "rubric" / "conditions" / f"{condition}.json"
+        )
+        payload_bytes = payload_path.read_bytes()
+        assert not payload_bytes.endswith(b"\n")
+        assert payload_bytes == json.dumps(
+            generated[condition],
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        ).encode("utf-8")
+        assert report["condition_payload_sha256"][condition] == canonical_json_sha256(
+            generated[condition]
+        )
+        payload_text = payload_bytes.decode("utf-8")
+        if condition == "names":
+            assert "descriptors" not in payload_text
+        else:
+            assert '"descriptors"' in payload_text
+
+    for public_text in (provenance_text, report_text):
+        for descriptor in benchmark.values():
+            assert descriptor not in public_text
+        for forbidden in (
+            "SENTINEL",
+            "MUST_NOT_APPEAR",
+            "GLOSSARY",
+            "full_text",
+            "text_id_kaggle",
+        ):
+            assert forbidden not in public_text
+
+
+def test_rubric_extraction_script_fails_closed_on_hash_mismatch(
+    tmp_path: Path,
+) -> None:
+    from rubric_docx import build_synthetic_rubric_docx
+
+    corpus_dir = tmp_path / "corpus"
+    docx_path = corpus_dir / "ELL_Rubrics.docx"
+    build_synthetic_rubric_docx(docx_path)
+    config = json.loads(
+        (REPO_ROOT / "config" / "rubric.json").read_text(encoding="utf-8")
+    )
+    config["source"]["documented_sha256"] = "0" * 64
+    config_path = tmp_path / "wrong_hash_config.json"
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+    results_dir = tmp_path / "results"
+
+    result = _run_script(
+        "run_rubric_extraction.py",
+        [
+            "--corpus-dir",
+            str(corpus_dir),
+            "--results-dir",
+            str(results_dir),
+            "--rubric-config",
+            str(config_path),
+        ],
+        tmp_path,
+    )
+    assert result.returncode != 0
+    assert "RubricSourceHashError" in result.stderr
+    assert "SHA-256 mismatch" in result.stderr
+    assert not (results_dir / "private" / "rubric" / "canonical_rubric.json").exists()
+    assert not (results_dir / "rubric" / "extraction_provenance.json").exists()
+
+
+def test_rubric_conditions_script_requires_extracted_canonical_rubric(
+    tmp_path: Path,
+) -> None:
+    results_dir = tmp_path / "results"
+    result = _run_script(
+        "run_rubric_conditions.py",
+        ["--results-dir", str(results_dir)],
+        tmp_path,
+    )
+    assert result.returncode != 0
+    assert "Canonical rubric JSON not found" in result.stderr
+    assert not (results_dir / "rubric" / "integrity_report.json").exists()
+    assert not (results_dir / "private" / "rubric" / "conditions").exists()

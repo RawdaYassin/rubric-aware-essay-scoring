@@ -17,16 +17,31 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from aes.config import get_paths, load_audit_config, load_protocol
+from aes.canonical_json import canonical_json_sha256
+from aes.config import get_paths, load_audit_config, load_protocol, load_rubric_config
 from aes.data.eda import compute_eda, generate_eda
 from aes.data.linkage import audit_linkage, format_linkage_report
-from aes.data.loader import load_ellipse
+from aes.data.loader import load_development_only, load_ellipse
 from aes.data.privacy import PUBLIC_FORBIDDEN_KEYS
 from aes.data.quality import audit_quality, format_audit_report
 from aes.data.sampling import (
     add_proficiency_stratum,
     build_sample_manifest,
     verify_manifest,
+)
+from aes.prompts.templates import prompt_contract_hashes
+from aes.rubrics.canonical import SCORE_LEVEL_KEYS, validate_canonical_rubric
+from aes.rubrics.conditions import (
+    generate_condition_payloads,
+    load_protocol_shuffle_mapping,
+)
+from aes.rubrics.extraction import (
+    extract_rubric_from_docx,
+    extraction_provenance,
+)
+from aes.rubrics.integrity import (
+    build_integrity_report,
+    verify_condition_integrity,
 )
 from aes.data.schema import (
     CRITERIA,
@@ -37,6 +52,7 @@ from aes.data.schema import (
     REQUIRED_FINAL_COLUMNS,
     REQUIRED_RAW_COLUMNS,
     SCORE_GRID,
+    SCORER_INPUT_COLUMNS,
     TEXT_COLUMN,
     text_content_sha256,
 )
@@ -510,7 +526,12 @@ def test_sampling_utilities_on_development_only_and_no_frozen_held_out_manifest(
 
 @requires_corpus
 def test_committed_public_outputs_are_safe_and_private_outputs_ignored(real_dataset) -> None:
-    public_dirs = [PATHS.audit_output_dir, PATHS.eda_output_dir, PATHS.linkage_output_dir]
+    public_dirs = [
+        PATHS.audit_output_dir,
+        PATHS.eda_output_dir,
+        PATHS.linkage_output_dir,
+        PATHS.rubric_output_dir,
+    ]
     public_text_files = []
     for directory in public_dirs:
         assert directory.is_dir()
@@ -524,11 +545,118 @@ def test_committed_public_outputs_are_safe_and_private_outputs_ignored(real_data
             elif path.suffix == ".md":
                 _scan_public_payload_for_leaks(path.read_text(encoding="utf-8"), real_dataset)
                 public_text_files.append(path)
-    assert len(public_text_files) == 14
+    assert len(public_text_files) == 16
     assert (PATHS.audit_output_dir / "audit_report.md").is_file()
     assert (PATHS.eda_output_dir / "EDA_Report.md").is_file()
     assert (PATHS.linkage_output_dir / "linkage_report.md").is_file()
+    assert sorted(path.name for path in PATHS.rubric_output_dir.iterdir()) == [
+        "extraction_provenance.json",
+        "integrity_report.json",
+    ]
 
     gitignore = (PATHS.root / ".gitignore").read_text(encoding="utf-8")
     for ignored_path in ("/results/private/", "/manifests/private/", "ELLIPSE-Corpus/", "*.csv"):
         assert ignored_path in gitignore
+
+
+@requires_corpus
+def test_development_only_loader_on_real_data_is_split_isolated() -> None:
+    dataset = load_development_only(
+        corpus_dir=PATHS.corpus_dir, manifest_path=PATHS.data_manifest
+    )
+    assert len(dataset.development) == 3911
+    assert set(dataset.source_paths) == {"development"}
+    assert not hasattr(dataset, "test") and not hasattr(dataset, "raw")
+    assert list(dataset.essays().columns) == [ID_COLUMN, TEXT_COLUMN]
+    assert len(dataset.prompts()) == 3911
+    assert len(dataset.labels()) == 3911
+    records = dataset.scorer_records()
+    assert len(records) == 3911
+    assert set(records[0]) == set(SCORER_INPUT_COLUMNS)
+    assert "full_text" not in json.dumps(list(dataset.labels().columns))
+    assert "prompt" not in json.dumps(list(dataset.labels().columns))
+
+
+@requires_corpus
+def test_official_rubric_extraction_conditions_and_committed_metadata() -> None:
+    config = load_rubric_config()
+    documented_hash = (
+        "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc"
+    )
+    assert config["source"]["documented_sha256"] == documented_hash
+    docx_path = PATHS.corpus_dir / config["source"]["filename"]
+    if not docx_path.is_file():
+        pytest.skip("official rubric DOCX is not present")
+
+    extraction = extract_rubric_from_docx(
+        docx_path, expected_sha256=config["source"]["documented_sha256"]
+    )
+    assert extraction.source_sha256 == documented_hash
+    assert extraction.documented_sha256 == documented_hash
+    assert (extraction.table_count, extraction.table_rows, extraction.table_columns) == (
+        1,
+        7,
+        8,
+    )
+    assert extraction.extracted_descriptor_count == 30
+    assert extraction.verified_descriptor_count == 30
+    assert extraction.excluded_overall_cells == 5
+    assert extraction.ignored_non_table_paragraphs == 14
+    rubric = extraction.rubric
+    validate_canonical_rubric(rubric)
+    assert canonical_json_sha256(rubric) == (
+        "889e17b7d8710d4b96f82169c719ef87bf7a12108656d780dafc9cd6c9cd977b"
+    )
+    for criterion in CRITERIA:
+        assert set(rubric["descriptors"][criterion]) == set(SCORE_LEVEL_KEYS)
+        for level in SCORE_LEVEL_KEYS:
+            assert rubric["descriptors"][criterion][level].strip()
+
+    provenance = extraction_provenance(extraction)
+    committed_provenance_text = (
+        PATHS.rubric_output_dir / "extraction_provenance.json"
+    ).read_text(encoding="utf-8")
+    assert json.loads(committed_provenance_text) == provenance
+
+    mapping = load_protocol_shuffle_mapping()
+    assert mapping == load_protocol()["shuffle_mapping_display_to_source"]
+    assert mapping == {
+        "Cohesion": "Vocabulary",
+        "Syntax": "Cohesion",
+        "Vocabulary": "Phraseology",
+        "Phraseology": "Conventions",
+        "Grammar": "Syntax",
+        "Conventions": "Grammar",
+    }
+    payloads = generate_condition_payloads(rubric, mapping=mapping)
+    checks = verify_condition_integrity(rubric, payloads, mapping=mapping)
+    assert len(checks) == 18 and all(checks.values())
+    report = build_integrity_report(
+        rubric,
+        payloads,
+        mapping=mapping,
+        extraction_provenance=provenance,
+        template_hashes=prompt_contract_hashes(),
+    )
+    committed_report_text = (
+        PATHS.rubric_output_dir / "integrity_report.json"
+    ).read_text(encoding="utf-8")
+    assert json.loads(committed_report_text) == report
+    assert report["condition_payload_sha256"] == {
+        "full": "9d5344bebdbd6a0caf3ed53a6a3e0f7e01680b885b554911d1b5f8eec432f2d1",
+        "names": "55099b61ce9ad0236022e84d00e5efd0d661f02c3b9b79eff75c1af0602f46e8",
+        "shuffled": "021a3241bcaba8c02cf0ec345c0b7285408cf6acd6fac29a6b548a5456ee26d9",
+    }
+    assert report["template_and_contract_sha256"] == prompt_contract_hashes()
+
+    for public_payload in (provenance, report):
+        _assert_no_forbidden_json_keys(public_payload)
+    public_blob = committed_provenance_text + committed_report_text
+    for criterion in CRITERIA:
+        for level in SCORE_LEVEL_KEYS:
+            descriptor = rubric["descriptors"][criterion][level]
+            assert descriptor not in public_blob
+    for condition, payload in payloads.items():
+        assert [entry["name"] for entry in payload["criteria"]] == list(CRITERIA)
+        assert all(entry["name"] != "Overall" for entry in payload["criteria"])
+        assert condition in ("full", "names", "shuffled")
