@@ -1,0 +1,656 @@
+{
+  "agreement_row_counts": {
+    "development": {
+      "rows_with_any_analytic_disagreement_n": 362,
+      "rows_with_any_analytic_disagreement_rate": 0.092892,
+      "rows_with_any_invalid_or_missing_analytic_rating_n": 2,
+      "rows_with_complete_six_criterion_agreement_n": 3533,
+      "rows_with_complete_six_criterion_agreement_rate": 0.906595
+    },
+    "test": {
+      "rows_with_any_analytic_disagreement_n": 218,
+      "rows_with_any_analytic_disagreement_rate": 0.084792,
+      "rows_with_any_invalid_or_missing_analytic_rating_n": 0,
+      "rows_with_complete_six_criterion_agreement_n": 2353,
+      "rows_with_complete_six_criterion_agreement_rate": 0.915208
+    }
+  },
+  "average_vs_final": {
+    "development": {
+      "Cohesion": {
+        "agreement_rate": 0.979209,
+        "arithmetic_mean_equals_final_n": 3815,
+        "arithmetic_mean_equals_final_out_of_linked_n": 3897,
+        "comparable_valid_rows": 3896,
+        "different_n": 81,
+        "equal_n": 3815,
+        "linked_rows": 3897,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.01232,
+        "valid_rater_1_n": 3897,
+        "valid_rater_2_n": 3896
+      },
+      "Conventions": {
+        "agreement_rate": 0.977162,
+        "arithmetic_mean_equals_final_n": 3808,
+        "arithmetic_mean_equals_final_out_of_linked_n": 3897,
+        "comparable_valid_rows": 3897,
+        "different_n": 89,
+        "equal_n": 3808,
+        "linked_rows": 3897,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.01283,
+        "valid_rater_1_n": 3897,
+        "valid_rater_2_n": 3897
+      },
+      "Grammar": {
+        "agreement_rate": 0.978445,
+        "arithmetic_mean_equals_final_n": 3813,
+        "arithmetic_mean_equals_final_out_of_linked_n": 3897,
+        "comparable_valid_rows": 3897,
+        "different_n": 84,
+        "equal_n": 3813,
+        "linked_rows": 3897,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.0136,
+        "valid_rater_1_n": 3897,
+        "valid_rater_2_n": 3897
+      },
+      "Phraseology": {
+        "agreement_rate": 0.980754,
+        "arithmetic_mean_equals_final_n": 3822,
+        "arithmetic_mean_equals_final_out_of_linked_n": 3897,
+        "comparable_valid_rows": 3897,
+        "different_n": 75,
+        "equal_n": 3822,
+        "linked_rows": 3897,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.011804,
+        "valid_rater_1_n": 3897,
+        "valid_rater_2_n": 3897
+      },
+      "Syntax": {
+        "agreement_rate": 0.983573,
+        "arithmetic_mean_equals_final_n": 3832,
+        "arithmetic_mean_equals_final_out_of_linked_n": 3897,
+        "comparable_valid_rows": 3896,
+        "different_n": 64,
+        "equal_n": 3832,
+        "linked_rows": 3897,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.009625,
+        "valid_rater_1_n": 3896,
+        "valid_rater_2_n": 3897
+      },
+      "Vocabulary": {
+        "agreement_rate": 0.989992,
+        "arithmetic_mean_equals_final_n": 3858,
+        "arithmetic_mean_equals_final_out_of_linked_n": 3897,
+        "comparable_valid_rows": 3897,
+        "different_n": 39,
+        "equal_n": 3858,
+        "linked_rows": 3897,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.005389,
+        "valid_rater_1_n": 3897,
+        "valid_rater_2_n": 3897
+      }
+    },
+    "test": {
+      "Cohesion": {
+        "agreement_rate": 0.983664,
+        "arithmetic_mean_equals_final_n": 2529,
+        "arithmetic_mean_equals_final_out_of_linked_n": 2571,
+        "comparable_valid_rows": 2571,
+        "different_n": 42,
+        "equal_n": 2529,
+        "linked_rows": 2571,
+        "max_abs_difference": 1.5,
+        "mean_abs_difference": 0.010307,
+        "valid_rater_1_n": 2571,
+        "valid_rater_2_n": 2571
+      },
+      "Conventions": {
+        "agreement_rate": 0.981719,
+        "arithmetic_mean_equals_final_n": 2524,
+        "arithmetic_mean_equals_final_out_of_linked_n": 2571,
+        "comparable_valid_rows": 2571,
+        "different_n": 47,
+        "equal_n": 2524,
+        "linked_rows": 2571,
+        "max_abs_difference": 1.5,
+        "mean_abs_difference": 0.010891,
+        "valid_rater_1_n": 2571,
+        "valid_rater_2_n": 2571
+      },
+      "Grammar": {
+        "agreement_rate": 0.982108,
+        "arithmetic_mean_equals_final_n": 2525,
+        "arithmetic_mean_equals_final_out_of_linked_n": 2571,
+        "comparable_valid_rows": 2571,
+        "different_n": 46,
+        "equal_n": 2525,
+        "linked_rows": 2571,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.010502,
+        "valid_rater_1_n": 2571,
+        "valid_rater_2_n": 2571
+      },
+      "Phraseology": {
+        "agreement_rate": 0.982497,
+        "arithmetic_mean_equals_final_n": 2526,
+        "arithmetic_mean_equals_final_out_of_linked_n": 2571,
+        "comparable_valid_rows": 2571,
+        "different_n": 45,
+        "equal_n": 2526,
+        "linked_rows": 2571,
+        "max_abs_difference": 1.5,
+        "mean_abs_difference": 0.010891,
+        "valid_rater_1_n": 2571,
+        "valid_rater_2_n": 2571
+      },
+      "Syntax": {
+        "agreement_rate": 0.980941,
+        "arithmetic_mean_equals_final_n": 2522,
+        "arithmetic_mean_equals_final_out_of_linked_n": 2571,
+        "comparable_valid_rows": 2571,
+        "different_n": 49,
+        "equal_n": 2522,
+        "linked_rows": 2571,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.010891,
+        "valid_rater_1_n": 2571,
+        "valid_rater_2_n": 2571
+      },
+      "Vocabulary": {
+        "agreement_rate": 0.987942,
+        "arithmetic_mean_equals_final_n": 2540,
+        "arithmetic_mean_equals_final_out_of_linked_n": 2571,
+        "comparable_valid_rows": 2571,
+        "different_n": 31,
+        "equal_n": 2540,
+        "linked_rows": 2571,
+        "max_abs_difference": 1.0,
+        "mean_abs_difference": 0.006418,
+        "valid_rater_1_n": 2571,
+        "valid_rater_2_n": 2571
+      }
+    }
+  },
+  "documentation_crosscheck": {
+    "all_checks_matched": true,
+    "checks": [
+      {
+        "documented_value": 8890,
+        "finding": "raw_rows",
+        "matches": true,
+        "observed_value": 8890
+      },
+      {
+        "documented_value": 2408,
+        "finding": "raw_missing_identifier_rows",
+        "matches": true,
+        "observed_value": 2408
+      },
+      {
+        "documented_value": 6482,
+        "finding": "raw_non_missing_identifier_rows",
+        "matches": true,
+        "observed_value": 6482
+      },
+      {
+        "documented_value": 6482,
+        "finding": "raw_unique_non_missing_identifiers",
+        "matches": true,
+        "observed_value": 6482
+      },
+      {
+        "documented_value": 3911,
+        "finding": "development_final_rows",
+        "matches": true,
+        "observed_value": 3911
+      },
+      {
+        "documented_value": 2571,
+        "finding": "test_final_rows",
+        "matches": true,
+        "observed_value": 2571
+      },
+      {
+        "documented_value": 3897,
+        "finding": "development_linked_rows",
+        "matches": true,
+        "observed_value": 3897
+      },
+      {
+        "documented_value": 2571,
+        "finding": "test_linked_rows",
+        "matches": true,
+        "observed_value": 2571
+      },
+      {
+        "documented_value": 78,
+        "finding": "test_exact_text_matches",
+        "matches": true,
+        "observed_value": 78
+      },
+      {
+        "documented_value": 2529,
+        "finding": "test_equal_Cohesion",
+        "matches": true,
+        "observed_value": 2529
+      },
+      {
+        "documented_value": 2522,
+        "finding": "test_equal_Syntax",
+        "matches": true,
+        "observed_value": 2522
+      },
+      {
+        "documented_value": 2540,
+        "finding": "test_equal_Vocabulary",
+        "matches": true,
+        "observed_value": 2540
+      },
+      {
+        "documented_value": 2526,
+        "finding": "test_equal_Phraseology",
+        "matches": true,
+        "observed_value": 2526
+      },
+      {
+        "documented_value": 2525,
+        "finding": "test_equal_Grammar",
+        "matches": true,
+        "observed_value": 2525
+      },
+      {
+        "documented_value": 2524,
+        "finding": "test_equal_Conventions",
+        "matches": true,
+        "observed_value": 2524
+      },
+      {
+        "documented_value": 16,
+        "finding": "test_flag_1_positive",
+        "matches": true,
+        "observed_value": 16
+      },
+      {
+        "documented_value": 42,
+        "finding": "test_flag_2_positive",
+        "matches": true,
+        "observed_value": 42
+      },
+      {
+        "documented_value": 5,
+        "finding": "test_flag_overlap_both",
+        "matches": true,
+        "observed_value": 5
+      },
+      {
+        "documented_value": 53,
+        "finding": "test_flag_union_any",
+        "matches": true,
+        "observed_value": 53
+      }
+    ]
+  },
+  "human_reliability_benchmark_computed": false,
+  "interpretation_notes": [
+    "Linked raw ratings are not silently assumed equivalent to final published ratings; agreement and discrepancies are reported per criterion.",
+    "Raw text correspondence is predominantly normalization-level or mismatched, not character-exact; provenance differences require review without assuming their cause.",
+    "No final experimental human reliability benchmark (human-human QWK/MAE) was calculated in T01.",
+    "Automated privacy flags do not establish whether final text contains identifying information; quarantined records require manual review and approval before any hosted processing.",
+    "No essay text was uploaded to external services and no held-out evaluation sample was selected."
+  ],
+  "invalid_or_missing_raw_ratings": {
+    "all_raw_rows": {
+      "note": "Raw individual ratings must lie on the 1.0-5.0 half-point grid; zero, out-of-range, non-grid and missing values are counted as invalid.",
+      "per_column": {
+        "Cohesion_1": {
+          "invalid_n": 19,
+          "missing_n": 0,
+          "valid_n": 8871
+        },
+        "Cohesion_2": {
+          "invalid_n": 20,
+          "missing_n": 0,
+          "valid_n": 8870
+        },
+        "Conventions_1": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Conventions_2": {
+          "invalid_n": 20,
+          "missing_n": 0,
+          "valid_n": 8870
+        },
+        "Grammar_1": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Grammar_2": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Overall_1": {
+          "invalid_n": 23,
+          "missing_n": 0,
+          "valid_n": 8867
+        },
+        "Overall_2": {
+          "invalid_n": 21,
+          "missing_n": 0,
+          "valid_n": 8869
+        },
+        "Phraseology_1": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Phraseology_2": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Syntax_1": {
+          "invalid_n": 20,
+          "missing_n": 0,
+          "valid_n": 8870
+        },
+        "Syntax_2": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Vocabulary_1": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        },
+        "Vocabulary_2": {
+          "invalid_n": 18,
+          "missing_n": 0,
+          "valid_n": 8872
+        }
+      },
+      "rows": 8890,
+      "rows_with_any_invalid_analytic_rating_n": 27,
+      "rows_with_any_invalid_or_missing_analytic_rating_n": 27,
+      "rows_with_any_missing_analytic_rating_n": 0
+    },
+    "linked_raw_rows": {
+      "note": "Raw individual ratings must lie on the 1.0-5.0 half-point grid; zero, out-of-range, non-grid and missing values are counted as invalid.",
+      "per_column": {
+        "Cohesion_1": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Cohesion_2": {
+          "invalid_n": 1,
+          "missing_n": 0,
+          "valid_n": 6467
+        },
+        "Conventions_1": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Conventions_2": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Grammar_1": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Grammar_2": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Overall_1": {
+          "invalid_n": 3,
+          "missing_n": 0,
+          "valid_n": 6465
+        },
+        "Overall_2": {
+          "invalid_n": 1,
+          "missing_n": 0,
+          "valid_n": 6467
+        },
+        "Phraseology_1": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Phraseology_2": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Syntax_1": {
+          "invalid_n": 1,
+          "missing_n": 0,
+          "valid_n": 6467
+        },
+        "Syntax_2": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Vocabulary_1": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        },
+        "Vocabulary_2": {
+          "invalid_n": 0,
+          "missing_n": 0,
+          "valid_n": 6468
+        }
+      },
+      "rows": 6468,
+      "rows_with_any_invalid_analytic_rating_n": 2,
+      "rows_with_any_invalid_or_missing_analytic_rating_n": 2,
+      "rows_with_any_missing_analytic_rating_n": 0
+    }
+  },
+  "linkage_audit_version": 1,
+  "linkage_by_split": {
+    "development": {
+      "duplicate_identifier_match_rows": 0,
+      "final_rows": 3911,
+      "linkage_rate": 0.99642,
+      "linked_rows": 3897,
+      "missing_raw_link_rows": 14
+    },
+    "test": {
+      "duplicate_identifier_match_rows": 0,
+      "final_rows": 2571,
+      "linkage_rate": 1.0,
+      "linked_rows": 2571,
+      "missing_raw_link_rows": 0
+    }
+  },
+  "linkage_combined": {
+    "duplicate_identifier_match_rows": 0,
+    "final_rows": 6482,
+    "linked_rows": 6468,
+    "missing_raw_link_rows": 14
+  },
+  "overall_average_vs_final": {
+    "development": {
+      "agreement_rate": 0.993835,
+      "comparable_valid_rows": 3893,
+      "different_n": 24,
+      "equal_n": 3869,
+      "max_abs_difference": 1.0,
+      "mean_abs_difference": 0.003596
+    },
+    "test": {
+      "agreement_rate": 0.995333,
+      "comparable_valid_rows": 2571,
+      "different_n": 12,
+      "equal_n": 2559,
+      "max_abs_difference": 1.0,
+      "mean_abs_difference": 0.002917
+    }
+  },
+  "preliminary_eligibility": {
+    "combined": {
+      "final_rows": 6482,
+      "preliminary_clean_records_n": 173,
+      "preliminary_not_quarantined_records_n": 6328,
+      "quarantined_records_n": 154,
+      "records_with_any_review_flag_n": 6292,
+      "review_required_records_n": 6155
+    },
+    "note": "Preliminary audit only. Quarantine flags are for manual review and conservative exclusion from hosted processing/sampling until resolved; they do not assert misconduct or PII presence in final text. Final eligibility rules and sample remain unfrozen.",
+    "per_split": {
+      "development": {
+        "final_rows": 3911,
+        "preliminary_clean_records_n": 102,
+        "preliminary_not_quarantined_records_n": 3810,
+        "quarantine_reason_counts": {
+          "duplicate_raw_identifier": 0,
+          "invalid_or_missing_raw_rating": 2,
+          "missing_raw_link": 14,
+          "privacy_flag_positive": 85
+        },
+        "quarantined_records_n": 101,
+        "quarantined_share": 0.025825,
+        "records_with_any_review_flag_n": 3795,
+        "review_reason_counts": {
+          "raw_average_disagrees_with_final_label": 362,
+          "raw_text_not_exact": 3788
+        },
+        "review_required_records_n": 3708
+      },
+      "test": {
+        "final_rows": 2571,
+        "preliminary_clean_records_n": 71,
+        "preliminary_not_quarantined_records_n": 2518,
+        "quarantine_reason_counts": {
+          "duplicate_raw_identifier": 0,
+          "invalid_or_missing_raw_rating": 0,
+          "missing_raw_link": 0,
+          "privacy_flag_positive": 53
+        },
+        "quarantined_records_n": 53,
+        "quarantined_share": 0.020615,
+        "records_with_any_review_flag_n": 2497,
+        "review_reason_counts": {
+          "raw_average_disagrees_with_final_label": 218,
+          "raw_text_not_exact": 2493
+        },
+        "review_required_records_n": 2447
+      }
+    },
+    "quarantine_reason_definitions": {
+      "duplicate_raw_identifier": "multiple raw rows share the matched identifier",
+      "invalid_or_missing_raw_rating": "linked raw record has missing or out-of-grid individual analytic rating",
+      "missing_raw_link": "no non-missing raw identifier matches this final essay ID",
+      "privacy_flag_positive": "linked raw identifying-information flag 1 or 2 is positive"
+    },
+    "review_reason_definitions": {
+      "raw_average_disagrees_with_final_label": "at least one criterion raw pair arithmetic mean differs from final released label",
+      "raw_text_not_exact": "linked raw text is not character-for-character identical to final text"
+    },
+    "status_version": 1
+  },
+  "privacy_flags": {
+    "linked_by_split": {
+      "development": {
+        "both_flags_positive_n": 10,
+        "either_flag_positive_n": 85,
+        "either_flag_positive_rate": 0.021812,
+        "flag_1_positive_n": 29,
+        "flag_2_positive_n": 66
+      },
+      "test": {
+        "both_flags_positive_n": 5,
+        "either_flag_positive_n": 53,
+        "either_flag_positive_rate": 0.020615,
+        "flag_1_positive_n": 16,
+        "flag_2_positive_n": 42
+      }
+    },
+    "linked_combined": {
+      "both_flags_positive_n": 15,
+      "either_flag_positive_n": 138,
+      "either_flag_positive_rate": 0.021336,
+      "flag_1_positive_n": 45,
+      "flag_2_positive_n": 108
+    },
+    "note": "Counts are aggregate only. Flag presence is not proof that final released text contains PII; flagged and unlinked records are quarantined privately for review.",
+    "raw_file": {
+      "both_flags_positive_n": 21,
+      "either_flag_positive_n": 188,
+      "either_flag_positive_rate": 0.021147,
+      "flag_1_positive_n": 63,
+      "flag_2_positive_n": 146
+    }
+  },
+  "privacy_or_licensing_resolved": false,
+  "private_details_written": true,
+  "rater_identities": {
+    "development": {
+      "missing_rater_1_n": 0,
+      "missing_rater_2_n": 0,
+      "rater_1_unique_n": 23,
+      "rater_2_unique_n": 24,
+      "same_rater_pair_n": 0
+    },
+    "test": {
+      "missing_rater_1_n": 0,
+      "missing_rater_2_n": 0,
+      "rater_1_unique_n": 23,
+      "rater_2_unique_n": 24,
+      "same_rater_pair_n": 0
+    }
+  },
+  "raw_file_overview": {
+    "duplicate_identifier_extra_rows_n": 0,
+    "duplicate_identifier_rows_n": 0,
+    "duplicate_identifier_values_n": 0,
+    "final_ids_absent_from_raw_by_split": {
+      "development": 14,
+      "test": 0
+    },
+    "final_ids_absent_from_raw_n": 14,
+    "missing_identifier_rows": 2408,
+    "non_missing_identifier_rows": 6482,
+    "raw_non_missing_ids_not_in_final_n": 14,
+    "raw_rows": 8890,
+    "unique_non_missing_identifiers": 6482
+  },
+  "text_correspondence": {
+    "development": {
+      "exact_n": 109,
+      "exact_rate": 0.02797,
+      "mismatch_n": 1276,
+      "normalization_definition": "lowercase, strip, collapse whitespace runs to single spaces",
+      "normalized_only_n": 2512,
+      "normalized_or_exact_n": 2621,
+      "normalized_or_exact_rate": 0.672569
+    },
+    "test": {
+      "exact_n": 78,
+      "exact_rate": 0.030338,
+      "mismatch_n": 891,
+      "normalization_definition": "lowercase, strip, collapse whitespace runs to single spaces",
+      "normalized_only_n": 1602,
+      "normalized_or_exact_n": 1680,
+      "normalized_or_exact_rate": 0.653442
+    }
+  }
+}
