@@ -1,0 +1,59 @@
+{
+  "status": "initial_protocol_not_final_frozen_config",
+  "protocol_date_cairo": "2026-12-20",
+  "criteria_order": ["Cohesion", "Syntax", "Vocabulary", "Phraseology", "Grammar", "Conventions"],
+  "score_grid": [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0],
+  "split": {
+    "official_development_n": 3911,
+    "official_test_n": 2571,
+    "shared_sample_target_n": 500,
+    "proposed_minimum_target_n": 200,
+    "candidate_n": [100, 200, 300, 500, 750, 1000, 2571],
+    "final_n": null,
+    "final_manifest_sha256": null,
+    "seed": 42
+  },
+  "conditions": ["full", "names", "shuffled"],
+  "shuffle_mapping_display_to_source": {
+    "Cohesion": "Vocabulary",
+    "Syntax": "Cohesion",
+    "Vocabulary": "Phraseology",
+    "Phraseology": "Conventions",
+    "Grammar": "Syntax",
+    "Conventions": "Grammar"
+  },
+  "models": [
+    {"id": "Qwen/Qwen3-14B", "role": "primary", "revision": null},
+    {"id": "Qwen/Qwen3-8B", "role": "exploratory", "revision": null},
+    {"id": "google/gemma-3-12b-it", "role": "exploratory", "revision": null},
+    {"id": "Qwen/Qwen3-30B-A3B-Instruct-2507", "role": "exploratory", "revision": null}
+  ],
+  "generation_proposed": {
+    "seed": 42,
+    "do_sample": false,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 1024,
+    "truncation": false,
+    "paid_api_allowed": false
+  },
+  "repeat_proposed": {"total_runs_on_repeat_subset": 3, "subset_target_n": 50, "primary_run": 1},
+  "primary_analysis": {
+    "endpoint": "unweighted_mean_six_criterion_qwk",
+    "hypotheses": ["full_minus_names_positive", "full_minus_shuffled_positive"],
+    "test": "paired_essay_vector_randomization_one_sided",
+    "permutations": 10000,
+    "permutation_seed_proposed": 2026,
+    "multiplicity": "holm_two_primary_contrasts",
+    "alpha": 0.05,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed_proposed": 2027,
+    "confidence_interval": "nominal_two_sided_percentile_95",
+    "practical_delta_qwk": 0.05,
+    "paired_complete_coverage_threshold_proposed": 0.95
+  },
+  "baseline_required": "development_per_criterion_mean_rounded_half_up",
+  "rubric_json_sha256": null,
+  "prompt_template_sha256": null,
+  "final_freeze_commit": null,
+  "held_out_execution_authorized": false
+}

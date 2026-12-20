@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+data/
+private/
+models/
+cache/
+outputs/raw/
+outputs/private/
+*.csv
+*.jsonl
+*.safetensors
+*.gguf
+.ipynb_checkpoints/

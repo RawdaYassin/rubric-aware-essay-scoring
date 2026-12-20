@@ -1,0 +1,49 @@
+# 11 — Pre-experiment readiness and final freeze checklist
+
+## Approved research design (documented)
+- [x] Challenge question 1 selected and scoped research gap from eight reviewed papers.
+- [x] Directional H1 and H2, primary model, endpoint and comparative conditions.
+- [x] Paired common test sample design, official holdout ≥20%, simple mean baseline.
+- [x] Proposed models, zero-cost priority, repeat design and synthetic/development feasibility plan.
+- [x] Canonical rubric/score/evidence output requirements and shuffled control method.
+- [x] Paired statistical test, CIs/effect sizes, human reliability plan, failure sensitivity and interpretation/refutation.
+- [x] Error analysis by trait/level/essay and quote support plan.
+- [x] Reproduction, demo, submission and transparent AI disclosure plan.
+- [x] Descriptive split/schema/raw linkage audit (no scoring).
+
+## Before any inference or model experiment
+- [ ] Candidate reviews initial registration and chronology; preserves local initial Git commit in their own repository (remote publication optional at this stage, commit required by challenge).
+- [ ] Verify dataset and rubric provenance/authorization and processing rules. No external endpoint receives essay text before privacy/terms gate.
+- [ ] Implement mock-tested common scorer, rubric extraction and prompt validation, secure data loader, runner, logging/recovery.
+- [ ] Record benchmarking seeds and development pilot selection before running; no test model access.
+
+## Before held-out test scoring
+- [ ] Verify actual open-weight model identifiers, revisions, licenses, access, hardware compatibility and generation mode. Record dependency/device versions and exact backend settings.
+- [ ] Synthetic benchmark and dev-only pilot complete; actual throughput, VRAM, format success, all-arm context and token cap; feasibility budget and free GPU quota documented.
+- [ ] Development-only simulation done; central scenario/error assumptions, uncertainty target, sample size/candidate outcomes and budget tradeoff recorded.
+- [ ] Verify final data hashes; near-duplicate and privacy eligibility audit complete; resolve/handle license conflict and hosted terms conservatively. Private raw rater linkage protocol and exclusion criteria frozen.
+- [ ] Final shared sample size and explicit rule if below target, stratification bins/sparse-cell allocation, seed/RNG version, ordered test IDs and repeat subset manifest hashes frozen. No score-directed changes. Optional primary expansion decision and primary analysis-set definition made now.
+- [ ] Canonical rubric JSON 30 descriptors verified; exact three generated rubric payloads, mapping and all rendered prompt/schema hashes checked and committed, maximum context policy without truncation.
+- [ ] Model schedule/order, batch/retry limits, repeat config, minimum coverage threshold, undefined-QWK policy, confidence/event interpretation, analysis seeds and exact baseline settings recorded.
+- [ ] Analysis script validated with mock/synthetic data; no test gold accessible to inference; planned results schema and frozen predictions workflow in place.
+- [ ] Commit dated final registration amendment; freeze configuration/manifest hashes and confirm no held-out output seen yet. Any changes after this point are dated and treated as deviations/exploratory where relevant.
+
+## After experiments (not preconditions for implementation)
+- [ ] Seal prediction manifests, actual runs and failure schedule.
+- [ ] Execute baseline and analysis; record uncertainty, effects and human-reference coverage.
+- [ ] Complete error/evidence audit, interpretation, limits, next experiment.
+- [ ] Reproduction command and live demo tested; final report, slides and declaration verified; public repository access tested, no PII or credentials.
+
+**Decision gate:** the project is ready to start implementation of the pre-experiment infrastructure. It is not yet ready for held-out scoring. Remaining runtime/data checks are planned feasibility gates, not new research questions.
+
+## Challenge compliance mapping
+| Brief requirement | Where documented | Execution status |
+|---|---|---|
+| 1 Literature/gap | 01–02 | Synthesis complete |
+| 2 Pre-register | 03, amendments, initial local Git commit | Initial drafted; candidate review and final amendment pending |
+| 3 Design and split | 04–05, 07 | Design specified; sample/feasibility freeze pending |
+| 4 Scorer | 06 | Specification only |
+| 5 Analysis | 07 | Plan only |
+| 6 Errors/evidence | 08 | Plan only |
+| 7 Interpretation | 02, 07–08 | Prespecified rules; results pending |
+| 8 Reproduce/demo | 09–10 | Plan only |
