@@ -1,0 +1,64 @@
+{
+  "manifest_version": 1,
+  "dataset": "ELLIPSE",
+  "criteria": ["Cohesion", "Syntax", "Vocabulary", "Phraseology", "Grammar", "Conventions"],
+  "score_grid": [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0],
+  "official_counts": {
+    "development": 3911,
+    "test": 2571,
+    "total": 6482
+  },
+  "text_hash_definition": "sha256 over concatenated 8-byte big-endian UTF-8 byte lengths followed by UTF-8 text bytes, in file row order",
+  "files": {
+    "development": {
+      "filename": "ELLIPSE_Final_github_train.csv",
+      "sha256": "782344e99668a3ff508d7410c0eb6e36da70f3b28f81c96e367f1ca04924b06c",
+      "rows": 3911,
+      "split_indicator": "train",
+      "split_column": "set",
+      "id_column": "text_id_kaggle",
+      "text_column": "full_text",
+      "text_content_sha256": "4a2f83845b6bbd5d3b47a0c8ab770baf1c1a687d209d22b1f4bb2fea0a3fda49",
+      "columns": [
+        "text_id_kaggle", "full_text", "gender", "grade", "race_ethnicity",
+        "num_words", "num_words2", "num_words3", "num_sent", "num_para",
+        "num_word_div_para", "MTLD", "TTR", "Type", "Token", "task", "SES",
+        "prompt", "Overall", "Cohesion", "Syntax", "Vocabulary", "Phraseology",
+        "Grammar", "Conventions", "set"
+      ]
+    },
+    "test": {
+      "filename": "ELLIPSE_Final_github_test.csv",
+      "sha256": "7e990c6392a9df9554d15bdd22f0b568d19095cd6676ad39cb1eaa69c977ed7a",
+      "rows": 2571,
+      "split_indicator": "test",
+      "split_column": "set",
+      "id_column": "text_id_kaggle",
+      "text_column": "full_text",
+      "text_content_sha256": "ac73374d02dd6998df72c6fa2abd63ce9badd5681e51a40f67fd7af36a3788b1",
+      "columns": [
+        "text_id_kaggle", "full_text", "gender", "grade", "race_ethnicity",
+        "num_words", "num_words2", "num_words3", "num_sent", "num_para",
+        "num_word_div_para", "MTLD", "TTR", "Type", "Token", "task", "SES",
+        "prompt", "Overall", "Cohesion", "Syntax", "Vocabulary", "Phraseology",
+        "Grammar", "Conventions", "set"
+      ]
+    },
+    "raw_raters": {
+      "filename": "ellipsis_raw_rater_scores_anon_all_essay.csv",
+      "sha256": "6972b8a960fc9f1986046aacef18792438bf90326ec55a89272932453e2f519b",
+      "rows": 8890,
+      "id_column": "text_id_kaggle",
+      "text_column": "Text",
+      "allow_missing_ids": true,
+      "text_content_sha256": "c9990cbe35aecc6b01639ac2dec233d9f112188a9c0e903ef5e30ad283b6a879",
+      "columns": [
+        "Filename", "text_id_kaggle", "Text", "Rater_1", "Overall_1",
+        "Cohesion_1", "Syntax_1", "Vocabulary_1", "Phraseology_1", "Grammar_1",
+        "Conventions_1", "Identifying_Info_1", "Rater_2", "Overall_2",
+        "Cohesion_2", "Syntax_2", "Vocabulary_2", "Phraseology_2", "Grammar_2",
+        "Conventions_2", "Identifying_Info_2"
+      ]
+    }
+  }
+}
