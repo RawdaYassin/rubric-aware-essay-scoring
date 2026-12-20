@@ -222,6 +222,11 @@
     "filename": "ELL_Rubrics.docx",
     "sha256": "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc"
   },
+  "template_and_contract_sha256": {
+    "response_specification_sha256": "3317d5e3e4d4f2980dfee55cf0f4b4fe951b38b0d58ce9460a0dde29df46b6ff",
+    "system_instruction_sha256": "eb0f5776671bfdb6ffa83d463519c6034d9181fb843ef783ee590833a62461bc",
+    "user_message_template_sha256": "cccd60ccf5b109d3d4431f74f5de4d33ec908635865f8ae9a01ea1272a23e791"
+  },
   "tokenization": {
     "note": "No token-count parity is claimed. Token counts depend on the actual model tokenizer and must be measured in T04.",
     "status": "not_assessed"

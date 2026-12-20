@@ -16,6 +16,7 @@ from aes.data.privacy import (
     write_public_json,
 )
 from aes.logging_utils import configure_logging
+from aes.prompts.templates import prompt_contract_hashes
 from aes.rubrics.canonical import validate_canonical_rubric
 from aes.rubrics.conditions import (
     CONDITIONS,
@@ -83,6 +84,7 @@ def main(argv: list[str] | None = None) -> int:
         payloads,
         mapping=mapping,
         extraction_provenance=provenance,
+        template_hashes=prompt_contract_hashes(),
     )
     public_report = public_output_path(paths, "rubric", "integrity_report.json")
     write_public_json(public_report, report)
