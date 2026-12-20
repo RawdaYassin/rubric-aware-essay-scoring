@@ -149,3 +149,59 @@ def test_to_jsonable_handles_numpy_pandas_containers() -> None:
 def test_configure_logging_returns_logger() -> None:
     logger = configure_logging()
     assert logger.name == "aes"
+
+
+def test_output_paths_reject_traversal_absolute_and_symlink_escapes(tmp_path: Path) -> None:
+    paths = get_paths(root=tmp_path, results_dir=tmp_path / "results")
+    paths.results_dir.mkdir(parents=True, exist_ok=True)
+    paths.results_private.mkdir(parents=True, exist_ok=True)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+
+    # Traversal and absolute components are rejected for both namespaces.
+    for resolver in (public_output_path, private_output_path):
+        with pytest.raises(PrivacyViolationError):
+            resolver(paths, "audit", "..", "..", "escape.json")
+        with pytest.raises(PrivacyViolationError):
+            resolver(paths, "/tmp/absolute-escape.json")
+        with pytest.raises(PrivacyViolationError):
+            resolver(paths, "..")
+        with pytest.raises(PrivacyViolationError):
+            resolver(paths, "")
+    with pytest.raises(PrivacyViolationError):
+        public_output_path(paths, "audit", "..", "private", "leak.json")
+
+    # Public symlink escapes: both directory-symlink traversal and leaf symlinks.
+    (paths.results_dir / "public_escape").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(PrivacyViolationError):
+        public_output_path(paths, "public_escape", "leak.json")
+    audit_dir = paths.results_dir / "audit"
+    audit_dir.mkdir()
+    (audit_dir / "leaf.json").symlink_to(outside / "target.json")
+    with pytest.raises(PrivacyViolationError):
+        public_output_path(paths, "audit", "leaf.json")
+
+    # Public symlink into private/ is rejected even without a forbidden part.
+    (paths.results_dir / "private_alias").symlink_to(
+        paths.results_private, target_is_directory=True
+    )
+    with pytest.raises(PrivacyViolationError):
+        public_output_path(paths, "private_alias", "leak.json")
+
+    # Private symlink escapes: directory symlink, leaf symlink and root symlink.
+    (paths.results_private / "private_escape").symlink_to(
+        outside, target_is_directory=True
+    )
+    with pytest.raises(PrivacyViolationError):
+        private_output_path(paths, "private_escape", "leak.json")
+    private_audit = paths.results_private / "audit"
+    private_audit.mkdir()
+    (private_audit / "leaf.json").symlink_to(outside / "target.json")
+    with pytest.raises(PrivacyViolationError):
+        private_output_path(paths, "audit", "leaf.json")
+
+    linked_paths = get_paths(root=tmp_path, results_dir=tmp_path / "linked_results")
+    linked_paths.results_dir.mkdir(parents=True)
+    linked_paths.results_private.symlink_to(outside, target_is_directory=True)
+    with pytest.raises(PrivacyViolationError):
+        private_output_path(linked_paths, "audit", "leak.json")

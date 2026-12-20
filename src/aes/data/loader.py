@@ -120,6 +120,45 @@ class EllipseDataset:
         return safe.to_dict(orient="records")
 
 
+@dataclass(frozen=True)
+class DevelopmentDataset:
+    """Development-only view that never opens held-out or raw-rater files."""
+
+    development: pd.DataFrame
+    manifest: dict[str, Any]
+    source_paths: dict[str, Path]
+
+    def essays(self) -> pd.DataFrame:
+        """Development essay identifiers and exact essay text only."""
+        return self.development.loc[:, [ID_COLUMN, TEXT_COLUMN]].copy()
+
+    def prompts(self) -> pd.DataFrame:
+        """Development essay identifiers and original writing prompts only."""
+        return self.development.loc[:, [ID_COLUMN, PROMPT_COLUMN]].copy()
+
+    def labels(self) -> pd.DataFrame:
+        """Development identifiers, holistic Overall and six analytic labels."""
+        return self.development.loc[:, [ID_COLUMN, *LABEL_COLUMNS]].copy()
+
+    def metadata(self) -> pd.DataFrame:
+        """Development identifiers, demographics, lexical features and metadata."""
+        columns = [
+            ID_COLUMN,
+            *DEMOGRAPHIC_COLUMNS,
+            *LEXICAL_COLUMNS,
+            *METADATA_COLUMNS,
+        ]
+        return self.development.loc[:, columns].copy()
+
+    def scorer_inputs(self) -> pd.DataFrame:
+        """Development scorer-safe view: identifier, prompt and exact text only."""
+        return build_scorer_inputs(self.development)
+
+    def scorer_records(self) -> list[dict[str, str]]:
+        """Development scorer-safe records with no label/metadata keys."""
+        return self.scorer_inputs().to_dict(orient="records")
+
+
 def sha256_file(path: str | Path, chunk_size: int = 1024 * 1024) -> str:
     """Compute the SHA-256 hex digest of a file without modifying it."""
     file_path = Path(path)
@@ -409,6 +448,51 @@ def validate_scorer_payload_keys(payload: Mapping[str, Any]) -> None:
     unexpected = sorted(set(payload.keys()).difference(allowed))
     if unexpected:
         raise DatasetValidationError(f"Scorer payload contains unexpected keys: {unexpected}")
+
+
+def load_development_only(
+    *,
+    corpus_dir: str | Path | None = None,
+    manifest_path: str | Path | None = None,
+    validate_hashes: bool = True,
+) -> DevelopmentDataset:
+    """Load and validate only the development split.
+
+    This development-only accessor never opens the held-out test CSV or the
+    raw-rater CSV. It validates the manifest structure and the development
+    file hash, row count, column layout, exact text-content hash, split
+    indicator and score grid. Held-out manifest entries are not opened or
+    hash-checked here; use ``load_ellipse`` when the official test split or raw
+    rater file is explicitly required.
+    """
+    paths = get_paths(corpus_dir=corpus_dir)
+    manifest_file = Path(manifest_path) if manifest_path is not None else paths.data_manifest
+    manifest = load_data_manifest(manifest_file)
+    _check_manifest_structure(manifest)
+
+    corpus_path = Path(corpus_dir).expanduser().resolve() if corpus_dir is not None else paths.corpus_dir
+    files_spec = manifest["files"]
+    dev_spec = files_spec["development"]
+    dev_path = corpus_path / dev_spec["filename"]
+    development = _load_final_split(
+        dev_path,
+        dev_spec,
+        "development",
+        verify_hashes=validate_hashes,
+    )
+
+    expected_dev = int(dev_spec["rows"])
+    counts = manifest.get("official_counts", {})
+    if counts and int(counts.get("development", expected_dev)) != expected_dev:
+        raise DatasetIntegrityError(
+            "Manifest official development count is inconsistent with file row count"
+        )
+
+    return DevelopmentDataset(
+        development=development,
+        manifest=manifest,
+        source_paths={"development": dev_path},
+    )
 
 
 def load_ellipse(

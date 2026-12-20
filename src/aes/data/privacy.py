@@ -92,22 +92,84 @@ def write_public_text(path: str | Path, text: str) -> Path:
     return file_path
 
 
+_FORBIDDEN_PUBLIC_SEGMENTS: frozenset[str] = frozenset({"private", "raw"})
+
+
+def _resolve_contained_output_path(
+    logical_root: Path,
+    *parts: str,
+    context: str,
+    forbidden_segments: frozenset[str] = frozenset(),
+) -> Path:
+    """Resolve a relative output path strictly beneath a logical root.
+
+    Rejects empty/absolute components, ``..`` traversal, forbidden path
+    segments, and symlink escapes. The logical root itself is never resolved
+    (only its canonical parent is used) so a symlink placed at the protected
+    output root is also rejected rather than silently followed.
+    """
+    if not parts:
+        raise PrivacyViolationError(f"{context}: at least one relative path component is required")
+    for part in parts:
+        if not isinstance(part, str) or part == "":
+            raise PrivacyViolationError(f"{context}: invalid empty path component")
+        relative = Path(part)
+        if relative.is_absolute():
+            raise PrivacyViolationError(
+                f"{context}: absolute path component is not allowed: {part!r}"
+            )
+        if ".." in relative.parts:
+            raise PrivacyViolationError(
+                f"{context}: path traversal component is not allowed: {part!r}"
+            )
+        if any(segment.casefold() in forbidden_segments for segment in relative.parts):
+            raise PrivacyViolationError(
+                f"{context}: restricted path component is not allowed: {part!r}"
+            )
+
+    root = logical_root.expanduser()
+    if not root.is_absolute():
+        root = root.absolute()
+    canonical_root = root.parent.resolve(strict=False) / root.name
+    target = canonical_root.joinpath(*parts)
+    resolved_target = target.resolve(strict=False)
+    if resolved_target == canonical_root or canonical_root not in resolved_target.parents:
+        raise PrivacyViolationError(
+            f"{context}: path escapes or equals protected root: {target}"
+        )
+    return resolved_target
+
+
 def private_output_path(paths: ProjectPaths, *parts: str) -> Path:
     """Resolve a restricted output strictly beneath results/private/."""
-    target = paths.results_private.joinpath(*parts)
-    root = paths.results_private.resolve()
-    resolved_parent = target.parent.resolve()
-    if root != resolved_parent and root not in resolved_parent.parents:
-        raise PrivacyViolationError(f"Private output escapes restricted directory: {target}")
-    return target
+    logical_root = paths.results_private
+    if logical_root.is_symlink():
+        raise PrivacyViolationError(
+            f"Private output root is a symlink and cannot be trusted: {logical_root}"
+        )
+    return _resolve_contained_output_path(logical_root, *parts, context="Private output")
 
 
 def public_output_path(paths: ProjectPaths, *parts: str) -> Path:
-    """Resolve a public output and reject paths under private directories."""
-    target = paths.results_dir.joinpath(*parts)
-    parts_set = set(target.parts)
-    if "private" in parts_set or "raw" in parts_set:
-        raise PrivacyViolationError(f"Public output targets restricted directory: {target}")
+    """Resolve a public output strictly beneath results/ outside private/raw."""
+    results_root = paths.results_dir.expanduser()
+    if not results_root.is_absolute():
+        results_root = results_root.absolute()
+    if results_root.is_symlink():
+        results_root = results_root.resolve()
+    else:
+        results_root = results_root.parent.resolve(strict=False) / results_root.name
+    target = _resolve_contained_output_path(
+        results_root,
+        *parts,
+        context="Public output",
+        forbidden_segments=_FORBIDDEN_PUBLIC_SEGMENTS,
+    )
+    logical_private_root = results_root / "private"
+    if target == logical_private_root or logical_private_root in target.parents:
+        raise PrivacyViolationError(
+            f"Public output targets restricted private directory: {target}"
+        )
     return target
 
 

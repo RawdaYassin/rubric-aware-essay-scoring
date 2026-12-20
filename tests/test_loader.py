@@ -14,6 +14,7 @@ from aes.data.loader import (
     DatasetValidationError,
     assert_no_forbidden_scorer_columns,
     build_scorer_inputs,
+    load_development_only,
     load_ellipse,
     missingness_summary,
     validate_scorer_payload_keys,
@@ -304,3 +305,50 @@ def test_manifest_schema_validation_fails_on_wrong_criteria(synthetic_corpus: Sy
     synthetic_corpus.manifest_path.write_text(json.dumps(manifest))
     with pytest.raises(DatasetSchemaError, match="criteria order"):
         synthetic_corpus.load()
+
+
+def test_development_only_loader_never_needs_test_or_raw_files(
+    synthetic_corpus: SyntheticCorpus,
+) -> None:
+    test_path = synthetic_corpus.corpus_dir / "ELLIPSE_Final_github_test.csv"
+    raw_path = synthetic_corpus.corpus_dir / "ellipsis_raw_rater_scores_anon_all_essay.csv"
+    test_path.unlink()
+    raw_path.unlink()
+
+    dataset = load_development_only(
+        corpus_dir=synthetic_corpus.corpus_dir,
+        manifest_path=synthetic_corpus.manifest_path,
+    )
+    assert len(dataset.development) == 6
+    assert set(dataset.source_paths) == {"development"}
+    assert dataset.source_paths["development"].name == "ELLIPSE_Final_github_train.csv"
+    assert not hasattr(dataset, "test") and not hasattr(dataset, "raw")
+    assert list(dataset.essays().columns) == [ID_COLUMN, "full_text"]
+    assert len(dataset.scorer_records()) == 6
+    assert set(dataset.scorer_records()[0]) == set(SCORER_INPUT_COLUMNS)
+
+    # The full loader still requires the deleted held-out/raw files, proving the
+    # development-only test exercised a genuinely isolated accessor.
+    with pytest.raises(FileNotFoundError):
+        synthetic_corpus.load()
+
+
+def test_development_only_loader_hashes_only_development_file(
+    synthetic_corpus: SyntheticCorpus, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from aes.data import loader as loader_module
+
+    hashed: list[str] = []
+    real_sha256_file = loader_module.sha256_file
+
+    def tracked_sha256_file(path, chunk_size=1024 * 1024):
+        hashed.append(Path(path).name)
+        return real_sha256_file(path, chunk_size=chunk_size)
+
+    monkeypatch.setattr(loader_module, "sha256_file", tracked_sha256_file)
+    dataset = load_development_only(
+        corpus_dir=synthetic_corpus.corpus_dir,
+        manifest_path=synthetic_corpus.manifest_path,
+    )
+    assert len(dataset.development) == 6
+    assert hashed == ["ELLIPSE_Final_github_train.csv"]
