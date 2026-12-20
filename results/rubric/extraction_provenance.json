@@ -1,0 +1,70 @@
+{
+  "allowed_scores": [
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0
+  ],
+  "canonical_rubric_json_sha256": "889e17b7d8710d4b96f82169c719ef87bf7a12108656d780dafc9cd6c9cd977b",
+  "criteria_order": [
+    "Cohesion",
+    "Syntax",
+    "Vocabulary",
+    "Phraseology",
+    "Grammar",
+    "Conventions"
+  ],
+  "descriptor_counts": {
+    "extracted": 30,
+    "per_criterion": {
+      "Cohesion": 5,
+      "Conventions": 5,
+      "Grammar": 5,
+      "Phraseology": 5,
+      "Syntax": 5,
+      "Vocabulary": 5
+    },
+    "total": 30,
+    "verified_against_source": 30
+  },
+  "layout": {
+    "analytic_criteria_columns": 6,
+    "descriptor_rows": 5,
+    "excluded_overall_cells": 5,
+    "excluded_sections": [
+      "holistic/analytic group header row",
+      "Overall holistic column",
+      "supplementary glossary and key terms outside the rubric table"
+    ],
+    "ignored_non_table_paragraphs": 14,
+    "table_columns": 8,
+    "table_count": 1,
+    "table_rows": 7
+  },
+  "normalization": {
+    "content_edits": "none",
+    "notes": "Source wording, typos, punctuation, capitalization and embedded criterion terms are preserved; no spelling or grammar corrections.",
+    "paragraph_join": "single_ascii_space",
+    "scope": "descriptor_cell_text_only",
+    "whitespace": "collapse_whitespace_runs_to_single_ascii_space_and_strip_ends"
+  },
+  "schema_version": "aes.rubric_extraction_provenance.v1",
+  "score_levels": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "source": {
+    "documented_sha256": "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc",
+    "filename": "ELL_Rubrics.docx",
+    "hash_matches_documented": true,
+    "sha256": "0c0ac5dfa6ae89c9c99ffe483c13ea4a57e8152a1472797e1fe361c2c203efdc"
+  }
+}

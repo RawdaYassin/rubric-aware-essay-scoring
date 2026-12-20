@@ -56,6 +56,14 @@ class ProjectPaths:
     def linkage_output_dir(self) -> Path:
         return self.results_dir / "linkage"
 
+    @property
+    def rubric_config(self) -> Path:
+        return self.config_dir / "rubric.json"
+
+    @property
+    def rubric_output_dir(self) -> Path:
+        return self.results_dir / "rubric"
+
     def ensure_output_dirs(self) -> None:
         """Create output directories, including Git-ignored private areas."""
         for path in (
@@ -148,6 +156,12 @@ def load_audit_config(path: str | Path | None = None) -> dict[str, Any]:
 def load_protocol(path: str | Path | None = None) -> dict[str, Any]:
     """Load the preserved initial protocol configuration without modifying it."""
     resolved = Path(path) if path is not None else get_paths().protocol_config
+    return load_json(resolved)
+
+
+def load_rubric_config(path: str | Path | None = None) -> dict[str, Any]:
+    """Load non-sensitive rubric source provenance/extraction configuration."""
+    resolved = Path(path) if path is not None else get_paths().rubric_config
     return load_json(resolved)
 
 
