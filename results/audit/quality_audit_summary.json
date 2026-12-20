@@ -1,0 +1,1623 @@
+{
+  "audit_version": 1,
+  "dimensions": {
+    "development": {
+      "columns": 26,
+      "rows": 3911
+    },
+    "test": {
+      "columns": 26,
+      "rows": 2571
+    },
+    "total_essays": 6482
+  },
+  "duplicates_and_overlap": {
+    "exact_essay_text": {
+      "cross_partition": {
+        "cross_partition_pairs": 0,
+        "shared_values": 0
+      },
+      "development": {
+        "duplicate_groups": 0,
+        "duplicate_pairs": 0,
+        "duplicated_extra_rows": 0,
+        "max_group_size": 1
+      },
+      "test": {
+        "duplicate_groups": 0,
+        "duplicate_pairs": 0,
+        "duplicated_extra_rows": 0,
+        "max_group_size": 1
+      }
+    },
+    "identifiers": {
+      "cross_partition": {
+        "cross_partition_pairs": 0,
+        "shared_values": 0
+      },
+      "development": {
+        "duplicate_groups": 0,
+        "duplicate_pairs": 0,
+        "duplicated_extra_rows": 0,
+        "max_group_size": 1
+      },
+      "test": {
+        "duplicate_groups": 0,
+        "duplicate_pairs": 0,
+        "duplicated_extra_rows": 0,
+        "max_group_size": 1
+      }
+    },
+    "normalized_essay_text": {
+      "cross_partition": {
+        "cross_partition_pairs": 0,
+        "shared_values": 0
+      },
+      "development": {
+        "duplicate_groups": 0,
+        "duplicate_pairs": 0,
+        "duplicated_extra_rows": 0,
+        "max_group_size": 1
+      },
+      "normalization": "lowercase, strip, collapse whitespace runs to single spaces",
+      "test": {
+        "duplicate_groups": 0,
+        "duplicate_pairs": 0,
+        "duplicated_extra_rows": 0,
+        "max_group_size": 1
+      }
+    }
+  },
+  "essay_lengths": {
+    "development": {
+      "characters": {
+        "max": 6044.0,
+        "mean": 2334.5224,
+        "min": 82.0,
+        "quantiles": {
+          "q00": 82.0,
+          "q01": 675.5,
+          "q05": 1010.0,
+          "q100": 6044.0,
+          "q25": 1597.0,
+          "q50": 2173.0,
+          "q75": 2866.5,
+          "q95": 4287.5,
+          "q99": 5932.5
+        },
+        "std": 1033.2739
+      },
+      "computed_whitespace_words": {
+        "max": 1260.0,
+        "mean": 430.493,
+        "min": 14.0,
+        "quantiles": {
+          "q00": 14.0,
+          "q01": 123.2,
+          "q05": 188.0,
+          "q100": 1260.0,
+          "q25": 294.0,
+          "q50": 402.0,
+          "q75": 526.5,
+          "q95": 788.0,
+          "q99": 1099.9
+        },
+        "std": 191.8439
+      },
+      "num_words_column": {
+        "max": 2611.0,
+        "mean": 436.7776,
+        "min": 13.0,
+        "quantiles": {
+          "q00": 13.0,
+          "q01": 130.5,
+          "q05": 181.0,
+          "q100": 2611.0,
+          "q25": 285.0,
+          "q50": 391.0,
+          "q75": 523.0,
+          "q95": 855.5,
+          "q99": 1289.7
+        },
+        "std": 232.6068
+      }
+    },
+    "test": {
+      "characters": {
+        "max": 6024.0,
+        "mean": 2296.9312,
+        "min": 155.0,
+        "quantiles": {
+          "q00": 155.0,
+          "q01": 619.4,
+          "q05": 970.5,
+          "q100": 6024.0,
+          "q25": 1545.0,
+          "q50": 2151.0,
+          "q75": 2813.5,
+          "q95": 4234.5,
+          "q99": 5948.0
+        },
+        "std": 1028.2038
+      },
+      "computed_whitespace_words": {
+        "max": 1274.0,
+        "mean": 423.6865,
+        "min": 27.0,
+        "quantiles": {
+          "q00": 27.0,
+          "q01": 119.1,
+          "q05": 181.5,
+          "q100": 1274.0,
+          "q25": 284.5,
+          "q50": 393.0,
+          "q75": 521.0,
+          "q95": 778.5,
+          "q99": 1087.0
+        },
+        "std": 191.9712
+      },
+      "num_words_column": {
+        "max": 2812.0,
+        "mean": 432.8981,
+        "min": 27.0,
+        "quantiles": {
+          "q00": 27.0,
+          "q01": 120.0,
+          "q05": 176.0,
+          "q100": 2812.0,
+          "q25": 279.5,
+          "q50": 388.0,
+          "q75": 523.0,
+          "q95": 847.5,
+          "q99": 1218.0
+        },
+        "std": 237.1246
+      }
+    }
+  },
+  "missing_values": {
+    "development": [
+      {
+        "column": "text_id_kaggle",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "full_text",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "gender",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "grade",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "race_ethnicity",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_words",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_words2",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_words3",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_sent",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_para",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_word_div_para",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "MTLD",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "TTR",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Type",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Token",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "task",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "SES",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "prompt",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Overall",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Cohesion",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Syntax",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Vocabulary",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Phraseology",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Grammar",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Conventions",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "set",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      }
+    ],
+    "test": [
+      {
+        "column": "text_id_kaggle",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "full_text",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "gender",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "grade",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "race_ethnicity",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_words",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_words2",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_words3",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_sent",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_para",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "num_word_div_para",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "MTLD",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "TTR",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Type",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Token",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "task",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "SES",
+        "missing_fraction": 0.00038895371450797355,
+        "missing_n": 1
+      },
+      {
+        "column": "prompt",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Overall",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Cohesion",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Syntax",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Vocabulary",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Phraseology",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Grammar",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "Conventions",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      },
+      {
+        "column": "set",
+        "missing_fraction": 0.0,
+        "missing_n": 0
+      }
+    ]
+  },
+  "near_duplicates": {
+    "action": "flag_for_review_never_delete",
+    "algorithm": "word_shingle_prefix_filter_jaccard",
+    "candidate_pairs_flagged": 0,
+    "candidate_pairs_screened": 145688,
+    "essays_involved_development": 0,
+    "essays_involved_test": 0,
+    "max_jaccard_among_flagged": null,
+    "max_jaccard_among_screened_candidates": 0.272727,
+    "note": "Candidates are flagged for manual review only and are never deleted or automatically relocated. This is not a pretraining-contamination audit.",
+    "pairs_by_threshold": {
+      "0.5": 0,
+      "0.6": 0,
+      "0.7": 0,
+      "0.8": 0,
+      "0.9": 0
+    },
+    "parameters": {
+      "hash_algorithm": "blake2b-64",
+      "hash_person": "aes-nd-v1",
+      "jaccard_threshold": 0.5,
+      "stochastic": false,
+      "token_pattern": "[a-z0-9']+",
+      "word_ngram_size": 5
+    },
+    "unique_shingles_hashed": 2493007
+  },
+  "privacy_controls": {
+    "note": "Automated checks do not resolve privacy, licensing or external processing authorization. No student essays are uploaded.",
+    "privacy_or_licensing_resolved": false,
+    "private_details_written": true,
+    "public_outputs_aggregate_only": true
+  },
+  "prompt_distributions": {
+    "development": {
+      "counts": [
+        {
+          "count": 297,
+          "prompt": "Distance learning",
+          "proportion": 0.07594
+        },
+        {
+          "count": 227,
+          "prompt": "Career commitment",
+          "proportion": 0.058041
+        },
+        {
+          "count": 218,
+          "prompt": "Success and failure",
+          "proportion": 0.05574
+        },
+        {
+          "count": 209,
+          "prompt": "Being busy",
+          "proportion": 0.053439
+        },
+        {
+          "count": 178,
+          "prompt": "Positive attitudes",
+          "proportion": 0.045513
+        },
+        {
+          "count": 176,
+          "prompt": "Impact of technology",
+          "proportion": 0.045001
+        },
+        {
+          "count": 172,
+          "prompt": "Trying something beyond what you have mastered",
+          "proportion": 0.043979
+        },
+        {
+          "count": 169,
+          "prompt": "First impressions",
+          "proportion": 0.043211
+        },
+        {
+          "count": 153,
+          "prompt": "Three-year high school program",
+          "proportion": 0.03912
+        },
+        {
+          "count": 147,
+          "prompt": "Individuality",
+          "proportion": 0.037586
+        },
+        {
+          "count": 137,
+          "prompt": "Four-day work week",
+          "proportion": 0.035029
+        },
+        {
+          "count": 135,
+          "prompt": "Working with a group or alone",
+          "proportion": 0.034518
+        },
+        {
+          "count": 131,
+          "prompt": "Self-reliance",
+          "proportion": 0.033495
+        },
+        {
+          "count": 93,
+          "prompt": "Lunch menus",
+          "proportion": 0.023779
+        },
+        {
+          "count": 92,
+          "prompt": "Influences of character",
+          "proportion": 0.023523
+        },
+        {
+          "count": 90,
+          "prompt": "Extended school day",
+          "proportion": 0.023012
+        },
+        {
+          "count": 67,
+          "prompt": "Year-round school",
+          "proportion": 0.017131
+        },
+        {
+          "count": 64,
+          "prompt": "Influencing behavior",
+          "proportion": 0.016364
+        },
+        {
+          "count": 61,
+          "prompt": "Cell phones in classrooms",
+          "proportion": 0.015597
+        },
+        {
+          "count": 60,
+          "prompt": "Internships and shadowing",
+          "proportion": 0.015341
+        },
+        {
+          "count": 58,
+          "prompt": "Enjoyable educational activities",
+          "proportion": 0.01483
+        },
+        {
+          "count": 57,
+          "prompt": "Praising student work",
+          "proportion": 0.014574
+        },
+        {
+          "count": 56,
+          "prompt": "Afterschool homework club",
+          "proportion": 0.014319
+        },
+        {
+          "count": 55,
+          "prompt": "Imagination",
+          "proportion": 0.014063
+        },
+        {
+          "count": 54,
+          "prompt": "Curfews for teenagers",
+          "proportion": 0.013807
+        },
+        {
+          "count": 54,
+          "prompt": "Spending time outdoors",
+          "proportion": 0.013807
+        },
+        {
+          "count": 52,
+          "prompt": "Controlling extracurricular involvement",
+          "proportion": 0.013296
+        },
+        {
+          "count": 51,
+          "prompt": "Creative arts requirement",
+          "proportion": 0.01304
+        },
+        {
+          "count": 51,
+          "prompt": "Seeking multiple opinions",
+          "proportion": 0.01304
+        },
+        {
+          "count": 48,
+          "prompt": "Community service",
+          "proportion": 0.012273
+        },
+        {
+          "count": 48,
+          "prompt": "Places to visit",
+          "proportion": 0.012273
+        },
+        {
+          "count": 45,
+          "prompt": "Letter to employer",
+          "proportion": 0.011506
+        },
+        {
+          "count": 43,
+          "prompt": "Cell phones at school",
+          "proportion": 0.010995
+        },
+        {
+          "count": 43,
+          "prompt": "Talents and skills",
+          "proportion": 0.010995
+        },
+        {
+          "count": 42,
+          "prompt": "Mandatory extracurricular activities",
+          "proportion": 0.010739
+        },
+        {
+          "count": 38,
+          "prompt": "Lessons with elementary school students",
+          "proportion": 0.009716
+        },
+        {
+          "count": 37,
+          "prompt": "Grades for extracurricular activities",
+          "proportion": 0.00946
+        },
+        {
+          "count": 35,
+          "prompt": "Future accomplishments",
+          "proportion": 0.008949
+        },
+        {
+          "count": 33,
+          "prompt": "Benefits of a problem",
+          "proportion": 0.008438
+        },
+        {
+          "count": 30,
+          "prompt": "Benefits of a good attitude",
+          "proportion": 0.007671
+        },
+        {
+          "count": 30,
+          "prompt": "Learning from the experience of others",
+          "proportion": 0.007671
+        },
+        {
+          "count": 29,
+          "prompt": "Honesty",
+          "proportion": 0.007415
+        },
+        {
+          "count": 27,
+          "prompt": "Setting our aim",
+          "proportion": 0.006904
+        },
+        {
+          "count": 19,
+          "prompt": "Summer projects",
+          "proportion": 0.004858
+        }
+      ],
+      "max_prompt_count": 297,
+      "min_prompt_count": 19,
+      "unique_prompts": 44
+    },
+    "test": {
+      "counts": [
+        {
+          "count": 192,
+          "prompt": "Distance learning",
+          "proportion": 0.074679
+        },
+        {
+          "count": 161,
+          "prompt": "Success and failure",
+          "proportion": 0.062622
+        },
+        {
+          "count": 140,
+          "prompt": "Career commitment",
+          "proportion": 0.054454
+        },
+        {
+          "count": 132,
+          "prompt": "Being busy",
+          "proportion": 0.051342
+        },
+        {
+          "count": 125,
+          "prompt": "Impact of technology",
+          "proportion": 0.048619
+        },
+        {
+          "count": 119,
+          "prompt": "Three-year high school program",
+          "proportion": 0.046285
+        },
+        {
+          "count": 109,
+          "prompt": "Trying something beyond what you have mastered",
+          "proportion": 0.042396
+        },
+        {
+          "count": 106,
+          "prompt": "Individuality",
+          "proportion": 0.041229
+        },
+        {
+          "count": 103,
+          "prompt": "Positive attitudes",
+          "proportion": 0.040062
+        },
+        {
+          "count": 94,
+          "prompt": "First impressions",
+          "proportion": 0.036562
+        },
+        {
+          "count": 92,
+          "prompt": "Four-day work week",
+          "proportion": 0.035784
+        },
+        {
+          "count": 92,
+          "prompt": "Self-reliance",
+          "proportion": 0.035784
+        },
+        {
+          "count": 82,
+          "prompt": "Working with a group or alone",
+          "proportion": 0.031894
+        },
+        {
+          "count": 66,
+          "prompt": "Lunch menus",
+          "proportion": 0.025671
+        },
+        {
+          "count": 63,
+          "prompt": "Extended school day",
+          "proportion": 0.024504
+        },
+        {
+          "count": 63,
+          "prompt": "Influences of character",
+          "proportion": 0.024504
+        },
+        {
+          "count": 45,
+          "prompt": "Mandatory extracurricular activities",
+          "proportion": 0.017503
+        },
+        {
+          "count": 42,
+          "prompt": "Cell phones at school",
+          "proportion": 0.016336
+        },
+        {
+          "count": 41,
+          "prompt": "Afterschool homework club",
+          "proportion": 0.015947
+        },
+        {
+          "count": 41,
+          "prompt": "Creative arts requirement",
+          "proportion": 0.015947
+        },
+        {
+          "count": 39,
+          "prompt": "Grades for extracurricular activities",
+          "proportion": 0.015169
+        },
+        {
+          "count": 38,
+          "prompt": "Cell phones in classrooms",
+          "proportion": 0.01478
+        },
+        {
+          "count": 38,
+          "prompt": "Curfews for teenagers",
+          "proportion": 0.01478
+        },
+        {
+          "count": 37,
+          "prompt": "Spending time outdoors",
+          "proportion": 0.014391
+        },
+        {
+          "count": 36,
+          "prompt": "Places to visit",
+          "proportion": 0.014002
+        },
+        {
+          "count": 36,
+          "prompt": "Year-round school",
+          "proportion": 0.014002
+        },
+        {
+          "count": 35,
+          "prompt": "Community service",
+          "proportion": 0.013613
+        },
+        {
+          "count": 34,
+          "prompt": "Praising student work",
+          "proportion": 0.013224
+        },
+        {
+          "count": 33,
+          "prompt": "Enjoyable educational activities",
+          "proportion": 0.012835
+        },
+        {
+          "count": 32,
+          "prompt": "Controlling extracurricular involvement",
+          "proportion": 0.012447
+        },
+        {
+          "count": 32,
+          "prompt": "Internships and shadowing",
+          "proportion": 0.012447
+        },
+        {
+          "count": 29,
+          "prompt": "Influencing behavior",
+          "proportion": 0.01128
+        },
+        {
+          "count": 27,
+          "prompt": "Benefits of a problem",
+          "proportion": 0.010502
+        },
+        {
+          "count": 26,
+          "prompt": "Imagination",
+          "proportion": 0.010113
+        },
+        {
+          "count": 25,
+          "prompt": "Honesty",
+          "proportion": 0.009724
+        },
+        {
+          "count": 25,
+          "prompt": "Lessons with elementary school students",
+          "proportion": 0.009724
+        },
+        {
+          "count": 25,
+          "prompt": "Letter to employer",
+          "proportion": 0.009724
+        },
+        {
+          "count": 22,
+          "prompt": "Future accomplishments",
+          "proportion": 0.008557
+        },
+        {
+          "count": 21,
+          "prompt": "Learning from the experience of others",
+          "proportion": 0.008168
+        },
+        {
+          "count": 19,
+          "prompt": "Summer projects",
+          "proportion": 0.00739
+        },
+        {
+          "count": 18,
+          "prompt": "Talents and skills",
+          "proportion": 0.007001
+        },
+        {
+          "count": 17,
+          "prompt": "Setting our aim",
+          "proportion": 0.006612
+        },
+        {
+          "count": 16,
+          "prompt": "Benefits of a good attitude",
+          "proportion": 0.006223
+        },
+        {
+          "count": 3,
+          "prompt": "Seeking multiple opinions",
+          "proportion": 0.001167
+        }
+      ],
+      "max_prompt_count": 192,
+      "min_prompt_count": 3,
+      "unique_prompts": 44
+    }
+  },
+  "score_distributions": {
+    "development": {
+      "Cohesion": {
+        "counts": {
+          "1.0": 10,
+          "1.5": 27,
+          "2.0": 315,
+          "2.5": 790,
+          "3.0": 1096,
+          "3.5": 988,
+          "4.0": 534,
+          "4.5": 125,
+          "5.0": 26
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.1271,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.002557,
+          "1.5": 0.006904,
+          "2.0": 0.080542,
+          "2.5": 0.201994,
+          "3.0": 0.280235,
+          "3.5": 0.252621,
+          "4.0": 0.136538,
+          "4.5": 0.031961,
+          "5.0": 0.006648
+        },
+        "std": 0.6625
+      },
+      "Conventions": {
+        "counts": {
+          "1.0": 15,
+          "1.5": 20,
+          "2.0": 402,
+          "2.5": 784,
+          "3.0": 1151,
+          "3.5": 908,
+          "4.0": 484,
+          "4.5": 122,
+          "5.0": 25
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.0811,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.003835,
+          "1.5": 0.005114,
+          "2.0": 0.102787,
+          "2.5": 0.20046,
+          "3.0": 0.294298,
+          "3.5": 0.232166,
+          "4.0": 0.123754,
+          "4.5": 0.031194,
+          "5.0": 0.006392
+        },
+        "std": 0.6714
+      },
+      "Grammar": {
+        "counts": {
+          "1.0": 8,
+          "1.5": 20,
+          "2.0": 544,
+          "2.5": 855,
+          "3.0": 994,
+          "3.5": 880,
+          "4.0": 447,
+          "4.5": 134,
+          "5.0": 29
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.0329,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.002046,
+          "1.5": 0.005114,
+          "2.0": 0.139095,
+          "2.5": 0.218614,
+          "3.0": 0.254155,
+          "3.5": 0.225006,
+          "4.0": 0.114293,
+          "4.5": 0.034262,
+          "5.0": 0.007415
+        },
+        "std": 0.6998
+      },
+      "Overall": {
+        "counts": {
+          "1.0": 9,
+          "1.5": 22,
+          "2.0": 339,
+          "2.5": 692,
+          "3.0": 1386,
+          "3.5": 784,
+          "4.0": 553,
+          "4.5": 98,
+          "5.0": 28
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.1053,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.002301,
+          "1.5": 0.005625,
+          "2.0": 0.086679,
+          "2.5": 0.176937,
+          "3.0": 0.354385,
+          "3.5": 0.20046,
+          "4.0": 0.141396,
+          "4.5": 0.025058,
+          "5.0": 0.007159
+        },
+        "std": 0.6467
+      },
+      "Phraseology": {
+        "counts": {
+          "1.0": 10,
+          "1.5": 11,
+          "2.0": 350,
+          "2.5": 772,
+          "3.0": 1153,
+          "3.5": 929,
+          "4.0": 553,
+          "4.5": 108,
+          "5.0": 25
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.1168,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.002557,
+          "1.5": 0.002813,
+          "2.0": 0.089491,
+          "2.5": 0.197392,
+          "3.0": 0.29481,
+          "3.5": 0.237535,
+          "4.0": 0.141396,
+          "4.5": 0.027614,
+          "5.0": 0.006392
+        },
+        "std": 0.6559
+      },
+      "Syntax": {
+        "counts": {
+          "1.0": 11,
+          "1.5": 29,
+          "2.0": 410,
+          "2.5": 839,
+          "3.0": 1250,
+          "3.5": 867,
+          "4.0": 388,
+          "4.5": 100,
+          "5.0": 17
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.0283,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.002813,
+          "1.5": 0.007415,
+          "2.0": 0.104833,
+          "2.5": 0.214523,
+          "3.0": 0.319611,
+          "3.5": 0.221682,
+          "4.0": 0.099207,
+          "4.5": 0.025569,
+          "5.0": 0.004347
+        },
+        "std": 0.6443
+      },
+      "Vocabulary": {
+        "counts": {
+          "1.0": 2,
+          "1.5": 14,
+          "2.0": 124,
+          "2.5": 528,
+          "3.0": 1503,
+          "3.5": 1007,
+          "4.0": 577,
+          "4.5": 115,
+          "5.0": 41
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.2357,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.000511,
+          "1.5": 0.00358,
+          "2.0": 0.031705,
+          "2.5": 0.135004,
+          "3.0": 0.384301,
+          "3.5": 0.257479,
+          "4.0": 0.147533,
+          "4.5": 0.029404,
+          "5.0": 0.010483
+        },
+        "std": 0.5831
+      }
+    },
+    "test": {
+      "Cohesion": {
+        "counts": {
+          "1.0": 3,
+          "1.5": 17,
+          "2.0": 214,
+          "2.5": 485,
+          "3.0": 784,
+          "3.5": 625,
+          "4.0": 354,
+          "4.5": 77,
+          "5.0": 12
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.1237,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.001167,
+          "1.5": 0.006612,
+          "2.0": 0.083236,
+          "2.5": 0.188643,
+          "3.0": 0.30494,
+          "3.5": 0.243096,
+          "4.0": 0.13769,
+          "4.5": 0.029949,
+          "5.0": 0.004667
+        },
+        "std": 0.6474
+      },
+      "Conventions": {
+        "counts": {
+          "1.0": 5,
+          "1.5": 8,
+          "2.0": 294,
+          "2.5": 495,
+          "3.0": 737,
+          "3.5": 637,
+          "4.0": 309,
+          "4.5": 75,
+          "5.0": 11
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.0772,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.001945,
+          "1.5": 0.003112,
+          "2.0": 0.114352,
+          "2.5": 0.192532,
+          "3.0": 0.286659,
+          "3.5": 0.247764,
+          "4.0": 0.120187,
+          "4.5": 0.029172,
+          "5.0": 0.004278
+        },
+        "std": 0.6604
+      },
+      "Grammar": {
+        "counts": {
+          "1.0": 1,
+          "1.5": 16,
+          "2.0": 332,
+          "2.5": 562,
+          "3.0": 729,
+          "3.5": 574,
+          "4.0": 258,
+          "4.5": 83,
+          "5.0": 16
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.0243,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.000389,
+          "1.5": 0.006223,
+          "2.0": 0.129133,
+          "2.5": 0.218592,
+          "3.0": 0.283547,
+          "3.5": 0.223259,
+          "4.0": 0.10035,
+          "4.5": 0.032283,
+          "5.0": 0.006223
+        },
+        "std": 0.6726
+      },
+      "Overall": {
+        "counts": {
+          "1.0": 2,
+          "1.5": 11,
+          "2.0": 217,
+          "2.5": 447,
+          "3.0": 949,
+          "3.5": 518,
+          "4.0": 360,
+          "4.5": 55,
+          "5.0": 12
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.1029,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.000778,
+          "1.5": 0.004278,
+          "2.0": 0.084403,
+          "2.5": 0.173862,
+          "3.0": 0.369117,
+          "3.5": 0.201478,
+          "4.0": 0.140023,
+          "4.5": 0.021392,
+          "5.0": 0.004667
+        },
+        "std": 0.6223
+      },
+      "Phraseology": {
+        "counts": {
+          "1.0": 1,
+          "1.5": 9,
+          "2.0": 215,
+          "2.5": 514,
+          "3.0": 760,
+          "3.5": 630,
+          "4.0": 364,
+          "4.5": 67,
+          "5.0": 11
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.1221,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.000389,
+          "1.5": 0.003501,
+          "2.0": 0.083625,
+          "2.5": 0.199922,
+          "3.0": 0.295605,
+          "3.5": 0.245041,
+          "4.0": 0.141579,
+          "4.5": 0.02606,
+          "5.0": 0.004278
+        },
+        "std": 0.6377
+      },
+      "Syntax": {
+        "counts": {
+          "1.0": 5,
+          "1.5": 16,
+          "2.0": 265,
+          "2.5": 555,
+          "3.0": 842,
+          "3.5": 544,
+          "4.0": 279,
+          "4.5": 54,
+          "5.0": 11
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.0301,
+        "median": 3.0,
+        "min": 1.0,
+        "proportions": {
+          "1.0": 0.001945,
+          "1.5": 0.006223,
+          "2.0": 0.103073,
+          "2.5": 0.215869,
+          "3.0": 0.327499,
+          "3.5": 0.211591,
+          "4.0": 0.108518,
+          "4.5": 0.021004,
+          "5.0": 0.004278
+        },
+        "std": 0.6354
+      },
+      "Vocabulary": {
+        "counts": {
+          "1.0": 0,
+          "1.5": 4,
+          "2.0": 100,
+          "2.5": 352,
+          "3.0": 978,
+          "3.5": 668,
+          "4.0": 376,
+          "4.5": 78,
+          "5.0": 15
+        },
+        "invalid_grid_count": 0,
+        "max": 5.0,
+        "mean": 3.2236,
+        "median": 3.0,
+        "min": 1.5,
+        "proportions": {
+          "1.0": 0.0,
+          "1.5": 0.001556,
+          "2.0": 0.038895,
+          "2.5": 0.136912,
+          "3.0": 0.380397,
+          "3.5": 0.259821,
+          "4.0": 0.146247,
+          "4.5": 0.030338,
+          "5.0": 0.005834
+        },
+        "std": 0.5739
+      }
+    }
+  },
+  "score_ranges": {
+    "development": {
+      "Cohesion": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Conventions": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Grammar": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Overall": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Phraseology": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Syntax": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Vocabulary": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      }
+    },
+    "test": {
+      "Cohesion": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Conventions": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Grammar": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Overall": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Phraseology": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Syntax": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.0,
+        "valid_grid": true
+      },
+      "Vocabulary": {
+        "allowed_grid": [
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0
+        ],
+        "max": 5.0,
+        "min": 1.5,
+        "valid_grid": true
+      }
+    }
+  },
+  "scorer_input_boundary": {
+    "allowed_columns": [
+      "text_id_kaggle",
+      "prompt",
+      "full_text"
+    ],
+    "note": "build_scorer_inputs() isolates identifier, prompt and exact text; labels, demographics, lexical features, rater fields and split indicators are forbidden in scorer-facing payloads.",
+    "verified_no_label_or_metadata_columns": true
+  },
+  "source_integrity": {
+    "files": {
+      "development": {
+        "filename": "ELLIPSE_Final_github_train.csv",
+        "rows": 3911,
+        "sha256": "782344e99668a3ff508d7410c0eb6e36da70f3b28f81c96e367f1ca04924b06c"
+      },
+      "raw_raters": {
+        "filename": "ellipsis_raw_rater_scores_anon_all_essay.csv",
+        "rows": 8890,
+        "sha256": "6972b8a960fc9f1986046aacef18792438bf90326ec55a89272932453e2f519b"
+      },
+      "test": {
+        "filename": "ELLIPSE_Final_github_test.csv",
+        "rows": 2571,
+        "sha256": "7e990c6392a9df9554d15bdd22f0b568d19095cd6676ad39cb1eaa69c977ed7a"
+      }
+    },
+    "text_content_sha256": {
+      "development": "4a2f83845b6bbd5d3b47a0c8ab770baf1c1a687d209d22b1f4bb2fea0a3fda49",
+      "raw_raters": "c9990cbe35aecc6b01639ac2dec233d9f112188a9c0e903ef5e30ad283b6a879",
+      "test": "ac73374d02dd6998df72c6fa2abd63ce9badd5681e51a40f67fd7af36a3788b1"
+    }
+  }
+}
