@@ -1,0 +1,2324 @@
+{
+  "cells": [
+    {
+      "batch_generation_seconds": 105.16823260699994,
+      "batch_size": 1,
+      "cell_id_sha256": "44d47313d971968d0ab65ac4c1c11d8d0c084bdbcd1497385b8550969612eb39",
+      "conditions": [
+        "full"
+      ],
+      "unit_count": 1,
+      "worker_index": 0,
+      "workload_targets": [
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 79.97044135599981,
+      "batch_size": 1,
+      "cell_id_sha256": "6ba797aed086d2f5d6cf77ff170d1968f433e76e9f60108e12550d1ff26f10f3",
+      "conditions": [
+        "names"
+      ],
+      "unit_count": 1,
+      "worker_index": 0,
+      "workload_targets": [
+        512
+      ]
+    },
+    {
+      "batch_generation_seconds": 80.1128334949999,
+      "batch_size": 1,
+      "cell_id_sha256": "88f4104560b0f484093cfeb5d82f9e8c526db64b1e415546ba8267e0a63b3b37",
+      "conditions": [
+        "shuffled"
+      ],
+      "unit_count": 1,
+      "worker_index": 0,
+      "workload_targets": [
+        256
+      ]
+    },
+    {
+      "batch_generation_seconds": 78.84562499599997,
+      "batch_size": 1,
+      "cell_id_sha256": "a1786179bb668c5d52e09d620edc539f9a2773c9494fbe48576b3199481c1dbd",
+      "conditions": [
+        "full"
+      ],
+      "unit_count": 1,
+      "worker_index": 0,
+      "workload_targets": [
+        256
+      ]
+    },
+    {
+      "batch_generation_seconds": 95.0463517610001,
+      "batch_size": 1,
+      "cell_id_sha256": "cd2fe9d62791da0c51ca7300283f62573852dc4acaa79a853bae96bd72169f72",
+      "conditions": [
+        "shuffled"
+      ],
+      "unit_count": 1,
+      "worker_index": 0,
+      "workload_targets": [
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 112.30103225800008,
+      "batch_size": 1,
+      "cell_id_sha256": "fe15572aacf8dbe5beb9d4d255aa0b9437ba9f7121b59e6e3f24c2b58b0fb360",
+      "conditions": [
+        "names"
+      ],
+      "unit_count": 1,
+      "worker_index": 0,
+      "workload_targets": [
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 223.8225058150001,
+      "batch_size": 2,
+      "cell_id_sha256": "0e29fbb73d13ff604490547947280b25365142e1fda1c03179f849653b84748b",
+      "conditions": [
+        "full",
+        "shuffled"
+      ],
+      "unit_count": 2,
+      "worker_index": 0,
+      "workload_targets": [
+        256
+      ]
+    },
+    {
+      "batch_generation_seconds": 236.91422209199982,
+      "batch_size": 2,
+      "cell_id_sha256": "78a67ceb54dcff05bf9f9900d4a614ff16c5a38646f958cf75c37c01c1d609df",
+      "conditions": [
+        "full",
+        "names"
+      ],
+      "unit_count": 2,
+      "worker_index": 0,
+      "workload_targets": [
+        512,
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 245.6490423719997,
+      "batch_size": 2,
+      "cell_id_sha256": "848222a93914029a12eba11db043b6c1be181e53d912f2dda92588b661423f6b",
+      "conditions": [
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 2,
+      "worker_index": 0,
+      "workload_targets": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 245.45453815999963,
+      "batch_size": 4,
+      "cell_id_sha256": "321332ab2762216e466d1d5f7d4c040721fc7e6452d892c9ca175db7fac20694",
+      "conditions": [
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 2,
+      "worker_index": 0,
+      "workload_targets": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 280.71755778299985,
+      "batch_size": 4,
+      "cell_id_sha256": "f45b731dd1c7b446db25417bfed8d271c42151be499ca041be95f976e228378b",
+      "conditions": [
+        "full",
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 4,
+      "worker_index": 0,
+      "workload_targets": [
+        256,
+        512,
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 23.22054961000049,
+      "batch_size": 8,
+      "cell_id_sha256": "740822e73e5bce46776b61b3053af48ac1221770b99dbcb3061ebcc5e2f730f4",
+      "conditions": [
+        "full",
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 6,
+      "worker_index": 0,
+      "workload_targets": [
+        256,
+        512,
+        1024,
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 134.2227936679999,
+      "batch_size": 1,
+      "cell_id_sha256": "025b5d8dc7cbdce1d9fc6c79796608de07df0a1611e4081eb70a46c5f281e17d",
+      "conditions": [
+        "shuffled"
+      ],
+      "unit_count": 1,
+      "worker_index": 1,
+      "workload_targets": [
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 71.67509123100001,
+      "batch_size": 1,
+      "cell_id_sha256": "1cda8b5a478e093e76a471c9034ef4ac6da51c89e013b6ce58f4de1b9a7d432a",
+      "conditions": [
+        "names"
+      ],
+      "unit_count": 1,
+      "worker_index": 1,
+      "workload_targets": [
+        256
+      ]
+    },
+    {
+      "batch_generation_seconds": 91.45915374900005,
+      "batch_size": 1,
+      "cell_id_sha256": "339cbfa39bc41a90a45cb58b14905c946f1d7f27dc6b3b9a6cd61d9662b220fb",
+      "conditions": [
+        "full"
+      ],
+      "unit_count": 1,
+      "worker_index": 1,
+      "workload_targets": [
+        512
+      ]
+    },
+    {
+      "batch_generation_seconds": 134.57618548100004,
+      "batch_size": 1,
+      "cell_id_sha256": "5a608b19a5042ee590d68529d8792989ac04c738c2aaf7bd1f5430b20d84cfa2",
+      "conditions": [
+        "full"
+      ],
+      "unit_count": 1,
+      "worker_index": 1,
+      "workload_targets": [
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 89.928665873,
+      "batch_size": 1,
+      "cell_id_sha256": "9abc25cc4e385bc47fe451a04abb03248c26ff2e515566afb51ec2204b5cc20a",
+      "conditions": [
+        "shuffled"
+      ],
+      "unit_count": 1,
+      "worker_index": 1,
+      "workload_targets": [
+        512
+      ]
+    },
+    {
+      "batch_generation_seconds": 98.22100258,
+      "batch_size": 1,
+      "cell_id_sha256": "de788c5908c1779db4597c859b9d41a5defa1e63c08f9e1a55be4f728f9f1b6a",
+      "conditions": [
+        "names"
+      ],
+      "unit_count": 1,
+      "worker_index": 1,
+      "workload_targets": [
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 0.21156474500003242,
+      "batch_size": 2,
+      "cell_id_sha256": "0761ac558f8c1c575fb9781d8e38b4637fa126af570499e61b227903a174eed3",
+      "conditions": [
+        "full",
+        "shuffled"
+      ],
+      "unit_count": 2,
+      "worker_index": 1,
+      "workload_targets": [
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 271.13908828199965,
+      "batch_size": 2,
+      "cell_id_sha256": "29f5db0e9cfe257ccf71d17d761ca90a9dc039fa640c994ea172ba3a6b9b5186",
+      "conditions": [
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 2,
+      "worker_index": 1,
+      "workload_targets": [
+        512,
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 245.14254074500013,
+      "batch_size": 2,
+      "cell_id_sha256": "d15b3bec3e0db8b5beaed1e9e69005ea86667d74d6adeef6f02450c8a71090e4",
+      "conditions": [
+        "full",
+        "names"
+      ],
+      "unit_count": 2,
+      "worker_index": 1,
+      "workload_targets": [
+        256,
+        512
+      ]
+    },
+    {
+      "batch_generation_seconds": 0.1831175769998481,
+      "batch_size": 4,
+      "cell_id_sha256": "b3e16e5d6c4563cd4811ba3665ba236ff403d0861d7ee44464bedd3582056306",
+      "conditions": [
+        "full",
+        "shuffled"
+      ],
+      "unit_count": 2,
+      "worker_index": 1,
+      "workload_targets": [
+        2048
+      ]
+    },
+    {
+      "batch_generation_seconds": 316.11129986700007,
+      "batch_size": 4,
+      "cell_id_sha256": "c256074ffc35641f5989d0b831336483095860bf62e00a3a4eef9b24f4789a8a",
+      "conditions": [
+        "full",
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 4,
+      "worker_index": 1,
+      "workload_targets": [
+        256,
+        512,
+        1024
+      ]
+    },
+    {
+      "batch_generation_seconds": 23.947396665999804,
+      "batch_size": 8,
+      "cell_id_sha256": "299dfc6202123faf746a1ec7c2d5bf42f083a0a4780ddc97180efbe864e8c4e2",
+      "conditions": [
+        "full",
+        "names",
+        "shuffled"
+      ],
+      "unit_count": 6,
+      "worker_index": 1,
+      "workload_targets": [
+        256,
+        512,
+        1024,
+        2048
+      ]
+    }
+  ],
+  "execution": {
+    "batch_sizes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "conditions": [
+      "full",
+      "names",
+      "shuffled"
+    ],
+    "execution_mode": "replica",
+    "generation_configuration_sha256": "04b11bef7283d34e85c3b21de992ed04fc83dbd0c943d53553d5e9ef7729ff05",
+    "gpu_configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+    "gpu_names": [
+      "Tesla T4"
+    ],
+    "headline_batch_size": 4,
+    "max_new_tokens": 1024,
+    "model_key": "qwen3-14b",
+    "repeats": 1,
+    "run_id": "kaggle-qwen3-14b-t04-v2",
+    "runtime_configuration_sha256": "ad24522a42941f99cafc9b27f581d510a02d8bde2534fa6428c32a1624328575",
+    "scoring_configuration_sha256": "16dc875ca04b52363db3f2698dbb086fc44cad3dde7c995c6830fc000d284431",
+    "seed": 42,
+    "worker_count": 2,
+    "workers": [
+      {
+        "backend_id": "hf.transformers.qwen3-14b.40c069824f42",
+        "environment": {
+          "dependencies": {
+            "accelerate": "1.12.0",
+            "bitsandbytes": "0.48.2",
+            "huggingface-hub": "0.36.0",
+            "numpy": "2.3.5",
+            "pandas": "2.2.3",
+            "protobuf": "6.32.1",
+            "safetensors": "0.6.2",
+            "sentencepiece": "0.2.1",
+            "tokenizers": "0.22.1",
+            "torch": "2.9.1+cu126",
+            "transformers": "4.57.6"
+          },
+          "git": {
+            "commit": null,
+            "working_tree_dirty": null
+          },
+          "hf_token_present": false,
+          "nvidia_smi": [
+            {
+              "driver_version": "580.178.04",
+              "index": 0,
+              "memory_total_mib": 15360,
+              "name": "Tesla T4"
+            },
+            {
+              "driver_version": "580.178.04",
+              "index": 1,
+              "memory_total_mib": 15360,
+              "name": "Tesla T4"
+            }
+          ],
+          "platform": {
+            "machine": "x86_64",
+            "release": "6.18.55+",
+            "system": "Linux"
+          },
+          "protocol": {
+            "held_out_execution_authorized": false,
+            "models_planned": [
+              "Qwen/Qwen3-14B",
+              "Qwen/Qwen3-8B",
+              "google/gemma-3-12b-it",
+              "Qwen/Qwen3-30B-A3B-Instruct-2507"
+            ],
+            "protocol_date_cairo": "2026-12-20"
+          },
+          "python_executable_kind": "venv",
+          "python_implementation": "CPython",
+          "python_version": "3.12.3",
+          "schema_version": "aes.t04_environment.v1",
+          "torch_gpu": {
+            "bf16_supported": true,
+            "cuda_available": true,
+            "cuda_version": "12.6",
+            "cudnn_version": null,
+            "device_count": 1,
+            "devices": [
+              {
+                "compute_capability": "7.5",
+                "index": 0,
+                "name": "Tesla T4",
+                "total_memory_bytes": 15636037632
+              }
+            ],
+            "imported": true,
+            "torch_version": "2.9.1+cu126"
+          }
+        },
+        "invocation": {
+          "ambiguous_restarts_this_invocation": 0,
+          "cells_executed_this_invocation": 12,
+          "cells_skipped_completed_this_invocation": 0,
+          "started_at_utc": "2026-12-21T14:42:54.687173+00:00",
+          "updated_at_utc": "2026-12-21T15:40:40.983981+00:00",
+          "wall_seconds_this_invocation": 3466.2963856710003
+        },
+        "load_seconds": 121.908342909,
+        "memory_peak": {
+          "available": true,
+          "by_gpu": {
+            "0": {
+              "max_allocated_bytes": 14337473024,
+              "max_allocated_gib": 13.35281229019165,
+              "max_reserved_bytes": 15007219712,
+              "max_reserved_gib": 13.9765625
+            }
+          },
+          "measurement_note": "PyTorch CUDA allocator peak tensor memory from load and inference; does not include every CUDA context/driver allocation",
+          "total_max_allocated_bytes": 14337473024,
+          "total_max_allocated_gib": 13.35281229019165,
+          "total_max_reserved_bytes": 15007219712,
+          "total_max_reserved_gib": 13.9765625
+        },
+        "runtime_configuration": {
+          "attn_implementation": "sdpa",
+          "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "chat_template_style": "qwen3_hybrid",
+          "compute_dtype": "float16",
+          "configuration_sha256": "ad24522a42941f99cafc9b27f581d510a02d8bde2534fa6428c32a1624328575",
+          "dependency_versions": {
+            "accelerate": "1.12.0",
+            "bitsandbytes": "0.48.2",
+            "cuda": "12.6",
+            "cudnn": null,
+            "huggingface_hub": "0.36.0",
+            "protobuf": "6.32.1",
+            "safetensors": "0.6.2",
+            "sentencepiece": "0.2.1",
+            "tokenizers": "0.22.1",
+            "torch": "2.9.1+cu126",
+            "transformers": "4.57.6"
+          },
+          "device_map": {
+            "": 0
+          },
+          "enable_thinking": false,
+          "generation_extra": {
+            "attn_implementation": "sdpa",
+            "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+            "chat_template_style": "qwen3_hybrid",
+            "compute_dtype": "float16",
+            "enable_thinking": false,
+            "quantization": "nf4"
+          },
+          "gpu_count": 1,
+          "gpu_names": [
+            "Tesla T4"
+          ],
+          "load_seconds": 121.908342909,
+          "model_id": "Qwen/Qwen3-14B",
+          "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+          "quantization": "nf4",
+          "tokenizer_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        },
+        "worker_count": 2,
+        "worker_index": 0
+      },
+      {
+        "backend_id": "hf.transformers.qwen3-14b.40c069824f42",
+        "environment": {
+          "dependencies": {
+            "accelerate": "1.12.0",
+            "bitsandbytes": "0.48.2",
+            "huggingface-hub": "0.36.0",
+            "numpy": "2.3.5",
+            "pandas": "2.2.3",
+            "protobuf": "6.32.1",
+            "safetensors": "0.6.2",
+            "sentencepiece": "0.2.1",
+            "tokenizers": "0.22.1",
+            "torch": "2.9.1+cu126",
+            "transformers": "4.57.6"
+          },
+          "git": {
+            "commit": null,
+            "working_tree_dirty": null
+          },
+          "hf_token_present": false,
+          "nvidia_smi": [
+            {
+              "driver_version": "580.178.04",
+              "index": 0,
+              "memory_total_mib": 15360,
+              "name": "Tesla T4"
+            },
+            {
+              "driver_version": "580.178.04",
+              "index": 1,
+              "memory_total_mib": 15360,
+              "name": "Tesla T4"
+            }
+          ],
+          "platform": {
+            "machine": "x86_64",
+            "release": "6.18.55+",
+            "system": "Linux"
+          },
+          "protocol": {
+            "held_out_execution_authorized": false,
+            "models_planned": [
+              "Qwen/Qwen3-14B",
+              "Qwen/Qwen3-8B",
+              "google/gemma-3-12b-it",
+              "Qwen/Qwen3-30B-A3B-Instruct-2507"
+            ],
+            "protocol_date_cairo": "2026-12-20"
+          },
+          "python_executable_kind": "venv",
+          "python_implementation": "CPython",
+          "python_version": "3.12.3",
+          "schema_version": "aes.t04_environment.v1",
+          "torch_gpu": {
+            "bf16_supported": true,
+            "cuda_available": true,
+            "cuda_version": "12.6",
+            "cudnn_version": null,
+            "device_count": 1,
+            "devices": [
+              {
+                "compute_capability": "7.5",
+                "index": 0,
+                "name": "Tesla T4",
+                "total_memory_bytes": 15636037632
+              }
+            ],
+            "imported": true,
+            "torch_version": "2.9.1+cu126"
+          }
+        },
+        "invocation": {
+          "ambiguous_restarts_this_invocation": 0,
+          "cells_executed_this_invocation": 12,
+          "cells_skipped_completed_this_invocation": 0,
+          "started_at_utc": "2026-12-21T14:42:51.482366+00:00",
+          "updated_at_utc": "2026-12-21T15:29:48.373275+00:00",
+          "wall_seconds_this_invocation": 2816.890213013
+        },
+        "load_seconds": 121.98104336300003,
+        "memory_peak": {
+          "available": true,
+          "by_gpu": {
+            "0": {
+              "max_allocated_bytes": 14574967296,
+              "max_allocated_gib": 13.57399606704712,
+              "max_reserved_bytes": 15011414016,
+              "max_reserved_gib": 13.98046875
+            }
+          },
+          "measurement_note": "PyTorch CUDA allocator peak tensor memory from load and inference; does not include every CUDA context/driver allocation",
+          "total_max_allocated_bytes": 14574967296,
+          "total_max_allocated_gib": 13.57399606704712,
+          "total_max_reserved_bytes": 15011414016,
+          "total_max_reserved_gib": 13.98046875
+        },
+        "runtime_configuration": {
+          "attn_implementation": "sdpa",
+          "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "chat_template_style": "qwen3_hybrid",
+          "compute_dtype": "float16",
+          "configuration_sha256": "ad24522a42941f99cafc9b27f581d510a02d8bde2534fa6428c32a1624328575",
+          "dependency_versions": {
+            "accelerate": "1.12.0",
+            "bitsandbytes": "0.48.2",
+            "cuda": "12.6",
+            "cudnn": null,
+            "huggingface_hub": "0.36.0",
+            "protobuf": "6.32.1",
+            "safetensors": "0.6.2",
+            "sentencepiece": "0.2.1",
+            "tokenizers": "0.22.1",
+            "torch": "2.9.1+cu126",
+            "transformers": "4.57.6"
+          },
+          "device_map": {
+            "": 0
+          },
+          "enable_thinking": false,
+          "generation_extra": {
+            "attn_implementation": "sdpa",
+            "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+            "chat_template_style": "qwen3_hybrid",
+            "compute_dtype": "float16",
+            "enable_thinking": false,
+            "quantization": "nf4"
+          },
+          "gpu_count": 1,
+          "gpu_names": [
+            "Tesla T4"
+          ],
+          "load_seconds": 121.98104336300003,
+          "model_id": "Qwen/Qwen3-14B",
+          "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+          "quantization": "nf4",
+          "tokenizer_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+        },
+        "worker_count": 2,
+        "worker_index": 1
+      }
+    ],
+    "workload_tokens": [
+      256,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "feasibility_markdown": "| Model | GPU configuration | Peak VRAM | Throughput | Median latency | P90 latency | Score availability | Schema compliance | Projected runtime |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 13.574 GiB allocated / 13.980 GiB reserved | 6.73 output tokens/s; 0.014 req/s (batch_size=4) | 163.3 s e2e (generation 163.2 s; validation/persistence 0.1295 s) | 213.8 s e2e | 0.00% (0/12) | 0.00% (0/12) | 100=755.5 min; 200=1132.2 min; 300=1508.9 min; 500=2262.3 min; 1000=4145.9 min (projected from synthetic benchmark; includes loading, 3 conditions, repeat runs, retries and checkpoint overhead) |\n",
+  "feasibility_rows": [
+    {
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Median latency": "163.3 s e2e (generation 163.2 s; validation/persistence 0.1295 s)",
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "P90 latency": "213.8 s e2e",
+      "Peak VRAM": "13.574 GiB allocated / 13.980 GiB reserved",
+      "Projected runtime": "100=755.5 min; 200=1132.2 min; 300=1508.9 min; 500=2262.3 min; 1000=4145.9 min (projected from synthetic benchmark; includes loading, 3 conditions, repeat runs, retries and checkpoint overhead)",
+      "Schema compliance": "0.00% (0/12)",
+      "Score availability": "0.00% (0/12)",
+      "Throughput": "6.73 output tokens/s; 0.014 req/s (batch_size=4)"
+    }
+  ],
+  "feasibility_table_columns": [
+    "Model",
+    "GPU configuration",
+    "Peak VRAM",
+    "Throughput",
+    "Median latency",
+    "P90 latency",
+    "Score availability",
+    "Schema compliance",
+    "Projected runtime"
+  ],
+  "held_out_execution_authorized": false,
+  "measured_vs_projected": {
+    "measured": [
+      "loading_seconds",
+      "memory_peak",
+      "initial_input_tokens",
+      "initial_output_tokens",
+      "batch_generation_seconds",
+      "extra_retry_regeneration_seconds",
+      "validation_persistence_seconds",
+      "end_to_end_latency",
+      "throughput",
+      "score_availability",
+      "schema_compliance",
+      "exact_quote_authenticity",
+      "full_response_compliance",
+      "retry_truncation_failure_rates"
+    ],
+    "note": "Measured metrics come from synthetic GPU benchmark requests. Runtime projections extrapolate those measurements to essay counts and are clearly marked basis=projected; they are not measured end-to-end experiment durations and contain no quality metrics.",
+    "projected": [
+      "runtime_for_100_200_300_500_1000_essays",
+      "repeated_run_workload",
+      "expected_transport_retries",
+      "expected_regenerations",
+      "loading_plus_checkpoint_overhead"
+    ]
+  },
+  "memory": {
+    "available": true,
+    "by_gpu": {
+      "0": {
+        "max_allocated_bytes": 14574967296,
+        "max_allocated_gib": 13.57399606704712,
+        "max_reserved_bytes": 15011414016,
+        "max_reserved_gib": 13.98046875
+      }
+    },
+    "by_worker": {
+      "0": {
+        "available": true,
+        "by_gpu": {
+          "0": {
+            "max_allocated_bytes": 14337473024,
+            "max_allocated_gib": 13.35281229019165,
+            "max_reserved_bytes": 15007219712,
+            "max_reserved_gib": 13.9765625
+          }
+        },
+        "measurement_note": "PyTorch CUDA allocator peak tensor memory from load and inference; does not include every CUDA context/driver allocation",
+        "total_max_allocated_bytes": 14337473024,
+        "total_max_allocated_gib": 13.35281229019165,
+        "total_max_reserved_bytes": 15007219712,
+        "total_max_reserved_gib": 13.9765625
+      },
+      "1": {
+        "available": true,
+        "by_gpu": {
+          "0": {
+            "max_allocated_bytes": 14574967296,
+            "max_allocated_gib": 13.57399606704712,
+            "max_reserved_bytes": 15011414016,
+            "max_reserved_gib": 13.98046875
+          }
+        },
+        "measurement_note": "PyTorch CUDA allocator peak tensor memory from load and inference; does not include every CUDA context/driver allocation",
+        "total_max_allocated_bytes": 14574967296,
+        "total_max_allocated_gib": 13.57399606704712,
+        "total_max_reserved_bytes": 15011414016,
+        "total_max_reserved_gib": 13.98046875
+      }
+    },
+    "measurement_note": "PyTorch CUDA allocator peak tensor memory from load and inference; does not include every CUDA context/driver allocation",
+    "note": "Peak CUDA allocator statistics from loaded runtime and inference; per-worker device indices are local to each worker process in replica mode and may not sum across workers.",
+    "total_max_allocated_bytes": 14574967296,
+    "total_max_allocated_gib": 13.57399606704712,
+    "total_max_reserved_bytes": 15011414016,
+    "total_max_reserved_gib": 13.98046875
+  },
+  "metrics": {
+    "by_batch_size": {
+      "1": {
+        "attempt_count": 24,
+        "attempt_status_counts": {
+          "success": 24
+        },
+        "availability": {
+          "all_scores_available_count": 0,
+          "all_scores_available_rate": 0.0,
+          "exact_quote_authentic_count": 0,
+          "exact_quote_authenticity_rate": 0.0,
+          "full_response_compliance_rate": 0.0,
+          "full_response_compliant_count": 0,
+          "schema_compliance_rate": 0.0,
+          "schema_compliant_count": 0,
+          "score_available_criteria_possible": 72,
+          "score_available_criteria_total": 0
+        },
+        "backend_failure_code_counts": {},
+        "completed_count": 0,
+        "extra_backend_call_count": 12,
+        "failed_count": 12,
+        "latency_seconds": {
+          "batch_attributed_generation": {
+            "count": 12,
+            "max": 134.57618548100004,
+            "mean": 97.62728408791664,
+            "median": 93.25275275500007,
+            "min": 71.67509123100001,
+            "p90": 132.03061752699992
+          },
+          "e2e": {
+            "count": 12,
+            "max": 269.60566990100006,
+            "mean": 195.69764093158332,
+            "median": 187.32374324800014,
+            "min": 145.73926058500012,
+            "p90": 264.23136192209995
+          },
+          "extra_generation": {
+            "count": 12,
+            "max": 134.8923068170002,
+            "mean": 97.93621452516668,
+            "median": 93.93413263950004,
+            "min": 73.92302109699995,
+            "p90": 132.0601959925001
+          },
+          "generation": {
+            "count": 12,
+            "max": 269.4684922980002,
+            "mean": 195.5634986130833,
+            "median": 187.1868853945001,
+            "min": 145.59811232799996,
+            "p90": 264.0908135195
+          },
+          "validation_persistence": {
+            "count": 12,
+            "max": 0.1421542129999125,
+            "mean": 0.13414231849997313,
+            "median": 0.1353884409999182,
+            "min": 0.12291764699989471,
+            "p90": 0.14118116730021485
+          }
+        },
+        "rates": {
+          "backend_failed_attempt_rate": 0.0,
+          "failure_rate": 1.0,
+          "regenerations_per_request": 1.0,
+          "requests_with_any_retry_rate": 1.0,
+          "requests_with_regeneration_rate": 1.0,
+          "requests_with_transport_retry_rate": 0.0,
+          "transport_retries_per_request": 0.0,
+          "truncation_attempt_rate": 0.0,
+          "truncation_request_rate": 0.0
+        },
+        "regeneration_count": 12,
+        "request_count": 12,
+        "requests_with_any_retry": 12,
+        "requests_with_regeneration": 12,
+        "requests_with_transport_retry": 0,
+        "requests_with_truncation": 0,
+        "scoring_failure_code_counts": {
+          "invalid_top_level_keys": 24,
+          "missing_criteria": 24
+        },
+        "throughput": {
+          "basis": "initial measured batch generation over summed attributed batch seconds",
+          "output_tokens_per_second": 5.828288734198489,
+          "requests_per_second": 0.010243038197185394,
+          "total_batch_generation_seconds": 1171.5274090549997,
+          "total_extra_generation_seconds": 1175.234574302
+        },
+        "timing_totals": {
+          "batch_generation_seconds": 1171.5274090549997,
+          "e2e_seconds_sum": 2348.3716911789998,
+          "extra_generation_seconds": 1175.234574302,
+          "validation_persistence_seconds": 1.6097078219996774
+        },
+        "token_usage": {
+          "all_attempts_input_tokens_sum": 44130,
+          "all_attempts_output_tokens_sum": 13656,
+          "initial_input_tokens_sum": 22065,
+          "initial_output_tokens_sum": 6828,
+          "initial_token_measurement_requests": 12
+        },
+        "transport_retry_count": 0,
+        "truncated_attempt_count": 0
+      },
+      "2": {
+        "attempt_count": 22,
+        "attempt_status_counts": {
+          "resource_failure": 2,
+          "success": 20
+        },
+        "availability": {
+          "all_scores_available_count": 0,
+          "all_scores_available_rate": 0.0,
+          "exact_quote_authentic_count": 0,
+          "exact_quote_authenticity_rate": 0.0,
+          "full_response_compliance_rate": 0.0,
+          "full_response_compliant_count": 0,
+          "schema_compliance_rate": 0.0,
+          "schema_compliant_count": 0,
+          "score_available_criteria_possible": 72,
+          "score_available_criteria_total": 0
+        },
+        "backend_failure_code_counts": {
+          "cuda_out_of_memory": 2
+        },
+        "completed_count": 0,
+        "extra_backend_call_count": 10,
+        "failed_count": 12,
+        "latency_seconds": {
+          "batch_attributed_generation": {
+            "count": 12,
+            "max": 135.56954414099982,
+            "mean": 101.90658033758329,
+            "median": 120.51419070924999,
+            "min": 0.10578237250001621,
+            "p90": 134.29504184549984
+          },
+          "e2e": {
+            "count": 12,
+            "max": 235.27509535699983,
+            "mean": 177.42351046566657,
+            "median": 206.38075066674992,
+            "min": 0.1778039364999131,
+            "p90": 231.1577167044996
+          },
+          "extra_generation": {
+            "count": 12,
+            "max": 112.31848826100031,
+            "mean": 75.39696642616668,
+            "median": 84.92452619050005,
+            "min": 0.0,
+            "p90": 104.28940620219974
+          },
+          "generation": {
+            "count": 12,
+            "max": 235.14300944700017,
+            "mean": 177.30354676374998,
+            "median": 206.25769929274998,
+            "min": 0.10578237250001621,
+            "p90": 231.03919365079952
+          },
+          "validation_persistence": {
+            "count": 12,
+            "max": 0.14102579299969875,
+            "mean": 0.11996370191657964,
+            "median": 0.12784755999996378,
+            "min": 0.0720215639998969,
+            "p90": 0.1399415547999979
+          }
+        },
+        "rates": {
+          "backend_failed_attempt_rate": 0.09090909090909091,
+          "failure_rate": 1.0,
+          "regenerations_per_request": 0.8333333333333334,
+          "requests_with_any_retry_rate": 0.8333333333333334,
+          "requests_with_regeneration_rate": 0.8333333333333334,
+          "requests_with_transport_retry_rate": 0.0,
+          "transport_retries_per_request": 0.0,
+          "truncation_attempt_rate": 0.0,
+          "truncation_request_rate": 0.0
+        },
+        "regeneration_count": 10,
+        "request_count": 12,
+        "requests_with_any_retry": 10,
+        "requests_with_regeneration": 10,
+        "requests_with_transport_retry": 0,
+        "requests_with_truncation": 0,
+        "scoring_failure_code_counts": {
+          "invalid_top_level_keys": 20,
+          "missing_criteria": 20
+        },
+        "throughput": {
+          "basis": "initial measured batch generation over summed attributed batch seconds",
+          "output_tokens_per_second": 4.616973687483054,
+          "requests_per_second": 0.009812909006340178,
+          "total_batch_generation_seconds": 1222.8789640509995,
+          "total_extra_generation_seconds": 904.7635971140003
+        },
+        "timing_totals": {
+          "batch_generation_seconds": 1222.8789640509995,
+          "e2e_seconds_sum": 2129.0821255879987,
+          "extra_generation_seconds": 904.7635971140003,
+          "validation_persistence_seconds": 1.4395644229989557
+        },
+        "token_usage": {
+          "all_attempts_input_tokens_sum": 31478,
+          "all_attempts_output_tokens_sum": 11306,
+          "initial_input_tokens_sum": 15739,
+          "initial_output_tokens_sum": 5646,
+          "initial_token_measurement_requests": 10
+        },
+        "transport_retry_count": 0,
+        "truncated_attempt_count": 0
+      },
+      "4": {
+        "attempt_count": 22,
+        "attempt_status_counts": {
+          "resource_failure": 2,
+          "success": 20
+        },
+        "availability": {
+          "all_scores_available_count": 0,
+          "all_scores_available_rate": 0.0,
+          "exact_quote_authentic_count": 0,
+          "exact_quote_authenticity_rate": 0.0,
+          "full_response_compliance_rate": 0.0,
+          "full_response_compliant_count": 0,
+          "schema_compliance_rate": 0.0,
+          "schema_compliant_count": 0,
+          "score_available_criteria_possible": 72,
+          "score_available_criteria_total": 0
+        },
+        "backend_failure_code_counts": {
+          "cuda_out_of_memory": 2
+        },
+        "completed_count": 0,
+        "extra_backend_call_count": 10,
+        "failed_count": 12,
+        "latency_seconds": {
+          "batch_attributed_generation": {
+            "count": 12,
+            "max": 122.72726907999981,
+            "mean": 70.20554278224995,
+            "median": 74.60360720624999,
+            "min": 0.09155878849992405,
+            "p90": 118.35732466867485
+          },
+          "e2e": {
+            "count": 12,
+            "max": 234.92232314999978,
+            "mean": 146.28356233674995,
+            "median": 163.29321272725008,
+            "min": 0.16885207649988843,
+            "p90": 213.83810541477473
+          },
+          "extra_generation": {
+            "count": 12,
+            "max": 112.07052060800015,
+            "mean": 75.95375459958329,
+            "median": 85.4594263465001,
+            "min": 0.0,
+            "p90": 104.4045125453
+          },
+          "generation": {
+            "count": 12,
+            "max": 234.79778968799997,
+            "mean": 146.15929738183323,
+            "median": 163.15968463825004,
+            "min": 0.09155878849992405,
+            "p90": 213.70155023067468
+          },
+          "validation_persistence": {
+            "count": 12,
+            "max": 0.14398578300006193,
+            "mean": 0.1242649549167254,
+            "median": 0.12950917300008769,
+            "min": 0.07729328799996438,
+            "p90": 0.14215124189995548
+          }
+        },
+        "rates": {
+          "backend_failed_attempt_rate": 0.09090909090909091,
+          "failure_rate": 1.0,
+          "regenerations_per_request": 0.8333333333333334,
+          "requests_with_any_retry_rate": 0.8333333333333334,
+          "requests_with_regeneration_rate": 0.8333333333333334,
+          "requests_with_transport_retry_rate": 0.0,
+          "transport_retries_per_request": 0.0,
+          "truncation_attempt_rate": 0.0,
+          "truncation_request_rate": 0.0
+        },
+        "regeneration_count": 10,
+        "request_count": 12,
+        "requests_with_any_retry": 10,
+        "requests_with_regeneration": 10,
+        "requests_with_transport_retry": 0,
+        "requests_with_truncation": 0,
+        "scoring_failure_code_counts": {
+          "invalid_top_level_keys": 20,
+          "missing_criteria": 20
+        },
+        "throughput": {
+          "basis": "initial measured batch generation over summed attributed batch seconds",
+          "output_tokens_per_second": 6.73261181289764,
+          "requests_per_second": 0.014243889590051425,
+          "total_batch_generation_seconds": 842.4665133869994,
+          "total_extra_generation_seconds": 911.4450551949994
+        },
+        "timing_totals": {
+          "batch_generation_seconds": 842.4665133869994,
+          "e2e_seconds_sum": 1755.4027480409995,
+          "extra_generation_seconds": 911.4450551949994,
+          "validation_persistence_seconds": 1.4911794590007048
+        },
+        "token_usage": {
+          "all_attempts_input_tokens_sum": 31478,
+          "all_attempts_output_tokens_sum": 11332,
+          "initial_input_tokens_sum": 15739,
+          "initial_output_tokens_sum": 5672,
+          "initial_token_measurement_requests": 10
+        },
+        "transport_retry_count": 0,
+        "truncated_attempt_count": 0
+      },
+      "8": {
+        "attempt_count": 12,
+        "attempt_status_counts": {
+          "resource_failure": 12
+        },
+        "availability": {
+          "all_scores_available_count": 0,
+          "all_scores_available_rate": 0.0,
+          "exact_quote_authentic_count": 0,
+          "exact_quote_authenticity_rate": 0.0,
+          "full_response_compliance_rate": 0.0,
+          "full_response_compliant_count": 0,
+          "schema_compliance_rate": 0.0,
+          "schema_compliant_count": 0,
+          "score_available_criteria_possible": 72,
+          "score_available_criteria_total": 0
+        },
+        "backend_failure_code_counts": {
+          "cuda_out_of_memory": 12
+        },
+        "completed_count": 0,
+        "extra_backend_call_count": 0,
+        "failed_count": 12,
+        "latency_seconds": {
+          "batch_attributed_generation": {
+            "count": 12,
+            "max": 3.991232777666634,
+            "mean": 3.930662189666691,
+            "median": 3.930662189666691,
+            "min": 3.8700916016667484,
+            "p90": 3.991232777666634
+          },
+          "e2e": {
+            "count": 12,
+            "max": 4.074864516666517,
+            "mean": 4.00320509375005,
+            "median": 4.001413651167013,
+            "min": 3.9369183366669254,
+            "p90": 4.069189628266591
+          },
+          "extra_generation": {
+            "count": 12,
+            "max": 0.0,
+            "mean": 0.0,
+            "median": 0.0,
+            "min": 0.0,
+            "p90": 0.0
+          },
+          "generation": {
+            "count": 12,
+            "max": 3.991232777666634,
+            "mean": 3.930662189666691,
+            "median": 3.930662189666691,
+            "min": 3.8700916016667484,
+            "p90": 3.991232777666634
+          },
+          "validation_persistence": {
+            "count": 12,
+            "max": 0.08363173899988396,
+            "mean": 0.07254290408335844,
+            "median": 0.070756816499852,
+            "min": 0.06559792500002004,
+            "p90": 0.07795685059995776
+          }
+        },
+        "rates": {
+          "backend_failed_attempt_rate": 1.0,
+          "failure_rate": 1.0,
+          "regenerations_per_request": 0.0,
+          "requests_with_any_retry_rate": 0.0,
+          "requests_with_regeneration_rate": 0.0,
+          "requests_with_transport_retry_rate": 0.0,
+          "transport_retries_per_request": 0.0,
+          "truncation_attempt_rate": 0.0,
+          "truncation_request_rate": 0.0
+        },
+        "regeneration_count": 0,
+        "request_count": 12,
+        "requests_with_any_retry": 0,
+        "requests_with_regeneration": 0,
+        "requests_with_transport_retry": 0,
+        "requests_with_truncation": 0,
+        "scoring_failure_code_counts": {},
+        "throughput": {
+          "basis": "initial measured batch generation over summed attributed batch seconds",
+          "output_tokens_per_second": null,
+          "requests_per_second": 0.2544100591062996,
+          "total_batch_generation_seconds": 47.16794627600029,
+          "total_extra_generation_seconds": 0.0
+        },
+        "timing_totals": {
+          "batch_generation_seconds": 47.16794627600029,
+          "e2e_seconds_sum": 48.038461125000595,
+          "extra_generation_seconds": 0.0,
+          "validation_persistence_seconds": 0.8705148490003012
+        },
+        "token_usage": {
+          "all_attempts_input_tokens_sum": 0,
+          "all_attempts_output_tokens_sum": 0,
+          "initial_input_tokens_sum": 0,
+          "initial_output_tokens_sum": 0,
+          "initial_token_measurement_requests": 0
+        },
+        "transport_retry_count": 0,
+        "truncated_attempt_count": 0
+      }
+    },
+    "headline_batch_size": 4,
+    "overall": {
+      "attempt_count": 80,
+      "attempt_status_counts": {
+        "resource_failure": 16,
+        "success": 64
+      },
+      "availability": {
+        "all_scores_available_count": 0,
+        "all_scores_available_rate": 0.0,
+        "exact_quote_authentic_count": 0,
+        "exact_quote_authenticity_rate": 0.0,
+        "full_response_compliance_rate": 0.0,
+        "full_response_compliant_count": 0,
+        "schema_compliance_rate": 0.0,
+        "schema_compliant_count": 0,
+        "score_available_criteria_possible": 288,
+        "score_available_criteria_total": 0
+      },
+      "backend_failure_code_counts": {
+        "cuda_out_of_memory": 16
+      },
+      "completed_count": 0,
+      "extra_backend_call_count": 32,
+      "failed_count": 48,
+      "latency_seconds": {
+        "batch_attributed_generation": {
+          "count": 48,
+          "max": 135.56954414099982,
+          "mean": 68.41751734935414,
+          "median": 79.02782496675002,
+          "min": 0.09155878849992405,
+          "p90": 122.82452118599986
+        },
+        "e2e": {
+          "count": 48,
+          "max": 269.60566990100006,
+          "mean": 130.85197970693747,
+          "median": 165.19962758387493,
+          "min": 0.16885207649988843,
+          "p90": 227.29463791149976
+        },
+        "extra_generation": {
+          "count": 48,
+          "max": 134.8923068170002,
+          "mean": 62.32173388772916,
+          "median": 80.12410954849986,
+          "min": 0.0,
+          "p90": 107.25954392279989
+        },
+        "generation": {
+          "count": 48,
+          "max": 269.4684922980002,
+          "mean": 130.73925123708332,
+          "median": 165.06064778787498,
+          "min": 0.09155878849992405,
+          "p90": 227.16834426559979
+        },
+        "validation_persistence": {
+          "count": 48,
+          "max": 0.14398578300006193,
+          "mean": 0.11272846985415914,
+          "median": 0.1267557839997835,
+          "min": 0.06559792500002004,
+          "p90": 0.14106253219983955
+        }
+      },
+      "rates": {
+        "backend_failed_attempt_rate": 0.2,
+        "failure_rate": 1.0,
+        "regenerations_per_request": 0.6666666666666666,
+        "requests_with_any_retry_rate": 0.6666666666666666,
+        "requests_with_regeneration_rate": 0.6666666666666666,
+        "requests_with_transport_retry_rate": 0.0,
+        "transport_retries_per_request": 0.0,
+        "truncation_attempt_rate": 0.0,
+        "truncation_request_rate": 0.0
+      },
+      "regeneration_count": 32,
+      "request_count": 48,
+      "requests_with_any_retry": 32,
+      "requests_with_regeneration": 32,
+      "requests_with_transport_retry": 0,
+      "requests_with_truncation": 0,
+      "scoring_failure_code_counts": {
+        "invalid_top_level_keys": 64,
+        "missing_criteria": 64
+      },
+      "throughput": {
+        "basis": "initial measured batch generation over summed attributed batch seconds",
+        "output_tokens_per_second": 5.525509859358195,
+        "requests_per_second": 0.014616139824159229,
+        "total_batch_generation_seconds": 3284.040832768999,
+        "total_extra_generation_seconds": 2991.443226611
+      },
+      "timing_totals": {
+        "batch_generation_seconds": 3284.040832768999,
+        "e2e_seconds_sum": 6280.895025932999,
+        "extra_generation_seconds": 2991.443226611,
+        "validation_persistence_seconds": 5.410966552999639
+      },
+      "token_usage": {
+        "all_attempts_input_tokens_sum": 107086,
+        "all_attempts_output_tokens_sum": 36294,
+        "initial_input_tokens_sum": 53543,
+        "initial_output_tokens_sum": 18146,
+        "initial_token_measurement_requests": 32
+      },
+      "transport_retry_count": 0,
+      "truncated_attempt_count": 0
+    }
+  },
+  "model": {
+    "architecture": "Qwen3ForCausalLM",
+    "attn_implementation": "sdpa",
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "chat_template_style": "qwen3_hybrid",
+    "compute_dtype": "float16",
+    "default_execution_mode": "replica",
+    "family": "qwen3",
+    "fp16_compatible": true,
+    "gated": false,
+    "key": "qwen3-14b",
+    "license": "apache-2.0",
+    "max_context_tokens": 40960,
+    "min_gpus": 1,
+    "model_id": "Qwen/Qwen3-14B",
+    "notes": "Primary confirmatory checkpoint. NF4 weights with FP16 compute are expected to fit one 15 GiB T4; measured fit and throughput remain cloud-execution gates. Non-thinking chat template required.",
+    "parameter_count": 14768307200,
+    "quantization": "nf4",
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "role": "primary",
+    "supports_system_message": true,
+    "tokenizer_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "verification_source": "https://huggingface.co/api/models/Qwen/Qwen3-14B",
+    "verified_at": "2026-12-21"
+  },
+  "official_rubric_used": false,
+  "projection_markdown": "| Model | GPU configuration | Batch size | Essay count | Basis | Base requests | Repeated-run requests | Total requests | Expected extra retry/regeneration calls | Loading seconds | Generation seconds | Retry/regeneration seconds | Checkpoint validation/persistence seconds | Total seconds | Total minutes | Total hours |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 1 | 100 | projected | 300 | 300 | 600 | 600.0 | 121.98104336300003 | 27975.825826500022 | 29380.864357550003 | 40.61653229997546 | 57519.287759713 | 958.6547959952167 | 15.977579933253612 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 1 | 200 | projected | 600 | 300 | 900 | 900.0 | 121.98104336300003 | 41963.738739750035 | 44071.296536325004 | 60.92479844996319 | 86217.941117888 | 1436.9656852981332 | 23.94942808830222 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 1 | 300 | projected | 900 | 300 | 1200 | 1200.0 | 121.98104336300003 | 55951.651653000044 | 58761.728715100006 | 81.23306459995092 | 114916.594476063 | 1915.2765746010498 | 31.92127624335083 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 1 | 500 | projected | 1500 | 300 | 1800 | 1800.0 | 121.98104336300003 | 83927.47747950007 | 88142.59307265001 | 121.84959689992638 | 172313.901192413 | 2871.8983532068833 | 47.864972553448055 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 1 | 1000 | projected | 3000 | 300 | 3300 | 3300.0 | 121.98104336300003 | 153867.04204575013 | 161594.75396652502 | 223.39092764986503 | 315807.167983288 | 5263.452799721466 | 87.7242133286911 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 2 | 100 | projected | 300 | 300 | 600 | 500.0 | 121.98104336300003 | 36154.257212774995 | 22619.089927850004 | 38.35426799998913 | 58933.68245198798 | 982.2280408664664 | 16.37046734777444 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 2 | 200 | projected | 600 | 300 | 900 | 750.0 | 121.98104336300003 | 54231.3858191625 | 33928.63489177501 | 57.5314019999837 | 88339.53315630047 | 1472.325552605008 | 24.538759210083466 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 2 | 300 | projected | 900 | 300 | 1200 | 1000.0 | 121.98104336300003 | 72308.51442554999 | 45238.17985570001 | 76.70853599997827 | 117745.38386061297 | 1962.4230643435496 | 32.707051072392495 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 2 | 500 | projected | 1500 | 300 | 1800 | 1500.0 | 121.98104336300003 | 108462.771638325 | 67857.26978355001 | 115.0628039999674 | 176557.08526923796 | 2942.618087820633 | 49.04363479701054 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 2 | 1000 | projected | 3000 | 300 | 3300 | 2750.0 | 121.98104336300003 | 198848.4146702625 | 124404.99460317503 | 210.94847399994023 | 323586.3387908004 | 5393.105646513341 | 89.88509410855568 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 4 | 100 | projected | 300 | 300 | 600 | 500.0 | 121.98104336300003 | 22381.082161874998 | 22786.126379874986 | 38.852751900026306 | 45328.04233701301 | 755.4673722835502 | 12.591122871392502 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 4 | 200 | projected | 600 | 300 | 900 | 750.0 | 121.98104336300003 | 33571.62324281249 | 34179.18956981248 | 58.27912785003946 | 67931.072983838 | 1132.1845497306335 | 18.869742495510557 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 4 | 300 | projected | 900 | 300 | 1200 | 1000.0 | 121.98104336300003 | 44762.164323749996 | 45572.25275974997 | 77.70550380005261 | 90534.10363066303 | 1508.901727177717 | 25.14836211962862 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 4 | 500 | projected | 1500 | 300 | 1800 | 1500.0 | 121.98104336300003 | 67143.24648562499 | 68358.37913962496 | 116.55825570007892 | 135740.16492431302 | 2262.3360820718835 | 37.70560136786473 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 4 | 1000 | projected | 3000 | 300 | 3300 | 2750.0 | 121.98104336300003 | 123095.95189031248 | 125323.69508931242 | 213.69013545014468 | 248755.31815843805 | 4145.921969307301 | 69.09869948845501 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 8 | 100 | projected | 300 | 300 | 600 | 0.0 | 121.98104336300003 | 1179.1986569000073 | 0.0 | 21.227044949955598 | 1322.406745212963 | 22.04011242021605 | 0.36733520700360084 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 8 | 200 | projected | 600 | 300 | 900 | 0.0 | 121.98104336300003 | 1768.797985350011 | 0.0 | 31.840567424933397 | 1922.6195961379444 | 32.043659935632405 | 0.5340609989272068 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 8 | 300 | projected | 900 | 300 | 1200 | 0.0 | 121.98104336300003 | 2358.3973138000147 | 0.0 | 42.454089899911196 | 2522.832447062926 | 42.04720745104876 | 0.7007867908508127 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 8 | 500 | projected | 1500 | 300 | 1800 | 0.0 | 121.98104336300003 | 3537.595970700022 | 0.0 | 63.681134849866794 | 3723.258148912889 | 62.05430248188148 | 1.0342383746980246 |\n| Qwen/Qwen3-14B (qwen3-14b); replica, workers=2 | 2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute | 8 | 1000 | projected | 3000 | 300 | 3300 | 0.0 | 121.98104336300003 | 6485.59261295004 | 0.0 | 116.74874722475579 | 6724.322403537796 | 112.07204005896327 | 1.8678673343160546 |\n",
+  "projection_rows": [
+    {
+      "Base requests": 300,
+      "Basis": "projected",
+      "Batch size": 1,
+      "Checkpoint validation/persistence seconds": 40.61653229997546,
+      "Essay count": 100,
+      "Expected extra retry/regeneration calls": 600.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 27975.825826500022,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 29380.864357550003,
+      "Total hours": 15.977579933253612,
+      "Total minutes": 958.6547959952167,
+      "Total requests": 600,
+      "Total seconds": 57519.287759713
+    },
+    {
+      "Base requests": 600,
+      "Basis": "projected",
+      "Batch size": 1,
+      "Checkpoint validation/persistence seconds": 60.92479844996319,
+      "Essay count": 200,
+      "Expected extra retry/regeneration calls": 900.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 41963.738739750035,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 44071.296536325004,
+      "Total hours": 23.94942808830222,
+      "Total minutes": 1436.9656852981332,
+      "Total requests": 900,
+      "Total seconds": 86217.941117888
+    },
+    {
+      "Base requests": 900,
+      "Basis": "projected",
+      "Batch size": 1,
+      "Checkpoint validation/persistence seconds": 81.23306459995092,
+      "Essay count": 300,
+      "Expected extra retry/regeneration calls": 1200.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 55951.651653000044,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 58761.728715100006,
+      "Total hours": 31.92127624335083,
+      "Total minutes": 1915.2765746010498,
+      "Total requests": 1200,
+      "Total seconds": 114916.594476063
+    },
+    {
+      "Base requests": 1500,
+      "Basis": "projected",
+      "Batch size": 1,
+      "Checkpoint validation/persistence seconds": 121.84959689992638,
+      "Essay count": 500,
+      "Expected extra retry/regeneration calls": 1800.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 83927.47747950007,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 88142.59307265001,
+      "Total hours": 47.864972553448055,
+      "Total minutes": 2871.8983532068833,
+      "Total requests": 1800,
+      "Total seconds": 172313.901192413
+    },
+    {
+      "Base requests": 3000,
+      "Basis": "projected",
+      "Batch size": 1,
+      "Checkpoint validation/persistence seconds": 223.39092764986503,
+      "Essay count": 1000,
+      "Expected extra retry/regeneration calls": 3300.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 153867.04204575013,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 161594.75396652502,
+      "Total hours": 87.7242133286911,
+      "Total minutes": 5263.452799721466,
+      "Total requests": 3300,
+      "Total seconds": 315807.167983288
+    },
+    {
+      "Base requests": 300,
+      "Basis": "projected",
+      "Batch size": 2,
+      "Checkpoint validation/persistence seconds": 38.35426799998913,
+      "Essay count": 100,
+      "Expected extra retry/regeneration calls": 500.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 36154.257212774995,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 22619.089927850004,
+      "Total hours": 16.37046734777444,
+      "Total minutes": 982.2280408664664,
+      "Total requests": 600,
+      "Total seconds": 58933.68245198798
+    },
+    {
+      "Base requests": 600,
+      "Basis": "projected",
+      "Batch size": 2,
+      "Checkpoint validation/persistence seconds": 57.5314019999837,
+      "Essay count": 200,
+      "Expected extra retry/regeneration calls": 750.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 54231.3858191625,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 33928.63489177501,
+      "Total hours": 24.538759210083466,
+      "Total minutes": 1472.325552605008,
+      "Total requests": 900,
+      "Total seconds": 88339.53315630047
+    },
+    {
+      "Base requests": 900,
+      "Basis": "projected",
+      "Batch size": 2,
+      "Checkpoint validation/persistence seconds": 76.70853599997827,
+      "Essay count": 300,
+      "Expected extra retry/regeneration calls": 1000.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 72308.51442554999,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 45238.17985570001,
+      "Total hours": 32.707051072392495,
+      "Total minutes": 1962.4230643435496,
+      "Total requests": 1200,
+      "Total seconds": 117745.38386061297
+    },
+    {
+      "Base requests": 1500,
+      "Basis": "projected",
+      "Batch size": 2,
+      "Checkpoint validation/persistence seconds": 115.0628039999674,
+      "Essay count": 500,
+      "Expected extra retry/regeneration calls": 1500.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 108462.771638325,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 67857.26978355001,
+      "Total hours": 49.04363479701054,
+      "Total minutes": 2942.618087820633,
+      "Total requests": 1800,
+      "Total seconds": 176557.08526923796
+    },
+    {
+      "Base requests": 3000,
+      "Basis": "projected",
+      "Batch size": 2,
+      "Checkpoint validation/persistence seconds": 210.94847399994023,
+      "Essay count": 1000,
+      "Expected extra retry/regeneration calls": 2750.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 198848.4146702625,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 124404.99460317503,
+      "Total hours": 89.88509410855568,
+      "Total minutes": 5393.105646513341,
+      "Total requests": 3300,
+      "Total seconds": 323586.3387908004
+    },
+    {
+      "Base requests": 300,
+      "Basis": "projected",
+      "Batch size": 4,
+      "Checkpoint validation/persistence seconds": 38.852751900026306,
+      "Essay count": 100,
+      "Expected extra retry/regeneration calls": 500.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 22381.082161874998,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 22786.126379874986,
+      "Total hours": 12.591122871392502,
+      "Total minutes": 755.4673722835502,
+      "Total requests": 600,
+      "Total seconds": 45328.04233701301
+    },
+    {
+      "Base requests": 600,
+      "Basis": "projected",
+      "Batch size": 4,
+      "Checkpoint validation/persistence seconds": 58.27912785003946,
+      "Essay count": 200,
+      "Expected extra retry/regeneration calls": 750.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 33571.62324281249,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 34179.18956981248,
+      "Total hours": 18.869742495510557,
+      "Total minutes": 1132.1845497306335,
+      "Total requests": 900,
+      "Total seconds": 67931.072983838
+    },
+    {
+      "Base requests": 900,
+      "Basis": "projected",
+      "Batch size": 4,
+      "Checkpoint validation/persistence seconds": 77.70550380005261,
+      "Essay count": 300,
+      "Expected extra retry/regeneration calls": 1000.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 44762.164323749996,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 45572.25275974997,
+      "Total hours": 25.14836211962862,
+      "Total minutes": 1508.901727177717,
+      "Total requests": 1200,
+      "Total seconds": 90534.10363066303
+    },
+    {
+      "Base requests": 1500,
+      "Basis": "projected",
+      "Batch size": 4,
+      "Checkpoint validation/persistence seconds": 116.55825570007892,
+      "Essay count": 500,
+      "Expected extra retry/regeneration calls": 1500.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 67143.24648562499,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 68358.37913962496,
+      "Total hours": 37.70560136786473,
+      "Total minutes": 2262.3360820718835,
+      "Total requests": 1800,
+      "Total seconds": 135740.16492431302
+    },
+    {
+      "Base requests": 3000,
+      "Basis": "projected",
+      "Batch size": 4,
+      "Checkpoint validation/persistence seconds": 213.69013545014468,
+      "Essay count": 1000,
+      "Expected extra retry/regeneration calls": 2750.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 123095.95189031248,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 125323.69508931242,
+      "Total hours": 69.09869948845501,
+      "Total minutes": 4145.921969307301,
+      "Total requests": 3300,
+      "Total seconds": 248755.31815843805
+    },
+    {
+      "Base requests": 300,
+      "Basis": "projected",
+      "Batch size": 8,
+      "Checkpoint validation/persistence seconds": 21.227044949955598,
+      "Essay count": 100,
+      "Expected extra retry/regeneration calls": 0.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 1179.1986569000073,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 0.0,
+      "Total hours": 0.36733520700360084,
+      "Total minutes": 22.04011242021605,
+      "Total requests": 600,
+      "Total seconds": 1322.406745212963
+    },
+    {
+      "Base requests": 600,
+      "Basis": "projected",
+      "Batch size": 8,
+      "Checkpoint validation/persistence seconds": 31.840567424933397,
+      "Essay count": 200,
+      "Expected extra retry/regeneration calls": 0.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 1768.797985350011,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 0.0,
+      "Total hours": 0.5340609989272068,
+      "Total minutes": 32.043659935632405,
+      "Total requests": 900,
+      "Total seconds": 1922.6195961379444
+    },
+    {
+      "Base requests": 900,
+      "Basis": "projected",
+      "Batch size": 8,
+      "Checkpoint validation/persistence seconds": 42.454089899911196,
+      "Essay count": 300,
+      "Expected extra retry/regeneration calls": 0.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 2358.3973138000147,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 0.0,
+      "Total hours": 0.7007867908508127,
+      "Total minutes": 42.04720745104876,
+      "Total requests": 1200,
+      "Total seconds": 2522.832447062926
+    },
+    {
+      "Base requests": 1500,
+      "Basis": "projected",
+      "Batch size": 8,
+      "Checkpoint validation/persistence seconds": 63.681134849866794,
+      "Essay count": 500,
+      "Expected extra retry/regeneration calls": 0.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 3537.595970700022,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 0.0,
+      "Total hours": 1.0342383746980246,
+      "Total minutes": 62.05430248188148,
+      "Total requests": 1800,
+      "Total seconds": 3723.258148912889
+    },
+    {
+      "Base requests": 3000,
+      "Basis": "projected",
+      "Batch size": 8,
+      "Checkpoint validation/persistence seconds": 116.74874722475579,
+      "Essay count": 1000,
+      "Expected extra retry/regeneration calls": 0.0,
+      "GPU configuration": "2x Tesla T4; 2 independent replica worker(s) (1 GPU each); nf4 weights, float16 compute",
+      "Generation seconds": 6485.59261295004,
+      "Loading seconds": 121.98104336300003,
+      "Model": "Qwen/Qwen3-14B (qwen3-14b); replica, workers=2",
+      "Repeated-run requests": 300,
+      "Retry/regeneration seconds": 0.0,
+      "Total hours": 1.8678673343160546,
+      "Total minutes": 112.07204005896327,
+      "Total requests": 3300,
+      "Total seconds": 6724.322403537796
+    }
+  ],
+  "projection_table_columns": [
+    "Model",
+    "GPU configuration",
+    "Batch size",
+    "Essay count",
+    "Basis",
+    "Base requests",
+    "Repeated-run requests",
+    "Total requests",
+    "Expected extra retry/regeneration calls",
+    "Loading seconds",
+    "Generation seconds",
+    "Retry/regeneration seconds",
+    "Checkpoint validation/persistence seconds",
+    "Total seconds",
+    "Total minutes",
+    "Total hours"
+  ],
+  "projections": {
+    "basis": "projected_from_measured_synthetic_benchmark",
+    "by_batch_size": {
+      "1": {
+        "assumptions": {
+          "conditions_per_essay": 3,
+          "execution_mode": "replica",
+          "load_workers_in_parallel": true,
+          "loading_seconds_per_worker_measured": 121.98104336300003,
+          "note": "Projection assumes same throughput/latency as synthetic benchmark, parallel independent replica workers for replica mode, one batch time per request, observed retry/regeneration rates, and sequential checkpoint validation/persistence per request; it excludes human labeling, held-out collection and analysis time.",
+          "parallel_workers_used_in_projection": 2,
+          "per_request_attributed_generation_seconds_median": 93.25275275500007,
+          "per_request_validation_persistence_seconds_median": 0.1353884409999182,
+          "regenerations_per_request_measured": 1.0,
+          "repeat_subset_n": 50,
+          "repeats_total_runs_on_subset": 3,
+          "retry_call_seconds_basis": "measured_extra_retry_regeneration_call_average",
+          "retry_call_seconds_estimate": 97.93621452516668,
+          "transport_retries_per_request_measured": 0.0
+        },
+        "available": true,
+        "basis": "projected_from_measured_synthetic_benchmark",
+        "essay_counts": [
+          100,
+          200,
+          300,
+          500,
+          1000
+        ],
+        "projections": [
+          {
+            "base_requests": 300,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 40.61653229997546,
+            "essay_count": 100,
+            "expected_extra_retry_regeneration_calls": 600.0,
+            "generation_seconds": 27975.825826500022,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 29380.864357550003,
+            "total_hours": 15.977579933253612,
+            "total_minutes": 958.6547959952167,
+            "total_requests": 600,
+            "total_seconds": 57519.287759713
+          },
+          {
+            "base_requests": 600,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 60.92479844996319,
+            "essay_count": 200,
+            "expected_extra_retry_regeneration_calls": 900.0,
+            "generation_seconds": 41963.738739750035,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 44071.296536325004,
+            "total_hours": 23.94942808830222,
+            "total_minutes": 1436.9656852981332,
+            "total_requests": 900,
+            "total_seconds": 86217.941117888
+          },
+          {
+            "base_requests": 900,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 81.23306459995092,
+            "essay_count": 300,
+            "expected_extra_retry_regeneration_calls": 1200.0,
+            "generation_seconds": 55951.651653000044,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 58761.728715100006,
+            "total_hours": 31.92127624335083,
+            "total_minutes": 1915.2765746010498,
+            "total_requests": 1200,
+            "total_seconds": 114916.594476063
+          },
+          {
+            "base_requests": 1500,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 121.84959689992638,
+            "essay_count": 500,
+            "expected_extra_retry_regeneration_calls": 1800.0,
+            "generation_seconds": 83927.47747950007,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 88142.59307265001,
+            "total_hours": 47.864972553448055,
+            "total_minutes": 2871.8983532068833,
+            "total_requests": 1800,
+            "total_seconds": 172313.901192413
+          },
+          {
+            "base_requests": 3000,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 223.39092764986503,
+            "essay_count": 1000,
+            "expected_extra_retry_regeneration_calls": 3300.0,
+            "generation_seconds": 153867.04204575013,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 161594.75396652502,
+            "total_hours": 87.7242133286911,
+            "total_minutes": 5263.452799721466,
+            "total_requests": 3300,
+            "total_seconds": 315807.167983288
+          }
+        ]
+      },
+      "2": {
+        "assumptions": {
+          "conditions_per_essay": 3,
+          "execution_mode": "replica",
+          "load_workers_in_parallel": true,
+          "loading_seconds_per_worker_measured": 121.98104336300003,
+          "note": "Projection assumes same throughput/latency as synthetic benchmark, parallel independent replica workers for replica mode, one batch time per request, observed retry/regeneration rates, and sequential checkpoint validation/persistence per request; it excludes human labeling, held-out collection and analysis time.",
+          "parallel_workers_used_in_projection": 2,
+          "per_request_attributed_generation_seconds_median": 120.51419070924999,
+          "per_request_validation_persistence_seconds_median": 0.12784755999996378,
+          "regenerations_per_request_measured": 0.8333333333333334,
+          "repeat_subset_n": 50,
+          "repeats_total_runs_on_subset": 3,
+          "retry_call_seconds_basis": "measured_extra_retry_regeneration_call_average",
+          "retry_call_seconds_estimate": 90.47635971140002,
+          "transport_retries_per_request_measured": 0.0
+        },
+        "available": true,
+        "basis": "projected_from_measured_synthetic_benchmark",
+        "essay_counts": [
+          100,
+          200,
+          300,
+          500,
+          1000
+        ],
+        "projections": [
+          {
+            "base_requests": 300,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 38.35426799998913,
+            "essay_count": 100,
+            "expected_extra_retry_regeneration_calls": 500.0,
+            "generation_seconds": 36154.257212774995,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 22619.089927850004,
+            "total_hours": 16.37046734777444,
+            "total_minutes": 982.2280408664664,
+            "total_requests": 600,
+            "total_seconds": 58933.68245198798
+          },
+          {
+            "base_requests": 600,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 57.5314019999837,
+            "essay_count": 200,
+            "expected_extra_retry_regeneration_calls": 750.0,
+            "generation_seconds": 54231.3858191625,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 33928.63489177501,
+            "total_hours": 24.538759210083466,
+            "total_minutes": 1472.325552605008,
+            "total_requests": 900,
+            "total_seconds": 88339.53315630047
+          },
+          {
+            "base_requests": 900,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 76.70853599997827,
+            "essay_count": 300,
+            "expected_extra_retry_regeneration_calls": 1000.0,
+            "generation_seconds": 72308.51442554999,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 45238.17985570001,
+            "total_hours": 32.707051072392495,
+            "total_minutes": 1962.4230643435496,
+            "total_requests": 1200,
+            "total_seconds": 117745.38386061297
+          },
+          {
+            "base_requests": 1500,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 115.0628039999674,
+            "essay_count": 500,
+            "expected_extra_retry_regeneration_calls": 1500.0,
+            "generation_seconds": 108462.771638325,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 67857.26978355001,
+            "total_hours": 49.04363479701054,
+            "total_minutes": 2942.618087820633,
+            "total_requests": 1800,
+            "total_seconds": 176557.08526923796
+          },
+          {
+            "base_requests": 3000,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 210.94847399994023,
+            "essay_count": 1000,
+            "expected_extra_retry_regeneration_calls": 2750.0,
+            "generation_seconds": 198848.4146702625,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 124404.99460317503,
+            "total_hours": 89.88509410855568,
+            "total_minutes": 5393.105646513341,
+            "total_requests": 3300,
+            "total_seconds": 323586.3387908004
+          }
+        ]
+      },
+      "4": {
+        "assumptions": {
+          "conditions_per_essay": 3,
+          "execution_mode": "replica",
+          "load_workers_in_parallel": true,
+          "loading_seconds_per_worker_measured": 121.98104336300003,
+          "note": "Projection assumes same throughput/latency as synthetic benchmark, parallel independent replica workers for replica mode, one batch time per request, observed retry/regeneration rates, and sequential checkpoint validation/persistence per request; it excludes human labeling, held-out collection and analysis time.",
+          "parallel_workers_used_in_projection": 2,
+          "per_request_attributed_generation_seconds_median": 74.60360720624999,
+          "per_request_validation_persistence_seconds_median": 0.12950917300008769,
+          "regenerations_per_request_measured": 0.8333333333333334,
+          "repeat_subset_n": 50,
+          "repeats_total_runs_on_subset": 3,
+          "retry_call_seconds_basis": "measured_extra_retry_regeneration_call_average",
+          "retry_call_seconds_estimate": 91.14450551949994,
+          "transport_retries_per_request_measured": 0.0
+        },
+        "available": true,
+        "basis": "projected_from_measured_synthetic_benchmark",
+        "essay_counts": [
+          100,
+          200,
+          300,
+          500,
+          1000
+        ],
+        "projections": [
+          {
+            "base_requests": 300,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 38.852751900026306,
+            "essay_count": 100,
+            "expected_extra_retry_regeneration_calls": 500.0,
+            "generation_seconds": 22381.082161874998,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 22786.126379874986,
+            "total_hours": 12.591122871392502,
+            "total_minutes": 755.4673722835502,
+            "total_requests": 600,
+            "total_seconds": 45328.04233701301
+          },
+          {
+            "base_requests": 600,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 58.27912785003946,
+            "essay_count": 200,
+            "expected_extra_retry_regeneration_calls": 750.0,
+            "generation_seconds": 33571.62324281249,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 34179.18956981248,
+            "total_hours": 18.869742495510557,
+            "total_minutes": 1132.1845497306335,
+            "total_requests": 900,
+            "total_seconds": 67931.072983838
+          },
+          {
+            "base_requests": 900,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 77.70550380005261,
+            "essay_count": 300,
+            "expected_extra_retry_regeneration_calls": 1000.0,
+            "generation_seconds": 44762.164323749996,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 45572.25275974997,
+            "total_hours": 25.14836211962862,
+            "total_minutes": 1508.901727177717,
+            "total_requests": 1200,
+            "total_seconds": 90534.10363066303
+          },
+          {
+            "base_requests": 1500,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 116.55825570007892,
+            "essay_count": 500,
+            "expected_extra_retry_regeneration_calls": 1500.0,
+            "generation_seconds": 67143.24648562499,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 68358.37913962496,
+            "total_hours": 37.70560136786473,
+            "total_minutes": 2262.3360820718835,
+            "total_requests": 1800,
+            "total_seconds": 135740.16492431302
+          },
+          {
+            "base_requests": 3000,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 213.69013545014468,
+            "essay_count": 1000,
+            "expected_extra_retry_regeneration_calls": 2750.0,
+            "generation_seconds": 123095.95189031248,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 125323.69508931242,
+            "total_hours": 69.09869948845501,
+            "total_minutes": 4145.921969307301,
+            "total_requests": 3300,
+            "total_seconds": 248755.31815843805
+          }
+        ]
+      },
+      "8": {
+        "assumptions": {
+          "conditions_per_essay": 3,
+          "execution_mode": "replica",
+          "load_workers_in_parallel": true,
+          "loading_seconds_per_worker_measured": 121.98104336300003,
+          "note": "Projection assumes same throughput/latency as synthetic benchmark, parallel independent replica workers for replica mode, one batch time per request, observed retry/regeneration rates, and sequential checkpoint validation/persistence per request; it excludes human labeling, held-out collection and analysis time.",
+          "parallel_workers_used_in_projection": 2,
+          "per_request_attributed_generation_seconds_median": 3.930662189666691,
+          "per_request_validation_persistence_seconds_median": 0.070756816499852,
+          "regenerations_per_request_measured": 0.0,
+          "repeat_subset_n": 50,
+          "repeats_total_runs_on_subset": 3,
+          "retry_call_seconds_basis": "median_attributed_generation_proxy_no_extra_calls_observed",
+          "retry_call_seconds_estimate": 3.930662189666691,
+          "transport_retries_per_request_measured": 0.0
+        },
+        "available": true,
+        "basis": "projected_from_measured_synthetic_benchmark",
+        "essay_counts": [
+          100,
+          200,
+          300,
+          500,
+          1000
+        ],
+        "projections": [
+          {
+            "base_requests": 300,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 21.227044949955598,
+            "essay_count": 100,
+            "expected_extra_retry_regeneration_calls": 0.0,
+            "generation_seconds": 1179.1986569000073,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 0.0,
+            "total_hours": 0.36733520700360084,
+            "total_minutes": 22.04011242021605,
+            "total_requests": 600,
+            "total_seconds": 1322.406745212963
+          },
+          {
+            "base_requests": 600,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 31.840567424933397,
+            "essay_count": 200,
+            "expected_extra_retry_regeneration_calls": 0.0,
+            "generation_seconds": 1768.797985350011,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 0.0,
+            "total_hours": 0.5340609989272068,
+            "total_minutes": 32.043659935632405,
+            "total_requests": 900,
+            "total_seconds": 1922.6195961379444
+          },
+          {
+            "base_requests": 900,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 42.454089899911196,
+            "essay_count": 300,
+            "expected_extra_retry_regeneration_calls": 0.0,
+            "generation_seconds": 2358.3973138000147,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 0.0,
+            "total_hours": 0.7007867908508127,
+            "total_minutes": 42.04720745104876,
+            "total_requests": 1200,
+            "total_seconds": 2522.832447062926
+          },
+          {
+            "base_requests": 1500,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 63.681134849866794,
+            "essay_count": 500,
+            "expected_extra_retry_regeneration_calls": 0.0,
+            "generation_seconds": 3537.595970700022,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 0.0,
+            "total_hours": 1.0342383746980246,
+            "total_minutes": 62.05430248188148,
+            "total_requests": 1800,
+            "total_seconds": 3723.258148912889
+          },
+          {
+            "base_requests": 3000,
+            "basis": "projected",
+            "checkpoint_validation_persistence_seconds": 116.74874722475579,
+            "essay_count": 1000,
+            "expected_extra_retry_regeneration_calls": 0.0,
+            "generation_seconds": 6485.59261295004,
+            "loading_seconds": 121.98104336300003,
+            "loading_seconds_worker_sum": 243.96208672600005,
+            "repeated_run_requests": 300,
+            "retry_regeneration_seconds": 0.0,
+            "total_hours": 1.8678673343160546,
+            "total_minutes": 112.07204005896327,
+            "total_requests": 3300,
+            "total_seconds": 6724.322403537796
+          }
+        ]
+      }
+    },
+    "headline": {
+      "assumptions": {
+        "conditions_per_essay": 3,
+        "execution_mode": "replica",
+        "load_workers_in_parallel": true,
+        "loading_seconds_per_worker_measured": 121.98104336300003,
+        "note": "Projection assumes same throughput/latency as synthetic benchmark, parallel independent replica workers for replica mode, one batch time per request, observed retry/regeneration rates, and sequential checkpoint validation/persistence per request; it excludes human labeling, held-out collection and analysis time.",
+        "parallel_workers_used_in_projection": 2,
+        "per_request_attributed_generation_seconds_median": 74.60360720624999,
+        "per_request_validation_persistence_seconds_median": 0.12950917300008769,
+        "regenerations_per_request_measured": 0.8333333333333334,
+        "repeat_subset_n": 50,
+        "repeats_total_runs_on_subset": 3,
+        "retry_call_seconds_basis": "measured_extra_retry_regeneration_call_average",
+        "retry_call_seconds_estimate": 91.14450551949994,
+        "transport_retries_per_request_measured": 0.0
+      },
+      "available": true,
+      "basis": "projected_from_measured_synthetic_benchmark",
+      "essay_counts": [
+        100,
+        200,
+        300,
+        500,
+        1000
+      ],
+      "projections": [
+        {
+          "base_requests": 300,
+          "basis": "projected",
+          "checkpoint_validation_persistence_seconds": 38.852751900026306,
+          "essay_count": 100,
+          "expected_extra_retry_regeneration_calls": 500.0,
+          "generation_seconds": 22381.082161874998,
+          "loading_seconds": 121.98104336300003,
+          "loading_seconds_worker_sum": 243.96208672600005,
+          "repeated_run_requests": 300,
+          "retry_regeneration_seconds": 22786.126379874986,
+          "total_hours": 12.591122871392502,
+          "total_minutes": 755.4673722835502,
+          "total_requests": 600,
+          "total_seconds": 45328.04233701301
+        },
+        {
+          "base_requests": 600,
+          "basis": "projected",
+          "checkpoint_validation_persistence_seconds": 58.27912785003946,
+          "essay_count": 200,
+          "expected_extra_retry_regeneration_calls": 750.0,
+          "generation_seconds": 33571.62324281249,
+          "loading_seconds": 121.98104336300003,
+          "loading_seconds_worker_sum": 243.96208672600005,
+          "repeated_run_requests": 300,
+          "retry_regeneration_seconds": 34179.18956981248,
+          "total_hours": 18.869742495510557,
+          "total_minutes": 1132.1845497306335,
+          "total_requests": 900,
+          "total_seconds": 67931.072983838
+        },
+        {
+          "base_requests": 900,
+          "basis": "projected",
+          "checkpoint_validation_persistence_seconds": 77.70550380005261,
+          "essay_count": 300,
+          "expected_extra_retry_regeneration_calls": 1000.0,
+          "generation_seconds": 44762.164323749996,
+          "loading_seconds": 121.98104336300003,
+          "loading_seconds_worker_sum": 243.96208672600005,
+          "repeated_run_requests": 300,
+          "retry_regeneration_seconds": 45572.25275974997,
+          "total_hours": 25.14836211962862,
+          "total_minutes": 1508.901727177717,
+          "total_requests": 1200,
+          "total_seconds": 90534.10363066303
+        },
+        {
+          "base_requests": 1500,
+          "basis": "projected",
+          "checkpoint_validation_persistence_seconds": 116.55825570007892,
+          "essay_count": 500,
+          "expected_extra_retry_regeneration_calls": 1500.0,
+          "generation_seconds": 67143.24648562499,
+          "loading_seconds": 121.98104336300003,
+          "loading_seconds_worker_sum": 243.96208672600005,
+          "repeated_run_requests": 300,
+          "retry_regeneration_seconds": 68358.37913962496,
+          "total_hours": 37.70560136786473,
+          "total_minutes": 2262.3360820718835,
+          "total_requests": 1800,
+          "total_seconds": 135740.16492431302
+        },
+        {
+          "base_requests": 3000,
+          "basis": "projected",
+          "checkpoint_validation_persistence_seconds": 213.69013545014468,
+          "essay_count": 1000,
+          "expected_extra_retry_regeneration_calls": 2750.0,
+          "generation_seconds": 123095.95189031248,
+          "loading_seconds": 121.98104336300003,
+          "loading_seconds_worker_sum": 243.96208672600005,
+          "repeated_run_requests": 300,
+          "retry_regeneration_seconds": 125323.69508931242,
+          "total_hours": 69.09869948845501,
+          "total_minutes": 4145.921969307301,
+          "total_requests": 3300,
+          "total_seconds": 248755.31815843805
+        }
+      ]
+    },
+    "headline_batch_size": 4
+  },
+  "quality_metrics_computed": false,
+  "schema_version": "aes.t04_feasibility_report.v1",
+  "status": "measured_synthetic_benchmark",
+  "student_essays_used": false,
+  "synthetic_only": true,
+  "synthetic_provenance": {
+    "condition_payload_sha256": {
+      "full": "d9d84e0ae36e102a06d0abe5c7c11a0ad69302fcb3bf3ac3deacdee53c82f330",
+      "names": "55099b61ce9ad0236022e84d00e5efd0d661f02c3b9b79eff75c1af0602f46e8",
+      "shuffled": "0af7796f8cf46bcdf7fb56a75917b875d7a0ebdd52dee2d1ead335b651d29a49"
+    },
+    "dataset_kind": "synthetic_placeholder",
+    "dataset_version": "aes-synthetic-benchmark-v1",
+    "held_out_data_used": false,
+    "official_rubric_used": false,
+    "quality_metrics_computed": false,
+    "rubric_sha256": "609aa6ae0e72282d33e61e6a329272bf74c1fef1de05ba6845e979426616e1be",
+    "scoring_configuration_sha256": "16dc875ca04b52363db3f2698dbb086fc44cad3dde7c995c6830fc000d284431",
+    "student_essays_used": false,
+    "workloads": [
+      {
+        "essay_words": 202,
+        "target_tokens": 256
+      },
+      {
+        "essay_words": 393,
+        "target_tokens": 512
+      },
+      {
+        "essay_words": 768,
+        "target_tokens": 1024
+      },
+      {
+        "essay_words": 1538,
+        "target_tokens": 2048
+      }
+    ]
+  },
+  "verified_completeness": {
+    "checkpoint_verification": "all_passed",
+    "completed_cells": 24,
+    "disjoint_worker_units": true,
+    "expected_cells": 24,
+    "request_count": 48,
+    "staging_markers_cleared": true,
+    "unique_request_count": 12,
+    "worker_count": 2
+  }
+}

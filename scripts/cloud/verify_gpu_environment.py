@@ -27,7 +27,7 @@ from aes.config import get_paths, load_protocol
 from aes.data.privacy import write_public_json
 
 EXPECTED_PACKAGES: dict[str, str] = {
-    "torch": "2.9.1",
+    "torch": "2.9.1+cu126",
     "transformers": "4.57.6",
     "accelerate": "1.12.0",
     "bitsandbytes": "0.48.2",

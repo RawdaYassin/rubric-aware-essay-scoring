@@ -9,6 +9,7 @@ few-shot examples, chain-of-thought request or condition metadata.
 from __future__ import annotations
 
 from typing import Any
+import os
 
 from aes.canonical_json import canonical_json_sha256, sha256_text
 from aes.data.schema import CRITERIA, SCORE_GRID
@@ -44,6 +45,25 @@ USER_MESSAGE_TEMPLATE = (
     "(number 0\u20131), justification (concise, about 20\u201340 words), and quotes\n"
     "(array of one or two short exact essay excerpts)."
 )
+
+# A prospective structural clarification, not a new scoring rubric. The original
+# prompt remains the default and its hash is unchanged. Select once, before
+# Python imports the scorer; request/config identity binds the resulting hash.
+PROMPT_VARIANT = os.environ.get("AES_PROMPT_VARIANT", "original")
+if PROMPT_VARIANT not in {"original", "explicit_json_v2"}:
+    raise ValueError("Unknown AES_PROMPT_VARIANT")
+if PROMPT_VARIANT == "explicit_json_v2":
+    entry = '{"score": NUMBER, "confidence": NUMBER, "justification": STRING, "quotes": ARRAY_OF_STRINGS}'
+    shape = '{"criteria": {' + ", ".join(f'"{name}": {entry}' for name in CRITERIA) + '}}'
+    explanation = (
+        "\nRequired literal key nesting (type notation only, not an example rating):\n"
+        + shape
+        + "\nReplace every uppercase type notation with a real JSON value of that type. "
+        "The sole outer key is criteria; each criterion name is a key inside criteria, not at the outer level. "
+        "Use exactly the capitalization shown. Do not emit additional keys or Markdown."
+    )
+    # The builder uses str.format for three original slots; escape literal braces.
+    USER_MESSAGE_TEMPLATE += explanation.replace("{", "{{").replace("}", "}}")
 
 # Machine-readable shared output contract only; parsing and evidence validation
 # are intentionally left to T03.

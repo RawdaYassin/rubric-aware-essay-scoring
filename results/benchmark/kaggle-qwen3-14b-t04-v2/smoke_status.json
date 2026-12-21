@@ -1,0 +1,26 @@
+{
+  "smoke_gate": {
+    "all_scores_available": false,
+    "backend_status": "success",
+    "condition": "full",
+    "exact_quote_authentic": false,
+    "failure_code": null,
+    "finish_reason": "stop",
+    "full_response_compliant": false,
+    "input_tokens": 1396,
+    "latency_seconds": 75.58499304700001,
+    "model_id": "Qwen/Qwen3-14B",
+    "model_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+    "output_tokens": 530,
+    "passed": true,
+    "schema_compliant": false,
+    "scoring_failure_codes": [
+      "invalid_top_level_keys",
+      "missing_criteria"
+    ],
+    "status": "smoke_tested",
+    "synthetic_only": true,
+    "workload_target_tokens": 256
+  },
+  "status": "smoke_only_completed"
+}
