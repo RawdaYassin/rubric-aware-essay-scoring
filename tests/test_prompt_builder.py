@@ -31,9 +31,14 @@ from aes.prompts.templates import (
 )
 from aes.rubrics.conditions import (
     CONDITIONS,
+    OFFICIAL_CANONICAL_RUBRIC_SHA256,
+    OFFICIAL_CONDITION_PAYLOAD_SHA256,
+    condition_payload_sha256,
     generate_condition_payloads,
     load_protocol_shuffle_mapping,
+    register_verified_condition_payloads,
     validate_condition_payload,
+    verify_condition_payload_binding,
 )
 from aes.rubrics.errors import RubricValidationError
 from aes.rubrics.extraction import extract_rubric_from_docx
@@ -545,3 +550,121 @@ def test_serialize_untrusted_text_roundtrip_and_type_errors() -> None:
     assert serialized == json.dumps(text, ensure_ascii=False)
     with pytest.raises(TypeError):
         serialize_untrusted_text(None)  # type: ignore[arg-type]
+
+
+def test_prompt_builder_fails_closed_on_condition_payload_substitution_and_tampering(
+    synthetic_payloads: dict[str, dict],
+) -> None:
+    base = {
+        "essay_text": "Synthetic essay for condition binding regression.",
+        "writing_prompt": "Synthetic prompt for condition binding regression.",
+    }
+    # Swapping a structurally valid shuffled payload into the full condition
+    # (or vice versa) must fail before any prompt is rendered.
+    with pytest.raises(RubricValidationError, match="not bound|SHA-256|mismatch"):
+        build_prompt(
+            **base,
+            condition="full",
+            rubric_payload=synthetic_payloads["shuffled"],
+        )
+    with pytest.raises(RubricValidationError, match="not bound|SHA-256|mismatch"):
+        build_prompt(
+            **base,
+            condition="shuffled",
+            rubric_payload=synthetic_payloads["full"],
+        )
+    with pytest.raises(RubricValidationError):
+        build_prompt(
+            **base,
+            condition="full",
+            rubric_payload=synthetic_payloads["names"],
+        )
+
+    # A single modified descriptor block must not be accepted as verified.
+    modified_full = json.loads(json.dumps(synthetic_payloads["full"]))
+    modified_full["criteria"][0]["descriptors"]["3"] += " tampered"
+    with pytest.raises(RubricValidationError, match="not bound|SHA-256|mismatch"):
+        build_prompt(
+            **base,
+            condition="full",
+            rubric_payload=modified_full,
+        )
+
+    modified_shuffled = json.loads(json.dumps(synthetic_payloads["shuffled"]))
+    modified_shuffled["criteria"][1]["descriptors"]["4"] += " tampered"
+    with pytest.raises(RubricValidationError, match="not bound|SHA-256|mismatch"):
+        build_prompt(
+            **base,
+            condition="shuffled",
+            rubric_payload=modified_shuffled,
+        )
+
+
+def test_condition_payload_binding_verifies_canonical_mapping_and_hashes(
+    synthetic_payloads: dict[str, dict],
+) -> None:
+    # Recreate the synthetic canonical rubric used by the fixture.
+    import hashlib
+    import tempfile
+    from aes.rubrics.extraction import extract_rubric_from_docx
+
+    with tempfile.TemporaryDirectory() as tmp:
+        docx = Path(tmp) / "ELL_Rubrics.docx"
+        build_synthetic_rubric_docx(docx)
+        canonical = extract_rubric_from_docx(
+            docx, expected_sha256=hashlib.sha256(docx.read_bytes()).hexdigest()
+        ).rubric
+    mapping = load_protocol_shuffle_mapping()
+    hashes = register_verified_condition_payloads(
+        canonical, synthetic_payloads, mapping=mapping
+    )
+    assert hashes == {
+        condition: condition_payload_sha256(synthetic_payloads[condition])
+        for condition in CONDITIONS
+    }
+    for condition in CONDITIONS:
+        assert (
+            verify_condition_payload_binding(
+                synthetic_payloads[condition],
+                condition,
+                canonical_rubric=canonical,
+                mapping=mapping,
+                expected_payload_sha256=hashes[condition],
+                expected_canonical_rubric_sha256=sha256_text(
+                    canonical_json_text(canonical)
+                ),
+            )
+            == hashes[condition]
+        )
+    # Expected/actual hash mismatch fails closed.
+    with pytest.raises(RubricValidationError, match="SHA-256 mismatch"):
+        verify_condition_payload_binding(
+            synthetic_payloads["full"],
+            "full",
+            canonical_rubric=canonical,
+            mapping=mapping,
+            expected_payload_sha256="0" * 64,
+        )
+    # Canonical rubric hash mismatch fails closed.
+    with pytest.raises(RubricValidationError, match="Canonical rubric SHA-256 mismatch"):
+        verify_condition_payload_binding(
+            synthetic_payloads["full"],
+            "full",
+            canonical_rubric=canonical,
+            mapping=mapping,
+            expected_canonical_rubric_sha256="0" * 64,
+        )
+    # Substituted payload fails even with the submitted payload's own hash.
+    with pytest.raises(RubricValidationError, match="mismatch|do(?:es)? not match"):
+        verify_condition_payload_binding(
+            synthetic_payloads["shuffled"],
+            "full",
+            canonical_rubric=canonical,
+            mapping=mapping,
+            expected_payload_sha256=condition_payload_sha256(
+                synthetic_payloads["shuffled"]
+            ),
+        )
+    assert len(OFFICIAL_CANONICAL_RUBRIC_SHA256) == 64
+    assert set(OFFICIAL_CONDITION_PAYLOAD_SHA256) == set(CONDITIONS)
+    assert all(len(value) == 64 for value in OFFICIAL_CONDITION_PAYLOAD_SHA256.values())

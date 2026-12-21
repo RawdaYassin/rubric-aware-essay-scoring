@@ -15,7 +15,6 @@ from typing import Any, Mapping
 
 from aes.canonical_json import (
     canonical_json_bytes,
-    canonical_json_sha256,
     canonical_json_text,
     json_string_literal,
 )
@@ -26,7 +25,11 @@ from aes.prompts.templates import (
     USER_MESSAGE_TEMPLATE,
     USER_MESSAGE_TEMPLATE_SHA256,
 )
-from aes.rubrics.conditions import CONDITIONS, validate_condition_payload
+from aes.rubrics.conditions import (
+    CONDITIONS,
+    validate_condition_payload,
+    verify_registered_condition_payload,
+)
 
 
 @dataclass(frozen=True)
@@ -97,6 +100,9 @@ def build_prompt(
             f"Unknown experimental condition {condition!r}; expected one of {CONDITIONS}"
         )
     validate_condition_payload(rubric_payload, condition)
+    verified_payload_sha256 = verify_registered_condition_payload(
+        rubric_payload, condition
+    )
     essay = _require_text(essay_text, "essay_text")
     prompt = _require_text(writing_prompt, "writing_prompt")
 
@@ -121,7 +127,7 @@ def build_prompt(
         rubric_payload_json=rubric_payload_json,
         serialized_writing_prompt=serialized_writing_prompt,
         serialized_essay=serialized_essay,
-        rubric_payload_sha256=canonical_json_sha256(dict(rubric_payload)),
+        rubric_payload_sha256=verified_payload_sha256,
         system_instruction_sha256=SYSTEM_INSTRUCTION_SHA256,
         user_message_template_sha256=USER_MESSAGE_TEMPLATE_SHA256,
         response_specification_sha256=RESPONSE_SPECIFICATION_SHA256,
