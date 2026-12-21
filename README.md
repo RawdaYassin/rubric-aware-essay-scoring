@@ -46,3 +46,6 @@ The intended commands `make reproduce`, `make experiment` and `make demo` are **
 
 ## Submission deadline
 Tuesday 22 December 2026, 23:59 Cairo. Submit repository link, technical report PDF (≤6 pages), slides PDF (≤10 slides), and an AI tools declaration. The interview includes 15 minutes presentation, 5 minutes live demo, 10 minutes questions.
+
+### Resource-constrained single-model execution (2026-12-21)
+See [execution runbook](docs/implementation/T04R_T05_T07_Single_Model.md) and dated protocol amendment. Targeted synthetic screen precedes private authorized pilot, precision review, final freeze, single-model held-out scoring and local analysis. Existing initial protocol and T01–T04 historical records remain unchanged. No real student data or test predictions are included.

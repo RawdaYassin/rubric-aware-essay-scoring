@@ -17,3 +17,6 @@
 - Reused code/methods/tools: link/cite and note modifications. Record relevant access dates/versions.
 
 Candidate must be able to explain every line and take responsibility for the research and conclusions. Do not represent AI-generated results or examples as empirical observations. No model experiments were conducted in this documentation task. Update this disclosure before sending the final submission email; do not list optional tools as actually used unless they were used.
+
+### 2026-12-21 resource-constrained implementation
+ChatGPT assisted in generating and reviewing the single-model experiment implementation, targeted synthetic benchmark notebook, statistical-analysis code, mock tests, documentation and run instructions. The assistant did not perform actual Qwen3-8B GPU inference or inspect student essays for this implementation. Candidate must verify actual execution, review research decisions and report AI assistance transparently.
