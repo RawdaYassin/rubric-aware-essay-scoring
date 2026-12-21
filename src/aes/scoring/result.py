@@ -1,0 +1,350 @@
+"""Result schema and failure classification for deterministic T03 scoring.
+
+The schema deliberately separates:
+
+- **Score availability:** whether a criterion has a valid numeric score on the
+  frozen nine-point grid. Missing/invalid scores are unavailable and are never
+  imputed from other criteria.
+- **Format compliance:** response/criterion structure, confidence and
+  justification validity.
+- **Evidence authenticity:** 1–2 nonempty quotes that occur verbatim in the
+  original decoded essay. A valid score with unsupported quotes remains
+  available for score analysis and is marked as an evidence failure.
+
+Private results may contain justifications and quotes; public helpers omit
+evidence text to avoid persisting restricted essay-derived content.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import StrEnum
+from types import MappingProxyType
+from typing import Any, Mapping
+
+from aes.data.schema import CRITERIA
+
+SCORING_RESULT_SCHEMA_VERSION = "aes.scoring_result.v1"
+
+
+class FailureCategory(StrEnum):
+    """Coarse failure classes used in reporting and retry decisions."""
+
+    TRANSPORT = "transport"
+    TRUNCATION = "truncation"
+    PARSE = "parse"
+    SCHEMA = "schema"
+    SCORE = "score"
+    CONFIDENCE_JUSTIFICATION = "confidence_justification"
+    QUOTE = "quote"
+
+
+class FailureCode(StrEnum):
+    """Deterministic failure codes recorded for every invalid field."""
+
+    EMPTY_RESPONSE = "empty_response"
+    MALFORMED_JSON = "malformed_json"
+    DUPLICATE_JSON_KEY = "duplicate_json_key"
+    TOP_LEVEL_NOT_OBJECT = "top_level_not_object"
+    INVALID_TOP_LEVEL_KEYS = "invalid_top_level_keys"
+    MISSING_CRITERIA = "missing_criteria"
+    INVALID_CRITERIA_TYPE = "invalid_criteria_type"
+    MISSING_CRITERION = "missing_criterion"
+    UNEXPECTED_CRITERION = "unexpected_criterion"
+    INVALID_CRITERION_ENTRY = "invalid_criterion_entry"
+    INVALID_CRITERION_KEYS = "invalid_criterion_keys"
+    MISSING_SCORE = "missing_score"
+    INVALID_SCORE = "invalid_score"
+    MISSING_CONFIDENCE = "missing_confidence"
+    INVALID_CONFIDENCE = "invalid_confidence"
+    MISSING_JUSTIFICATION = "missing_justification"
+    INVALID_JUSTIFICATION = "invalid_justification"
+    MISSING_QUOTES = "missing_quotes"
+    INVALID_QUOTES = "invalid_quotes"
+    QUOTE_NOT_EXACT = "quote_not_exact"
+    TRANSPORT_FAILURE = "transport_failure"
+    TRUNCATED_RESPONSE = "truncated_response"
+
+
+_FAILURE_CATEGORY_BY_CODE: dict[FailureCode, FailureCategory] = {
+    FailureCode.EMPTY_RESPONSE: FailureCategory.PARSE,
+    FailureCode.MALFORMED_JSON: FailureCategory.PARSE,
+    FailureCode.DUPLICATE_JSON_KEY: FailureCategory.PARSE,
+    FailureCode.TOP_LEVEL_NOT_OBJECT: FailureCategory.SCHEMA,
+    FailureCode.INVALID_TOP_LEVEL_KEYS: FailureCategory.SCHEMA,
+    FailureCode.MISSING_CRITERIA: FailureCategory.SCHEMA,
+    FailureCode.INVALID_CRITERIA_TYPE: FailureCategory.SCHEMA,
+    FailureCode.MISSING_CRITERION: FailureCategory.SCHEMA,
+    FailureCode.UNEXPECTED_CRITERION: FailureCategory.SCHEMA,
+    FailureCode.INVALID_CRITERION_ENTRY: FailureCategory.SCHEMA,
+    FailureCode.INVALID_CRITERION_KEYS: FailureCategory.SCHEMA,
+    FailureCode.MISSING_SCORE: FailureCategory.SCORE,
+    FailureCode.INVALID_SCORE: FailureCategory.SCORE,
+    FailureCode.MISSING_CONFIDENCE: FailureCategory.CONFIDENCE_JUSTIFICATION,
+    FailureCode.INVALID_CONFIDENCE: FailureCategory.CONFIDENCE_JUSTIFICATION,
+    FailureCode.MISSING_JUSTIFICATION: FailureCategory.CONFIDENCE_JUSTIFICATION,
+    FailureCode.INVALID_JUSTIFICATION: FailureCategory.CONFIDENCE_JUSTIFICATION,
+    FailureCode.MISSING_QUOTES: FailureCategory.QUOTE,
+    FailureCode.INVALID_QUOTES: FailureCategory.QUOTE,
+    FailureCode.QUOTE_NOT_EXACT: FailureCategory.QUOTE,
+    FailureCode.TRANSPORT_FAILURE: FailureCategory.TRANSPORT,
+    FailureCode.TRUNCATED_RESPONSE: FailureCategory.TRUNCATION,
+}
+
+_RETRYABLE_CATEGORIES: frozenset[FailureCategory] = frozenset(
+    {
+        FailureCategory.TRANSPORT,
+        FailureCategory.TRUNCATION,
+        FailureCategory.PARSE,
+        FailureCategory.SCHEMA,
+        FailureCategory.SCORE,
+        FailureCategory.CONFIDENCE_JUSTIFICATION,
+    }
+)
+
+
+@dataclass(frozen=True)
+class Failure:
+    """One deterministic failure; messages never embed essay or quote text."""
+
+    code: FailureCode
+    message: str
+    criterion: str | None = None
+
+    @property
+    def category(self) -> FailureCategory:
+        return _FAILURE_CATEGORY_BY_CODE[self.code]
+
+    @property
+    def retry_eligible(self) -> bool:
+        # Evidence-only failures must never trigger regeneration or correction.
+        return self.category in _RETRYABLE_CATEGORIES
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "code": self.code.value,
+            "category": self.category.value,
+            "criterion": self.criterion,
+            "message": self.message,
+            "retry_eligible": self.retry_eligible,
+        }
+
+
+def make_failure(
+    code: FailureCode,
+    message: str,
+    *,
+    criterion: str | None = None,
+) -> Failure:
+    return Failure(code=code, message=message, criterion=criterion)
+
+
+@dataclass(frozen=True)
+class QuoteCheck:
+    """Exact and diagnostic-normalized authenticity result for one quote."""
+
+    text: str
+    exact_match: bool
+    normalized_match: bool
+
+    def to_dict(self, *, include_text: bool = True) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "exact_match": self.exact_match,
+            "normalized_match": self.normalized_match,
+        }
+        if include_text:
+            payload["text"] = self.text
+        return payload
+
+
+@dataclass(frozen=True)
+class CriterionResult:
+    """Validated score/evidence result for one analytic criterion."""
+
+    criterion: str
+    score: float | None
+    confidence: float | None
+    justification: str | None
+    quotes: tuple[str, ...]
+    quote_checks: tuple[QuoteCheck, ...]
+    score_available: bool
+    confidence_valid: bool
+    justification_valid: bool
+    quotes_valid: bool
+    evidence_valid: bool
+    format_valid: bool
+    failures: tuple[Failure, ...]
+
+    @property
+    def fully_valid(self) -> bool:
+        return self.score_available and self.format_valid and self.evidence_valid
+
+    def to_dict(
+        self,
+        *,
+        include_evidence_text: bool = True,
+    ) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "criterion": self.criterion,
+            "score": self.score,
+            "score_available": self.score_available,
+            "confidence": self.confidence,
+            "confidence_valid": self.confidence_valid,
+            "justification_valid": self.justification_valid,
+            "quotes_valid": self.quotes_valid,
+            "evidence_valid": self.evidence_valid,
+            "format_valid": self.format_valid,
+            "fully_valid": self.fully_valid,
+            "quote_checks": [
+                check.to_dict(include_text=include_evidence_text)
+                for check in self.quote_checks
+            ],
+            "failures": [failure.to_dict() for failure in self.failures],
+        }
+        if include_evidence_text:
+            payload["justification"] = self.justification
+            payload["quotes"] = list(self.quotes)
+        else:
+            payload["justification_present"] = self.justification is not None
+            payload["quote_count"] = len(self.quotes)
+            payload["exact_quote_count"] = sum(
+                1 for check in self.quote_checks if check.exact_match
+            )
+            payload["normalized_quote_count"] = sum(
+                1 for check in self.quote_checks if check.normalized_match
+            )
+        return payload
+
+
+@dataclass(frozen=True)
+class ScoringResult:
+    """One scored attempt with separate score, format and evidence validity."""
+
+    condition: str
+    configuration_sha256: str
+    rubric_payload_sha256: str
+    expected_payload_sha256: str
+    extraction_method: str
+    attempt: int
+    top_level_valid: bool
+    criteria: Mapping[str, CriterionResult]
+    failures: tuple[Failure, ...]
+    schema_version: str = SCORING_RESULT_SCHEMA_VERSION
+
+    def __post_init__(self) -> None:
+        object.__setattr__(
+            self, "criteria", MappingProxyType(dict(self.criteria))
+        )
+
+    @property
+    def parsed(self) -> bool:
+        return self.extraction_method != "none"
+
+    @property
+    def all_failures(self) -> tuple[Failure, ...]:
+        criterion_failures = tuple(
+            failure
+            for criterion in CRITERIA
+            for failure in self.criteria[criterion].failures
+        )
+        return self.failures + criterion_failures
+
+    @property
+    def failure_codes(self) -> tuple[str, ...]:
+        return tuple(failure.code.value for failure in self.all_failures)
+
+    @property
+    def retry_eligible(self) -> bool:
+        return any(failure.retry_eligible for failure in self.all_failures)
+
+    @property
+    def all_scores_available(self) -> bool:
+        return all(
+            self.criteria[criterion].score_available for criterion in CRITERIA
+        )
+
+    @property
+    def all_format_valid(self) -> bool:
+        return self.top_level_valid and all(
+            self.criteria[criterion].format_valid for criterion in CRITERIA
+        )
+
+    @property
+    def all_evidence_valid(self) -> bool:
+        return all(
+            self.criteria[criterion].evidence_valid for criterion in CRITERIA
+        )
+
+    @property
+    def all_criteria_fully_valid(self) -> bool:
+        return all(
+            self.criteria[criterion].fully_valid for criterion in CRITERIA
+        )
+
+    @property
+    def eligible_for_selection(self) -> bool:
+        """First valid eligible output policy; evidence-only failures qualify."""
+        return (
+            self.parsed
+            and self.all_scores_available
+            and not self.retry_eligible
+        )
+
+    @property
+    def score_failure_count(self) -> int:
+        return sum(
+            1
+            for failure in self.all_failures
+            if failure.category
+            in {FailureCategory.SCORE, FailureCategory.PARSE, FailureCategory.SCHEMA}
+        )
+
+    @property
+    def evidence_failure_count(self) -> int:
+        return sum(
+            1
+            for failure in self.all_failures
+            if failure.category == FailureCategory.QUOTE
+        )
+
+    def scores(self) -> dict[str, float | None]:
+        return {
+            criterion: self.criteria[criterion].score for criterion in CRITERIA
+        }
+
+    def to_dict(
+        self,
+        *,
+        include_evidence_text: bool = True,
+    ) -> dict[str, Any]:
+        return {
+            "schema_version": self.schema_version,
+            "condition": self.condition,
+            "configuration_sha256": self.configuration_sha256,
+            "rubric_payload_sha256": self.rubric_payload_sha256,
+            "expected_payload_sha256": self.expected_payload_sha256,
+            "extraction_method": self.extraction_method,
+            "attempt": self.attempt,
+            "parsed": self.parsed,
+            "top_level_valid": self.top_level_valid,
+            "all_scores_available": self.all_scores_available,
+            "all_format_valid": self.all_format_valid,
+            "all_evidence_valid": self.all_evidence_valid,
+            "all_criteria_fully_valid": self.all_criteria_fully_valid,
+            "eligible_for_selection": self.eligible_for_selection,
+            "retry_eligible": self.retry_eligible,
+            "failure_count": len(self.all_failures),
+            "score_failure_count": self.score_failure_count,
+            "evidence_failure_count": self.evidence_failure_count,
+            "failures": [failure.to_dict() for failure in self.failures],
+            "criteria": {
+                criterion: self.criteria[criterion].to_dict(
+                    include_evidence_text=include_evidence_text
+                )
+                for criterion in CRITERIA
+            },
+        }
+
+    def to_public_dict(self) -> dict[str, Any]:
+        """Return a privacy-safe aggregate without justification/quote text."""
+        return self.to_dict(include_evidence_text=False)
