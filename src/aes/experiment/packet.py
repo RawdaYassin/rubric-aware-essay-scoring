@@ -22,8 +22,8 @@ def require_approval(a:dict,scope:str,n:int)->None:
     for k in ("authorized","hosted_processing_approved","license_reviewed",
               "privacy_eligibility_reviewed","rubric_source_reviewed"):
         if a.get(k) is not True: raise ValueError(f"Candidate approval required: {k}")
-    if a.get("platform")!="private_kaggle" or not all(isinstance(a.get(k),str) and a[k].strip() for k in ("candidate","date_cairo","review_notes")):
-        raise ValueError("Explicit private Kaggle authorization, candidate, date and review notes required.")
+    if a.get("platform") not in (("private_kaggle","private_kaggle_colab") if scope=="test" else ("private_kaggle",)) or not all(isinstance(a.get(k),str) and a[k].strip() for k in ("candidate","date_cairo","review_notes")):
+        raise ValueError("Explicit private hosted processing authorization, candidate, date and review notes required.")
     if type(a.get("sample_n")) is not int or a["sample_n"]!=n:
         raise ValueError("Approved sample size mismatch")
     if scope=="development" and not 20<=n<=30: raise ValueError("Pilot n must be 20–30")
@@ -58,6 +58,7 @@ def verify_packet(packet:dict)->None:
     required={"schema","scope","model_key","model_revision","prompt_variant","prompt_hashes",
               "configuration_sha256","rubric","records","repeat_keys","repeat_total_runs","batch_size",
               "workers","manifest_sha256","screen_sha256","screen_runtime_sha256","approval_sha256","sample_n","packet_sha256"}
+    if packet.get("workers")==3:required.add("worker_assignments")
     if set(packet)!=required or packet.get("schema")!=SCHEMA: raise ValueError("Packet schema mismatch")
     digest=packet["packet_sha256"]
     if digest!=canonical_json_sha256({k:v for k,v in packet.items() if k!="packet_sha256"}):
@@ -67,7 +68,7 @@ def verify_packet(packet:dict)->None:
         raise ValueError("Unapproved model")
     if packet["prompt_variant"]!=PROMPT_VARIANT or packet["prompt_hashes"]!=prompt_contract_hashes():
         raise ValueError("Prompt mismatch")
-    if packet["scope"] not in ("development","test") or packet["workers"] not in (1,2) or packet["batch_size"] not in (1,2,4):
+    if packet["scope"] not in ("development","test") or packet["workers"] not in (1,2,3) or packet["batch_size"] not in (1,2,4):
         raise ValueError("Invalid execution configuration")
     recs=packet["records"]
     if not isinstance(recs,list) or len(recs)!=packet["sample_n"] or not recs:
@@ -88,6 +89,16 @@ def verify_packet(packet:dict)->None:
         if not 20<=len(keys)<=30 or repeats or packet["repeat_total_runs"]!=1: raise ValueError("Pilot scope invalid")
     else:
         if packet["repeat_total_runs"]!=3 or not repeats or len(repeats)>50: raise ValueError("Repeat scope invalid")
+    if packet["workers"]==3:
+        assignment=packet["worker_assignments"]
+        if packet["scope"]!="test" or len(keys)!=500 or len(repeats)!=50 or packet["batch_size"]!=1:
+            raise ValueError("Three-replica plan requires 500 test essays, 50 repeats, batch 1")
+        if set(assignment)!=set(keys) or any(type(w) is not int or w not in (0,1,2) for w in assignment.values()):
+            raise ValueError("Invalid worker assignments")
+        if [sum(w==i for w in assignment.values()) for i in range(3)]!=[150,150,200]:
+            raise ValueError("Expected 150/150/200 distinct essays")
+        if [sum(assignment[k]==i for k in repeats) for i in range(3)]!=[25,25,0]:
+            raise ValueError("Expected 25/25/0 repeat essays")
     cfg=build_scoring_configuration(packet["rubric"],generate_condition_payloads(packet["rubric"],mapping=load_protocol_shuffle_mapping()),
                                    expected_canonical_rubric_sha256=OFFICIAL_RUBRIC_SHA)
     if cfg.configuration_sha256!=packet["configuration_sha256"]:raise ValueError("Rubric/contract binding mismatch")
@@ -95,7 +106,11 @@ def verify_packet(packet:dict)->None:
 def make_packet(frame, development_frame, rubric:dict, *,scope:str,n:int,eligible_ids:list[str],
                 approval:dict,screen:dict,batch_size:int,workers:int,repeat_n:int=50)->tuple[dict,dict,dict]:
     require_approval(approval,scope,n);validate_screen(screen,batch_size)
-    if workers not in (1,2):raise ValueError("Expected one or two workers")
+    if workers not in (1,2,3):raise ValueError("Expected one, two, or three workers")
+    if workers==3 and (scope!="test" or n!=500 or repeat_n!=50 or batch_size!=1 or approval.get("platform")!="private_kaggle_colab"):
+        raise ValueError("Three workers require separately authorized private Kaggle+Colab 500/50/batch1 plan")
+    if workers!=3 and approval.get("platform")!="private_kaggle":
+        raise ValueError("Single-platform packet requires Kaggle authorization")
     if len(set(eligible_ids))!=len(eligible_ids) or not set(eligible_ids).issubset(set(frame[ID_COLUMN].astype(str))):
         raise ValueError("Eligibility list contains duplicate or wrong-split IDs")
     pool=add_proficiency_stratum(frame[frame[ID_COLUMN].astype(str).isin(eligible_ids)].copy())
@@ -117,19 +132,39 @@ def make_packet(frame, development_frame, rubric:dict, *,scope:str,n:int,eligibl
     selected=pool.set_index(pool[ID_COLUMN].astype(str)).loc[chosen].reset_index(drop=True)
     repeat_manifest=None
     repeat_ids=set()
+    assignments={}
+    partition_manifests={}
+    repeat_frame=selected
+    if workers==3:
+        def draw(part,n,label):
+            m=build_sample_manifest(part,n,split=scope,seed=derive_seed(42,label),strata_columns=strata,
+                eligibility="candidate_reviewed_eligible",purpose=label)
+            verify_manifest(m);partition_manifests[label]=m
+            return {r["essay_id"] for r in m["records"]}
+        kg_ids=draw(selected,300,"kaggle_fallback_300")
+        repeat_frame=selected[selected[ID_COLUMN].astype(str).isin(kg_ids)].copy()
+        assignments={str(k):2 for k in selected[ID_COLUMN] if str(k) not in kg_ids}
+
     if scope=="test":
         if type(repeat_n) is not int or not 1<=repeat_n<=min(n,50):raise ValueError("Repeat subset must be 1–50")
         if approval.get("repeat_subset_n")!=repeat_n: raise ValueError("Repeat subset size not approved")
-        repeat_manifest=build_sample_manifest(selected,repeat_n,split=scope,seed=derive_seed(42,"repeat"),strata_columns=strata,
+        repeat_manifest=build_sample_manifest(repeat_frame,repeat_n,split=scope,seed=derive_seed(42,"repeat"),strata_columns=strata,
             eligibility="candidate_reviewed_eligible",purpose="held_out_repeat_subset")
         repeat_ids={r["essay_id"] for r in repeat_manifest["records"]}
-    records=[];gold_rows=[];repeat_keys=[]
+    if workers==3:
+        rep_pool=repeat_frame[repeat_frame[ID_COLUMN].astype(str).isin(repeat_ids)]
+        no_rep=repeat_frame[~repeat_frame[ID_COLUMN].astype(str).isin(repeat_ids)]
+        w0_ids=draw(rep_pool,25,"kaggle_gpu0_repeats")|draw(no_rep,125,"kaggle_gpu0_other")
+        assignments.update({k:0 if k in w0_ids else 1 for k in kg_ids})
+    records=[];gold_rows=[];repeat_keys=[];assignment_keys={}
+
     for _,row in selected.iterrows():
         original=str(row[ID_COLUMN]); key=sha256_text(manifest_digest+"|"+original)
         essay=str(row[TEXT_COLUMN])
         records.append({"record_key":key,"essay_text":essay,"writing_prompt":str(row[PROMPT_COLUMN]),"text_sha256":sha256_text(essay)})
         gold_rows.append({"record_key":key,"essay_id":original,"scores":[float(row[c]) for c in CRITERIA],
                           "essay_words":len(essay.split()),"stratum":str(row["proficiency_stratum"])})
+        if workers==3:assignment_keys[key]=assignments[original]
         if original in repeat_ids: repeat_keys.append(key)
     payloads=generate_condition_payloads(rubric,mapping=load_protocol_shuffle_mapping())
     config=build_scoring_configuration(rubric,payloads,expected_canonical_rubric_sha256=OFFICIAL_RUBRIC_SHA)
@@ -139,12 +174,15 @@ def make_packet(frame, development_frame, rubric:dict, *,scope:str,n:int,eligibl
         "rubric":rubric,"records":records,"repeat_keys":repeat_keys,"repeat_total_runs":3 if scope=="test" else 1,
         "batch_size":batch_size,"workers":workers,"manifest_sha256":manifest_digest,
         "screen_sha256":canonical_json_sha256(screen),"screen_runtime_sha256":screen["runtime"]["configuration_sha256"],"approval_sha256":canonical_json_sha256(approval),"sample_n":n})
+    if workers==3:
+        packet=seal({**{k:v for k,v in packet.items() if k!="packet_sha256"},"worker_assignments":assignment_keys})
     verify_packet(packet)
     gold={"packet_sha256":packet["packet_sha256"],"scope":scope,"criteria":list(CRITERIA),"rows":gold_rows,
           "mean_baseline":[half_up(development_frame[c].mean()) for c in CRITERIA],
           "baseline_development_n":len(development_frame),"repeat_keys":repeat_keys}
+    if workers==3:gold["kaggle_fallback_keys"]=[k for k,w in assignment_keys.items() if w in (0,1)]
     gold["gold_sha256"]=canonical_json_sha256(gold)
-    return packet,gold,{"sample":manifest,"repeat_subset":repeat_manifest}
+    return packet,gold,{"sample":manifest,"repeat_subset":repeat_manifest,**({"platform_partitions":partition_manifests} if workers==3 else {})}
 
 def verify_freeze(packet:dict,receipt:dict)->None:
     """Test requires candidate's explicit final commit and digest binding."""

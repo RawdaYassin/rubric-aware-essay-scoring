@@ -28,6 +28,7 @@ def main():
     approval=load_json(a.authorization); screen=load_json(a.screen)
     # All gates evaluated BEFORE opening either corpus split.
     require_approval(approval,a.scope,a.n);validate_screen(screen,a.batch_size)
+    if a.workers==3 and (a.scope!="test" or a.n!=500 or a.batch_size!=1 or a.repeat_n!=50 or approval.get("platform")!="private_kaggle_colab"):p.error("Three-worker plan requires approved Kaggle+Colab 500/50/batch1")
     if a.scope=="test":
         if a.pilot_report is None: p.error("Reviewed complete development pilot report required")
         pilot=load_json(a.pilot_report)

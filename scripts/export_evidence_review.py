@@ -22,7 +22,9 @@ rows=[]
 for r in pred["rows"]:
     if r["record_key"] not in keys or r["repeat"]!=1 or not r["eligible"]:continue
     i=next(i for i,x in enumerate(packet["records"]) if x["record_key"]==r["record_key"])
-    store=ScoringResultStore(a.private_root/packet["packet_sha256"]/f"worker_{i%packet['workers']}"/"scoring",private_root=True)
+    w=packet["worker_assignments"][r["record_key"]] if packet["workers"]==3 else i%packet["workers"]
+    if not (a.private_root/packet["packet_sha256"]/f"worker_{w}"/"scoring").is_dir():continue
+    store=ScoringResultStore(a.private_root/packet["packet_sha256"]/f"worker_{w}"/"scoring",private_root=True)
     selected=store.load_result(r["request_id"])["result"]
     for t in CRITERIA:
         cr=selected["criteria"][t]

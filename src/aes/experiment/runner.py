@@ -26,7 +26,8 @@ def schedule(packet:dict,worker:int)->list[tuple[str,str,int]]:
     for repeat in range(1,packet["repeat_total_runs"]+1):
         for i,row in enumerate(packet["records"]):
             key=row["record_key"]
-            if i%packet["workers"]!=worker or (repeat>1 and key not in packet["repeat_keys"]):continue
+            assigned=packet["worker_assignments"][key] if packet["workers"]==3 else i%packet["workers"]
+            if assigned!=worker or (repeat>1 and key not in packet["repeat_keys"]):continue
             shift=(i+repeat-1)%len(CONDITIONS)
             for c in CONDITIONS[shift:]+CONDITIONS[:shift]:
                 units.append((key,c,repeat))
@@ -139,10 +140,14 @@ def run_worker(packet:dict,backend:Any,root:Path,worker:int,*,allow_ambiguous_re
     state.write_document("predictions",("predictions.json",),out,immutable=False)
     return out
 
-def consolidate(packet:dict,root:Path)->tuple[dict,dict]:
+def consolidate(packet:dict,root:Path,*,fallback_reason:str|None=None)->tuple[dict,dict]:
     verify_packet(packet)
     rows=[];seconds=[];runtime_ids=set();generation_ids=set()
-    for w in range(packet["workers"]):
+    if fallback_reason is not None and (packet["workers"]!=3 or not fallback_reason.strip()):
+        raise ValueError("Fallback permitted only for predesignated Kaggle 300 with an explicit operational reason")
+    selected_workers=(0,1) if fallback_reason is not None else tuple(range(packet["workers"]))
+    n=300 if fallback_reason is not None else packet["sample_n"]
+    for w in selected_workers:
         state=BenchmarkStateStore(root/packet["packet_sha256"]/f"worker_{w}"/"batch_state")
         pred=state.read_document("predictions","predictions.json")
         if pred is None:raise RuntimeError(f"Worker {w} incomplete")
@@ -163,11 +168,11 @@ def consolidate(packet:dict,root:Path)->tuple[dict,dict]:
                 "all_evidence_exact":sum(bool(r["evidence_exact"] and all(r["evidence_exact"])) for r in group)}
     first=[r for r in rows if r["repeat"]==1]
     complete_keys=set.intersection(*[{r["record_key"] for r in first if r["condition"]==c and r["eligible"]} for c in CONDITIONS])
-    coverage=len(complete_keys)/packet["sample_n"]
+    coverage=len(complete_keys)/n
     public={"scope":packet["scope"],"packet_sha256":packet["packet_sha256"],"manifest_sha256":packet["manifest_sha256"],
         "model_key":packet["model_key"],"revision":packet["model_revision"],"prompt_variant":packet["prompt_variant"],
         "screen_sha256":packet["screen_sha256"],"configuration_sha256":packet["configuration_sha256"],
-        "sample_n":packet["sample_n"],"batch_size":packet["batch_size"],"workers":packet["workers"],
+        "sample_n":n,"batch_size":packet["batch_size"],"workers":len(selected_workers),
         "execution_complete":True,"scheduled_requests":len(rows),"eligible_requests":sum(r["eligible"] for r in rows),
         "by_condition_run1":per,"complete_three_arm_count":len(complete_keys),"complete_three_arm_coverage":coverage,
         "pilot_score_gate_passed":packet["scope"]=="development" and coverage>=.95,
@@ -178,5 +183,10 @@ def consolidate(packet:dict,root:Path)->tuple[dict,dict]:
         "quality_metrics_computed":False}
     predictions={"packet_sha256":packet["packet_sha256"],"scope":packet["scope"],"configuration_sha256":packet["configuration_sha256"],
                  "criteria":list(CRITERIA),"rows":rows}
+    if packet["workers"]==3:
+        distributed={"execution_scope":"kaggle_fallback_300" if fallback_reason is not None else "full_500",
+                     "completed_workers":list(selected_workers),"planned_sample_n":500}
+        if fallback_reason is not None:distributed["operational_fallback_reason"]=fallback_reason
+        predictions.update(distributed);public.update(distributed)
     predictions["prediction_sha256"]=canonical_json_sha256(predictions)
     return predictions,public

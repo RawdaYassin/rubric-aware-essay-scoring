@@ -14,6 +14,7 @@ def main():
  p.add_argument("--packet",type=Path,required=True);p.add_argument("--authorization",type=Path,required=True)
  p.add_argument("--freeze",type=Path);p.add_argument("--private-root",type=Path,required=True)
  p.add_argument("--cache-dir",required=True);p.add_argument("--worker",type=int,required=True)
+ p.add_argument("--platform",choices=("private_kaggle","private_colab"),default="private_kaggle")
  p.add_argument("--allow-ambiguous-restart",action="store_true")
  a=p.parse_args()
  if os.environ.get("AES_ALLOW_CLOUD_GPU_INSTALL")!="cloud-only":p.error("Cloud GPU guard required")
@@ -23,6 +24,9 @@ def main():
  if packet["scope"]=="test":
   if not a.freeze:p.error("Final freeze receipt required")
   verify_freeze(packet,json.loads(a.freeze.read_text()))
+ if packet["workers"]==3:
+  if approval.get("platform")!="private_kaggle_colab" or a.platform!=("private_colab" if a.worker==2 else "private_kaggle"):p.error("Worker/platform assignment mismatch")
+ elif a.platform!="private_kaggle" or approval.get("platform")!="private_kaggle":p.error("Kaggle-only packet")
  if not 0<=a.worker<packet["workers"]:p.error("Invalid worker")
  if load_protocol().get("held_out_execution_authorized") is not False:p.error("Initial protocol was modified")
  backend=load_huggingface_backend(get_model_spec(packet["model_key"]),gpu_ids=(0,),execution_mode="replica",cache_dir=a.cache_dir,local_files_only=True)

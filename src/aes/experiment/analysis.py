@@ -94,6 +94,13 @@ def analyze(gold:dict,pred:dict,*,B=10000,P=10000,ceiling:dict|None=None)->dict:
         raise ValueError("Prediction digest mismatch")
     if canonical_json_sha256({k:v for k,v in gold.items() if k!="gold_sha256"})!=gold.get("gold_sha256"):
         raise ValueError("Gold digest mismatch")
+    if pred.get("execution_scope")=="kaggle_fallback_300":
+        fallback=set(gold.get("kaggle_fallback_keys",[]))
+        if len(fallback)!=300 or pred.get("completed_workers")!=[0,1] or not pred.get("operational_fallback_reason"):
+            raise ValueError("Unbound fallback analysis")
+        gold={**gold,"rows":[r for r in gold["rows"] if r["record_key"] in fallback]}
+        if len(gold["rows"])!=300 or not set(gold["repeat_keys"]).issubset(fallback):
+            raise ValueError("Fallback gold/repeat mismatch")
     gd={r["record_key"]:r for r in gold["rows"]}
     if len(gd)!=len(gold["rows"]) or not gd:raise ValueError("Duplicate/empty gold keys")
     keys=sorted(gd);Y=_valid([gd[k]["scores"] for k in keys])
@@ -164,6 +171,7 @@ def analyze(gold:dict,pred:dict,*,B=10000,P=10000,ceiling:dict|None=None)->dict:
         if ceiling.get("packet_sha256")!=gold["packet_sha256"] or ceiling.get("verified_linkage") is not True:
             raise ValueError("Human reliability input not bound to sample")
         matched=ceiling["rows"];seen=set()
+        if pred.get("execution_scope")=="kaggle_fallback_300":matched=[r for r in matched if r["record_key"] in gd]
         for r in matched:
             key=r["record_key"]
             if key not in gd or key in seen:raise ValueError("Invalid or duplicate rater linkage key")
@@ -171,7 +179,7 @@ def analyze(gold:dict,pred:dict,*,B=10000,P=10000,ceiling:dict|None=None)->dict:
         if matched:
             human={"status":"validated_subset","metrics":describe([r["rater1"] for r in matched],[r["rater2"] for r in matched],B=B),
                    "note":"Computed human-human QWK/MAE, not an absolute model ceiling."}
-    return {"status":"held_out_analysis","sample_n":len(keys),"criteria":list(CRITERIA),"bootstrap_replicates":B,
+    return {"status":"held_out_analysis","execution_scope":pred.get("execution_scope","single_platform"),"operational_fallback_reason":pred.get("operational_fallback_reason"),"sample_n":len(keys),"criteria":list(CRITERIA),"bootstrap_replicates":B,
         "permutations":P,"primary":comparisons,"conditions":condition,"mean_baseline_all":describe(Y,baseline,B=B),
         "three_arm_complete_n":len(common),"three_arm_complete_sensitivity":common_results,"repeat_subset_n":len(repeat2),
         "repeat_consistency":repeats,"error_by_criterion_gold_level":errors,"human_reference":human}
