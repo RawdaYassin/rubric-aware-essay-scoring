@@ -1,36 +1,51 @@
 # Single-model continuation — execution runbook
-**Status: code and synthetic/mock tests only. No candidate authorization, model performance or held-out results are asserted.**
+**Status (21 December 2026): T04R/T05–T07 code and synthetic/mock tests validated locally; supplied actual T04R Qwen3-8B synthetic feasibility results integrated; preliminary development eligibility proposal generated privately. No candidate authorization, privacy/licensing/hosted-processing approval, student-essay pilot, model quality result or held-out result is asserted.**
 
-## 1. Integrate and validate locally
-Merge additive/revised files from the supplied integration archive into your existing Git working tree. Never replace .git, existing corpus, private data, or virtualenv. Preserve the initial protocol SHA-256 c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa. Run existing unit/integration suites and the new lightweight synthetic tests:
+## 1. Integration status and local validation
+The supplied `T05_Single_Model_Experiment_Integration.zip` contents match the repository working tree for tracked code, scripts, tests, notebooks, docs and configs (no tracked differences), so T05 is integrated. Initial preregistration and `config/protocol.initial.json` are unchanged (`c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa`). Never replace `.git`, existing corpus, private data or virtualenv. Validation run on 21 December 2026:
 ```bash
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -p test_single_model_experiment.py
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -p test_single_model_experiment.py -v
 make test
-make test-integration
 ```
-Review the amendment; commit code and aggregate historical benchmark only, no private files or final authorization. No historical commit rewrites, no push until candidate decides.
+Results: 4 T05 single-model synthetic tests passed; full non-integration suite **221 passed, 8 deselected**. `make test-integration` was not rerun in this preparation pass because its shared fixture opens both local splits, including held-out text; the existing 8-test integration suite is unchanged and its prior documented result remains 8 passed. No held-out essay text was inspected and no final test manifest exists. Review the amendment; commit code and aggregate historical benchmark only, no private files or final authorization. No historical commit rewrites, no push until candidate decides.
 
-## 2. T04R synthetic screen
-Use T04R_Qwen3_8B_Kaggle.ipynb and T04R_cloud_code.zip on a private Kaggle T4×2 session. The screen tests the original prompt first. If structurally unsuccessful, it tries explicit JSON guidance v2 on synthetic examples. The model remains Qwen/Qwen3-8B (revision b968826d9c46dd6066d109eabc6255188de91218). Download the successful synthetic JSON report (look for score_feasible); inspect selected batch size and prompt variant. Do not launch real data if neither variant passes. Preserve session and cached model. If runtime fails, record failure; do not replace it silently with a new checkpoint.
+## 2. T04R synthetic screen — completed and integrated
+The supplied actual screen outputs are preserved under `results/benchmark/qwen3-8b-targeted/`: `targeted_original.json`, `targeted_explicit_json_v2.json` and `comparison_report.md`. The screen used synthetic placeholder essays/rubrics only, no student essays, no retries, no quality metrics and no held-out authorization. Verified identity: `Qwen/Qwen3-8B`, revision `b968826d9c46dd6066d109eabc6255188de91218`, runtime configuration SHA-256 `81f27cd0895acb1c43bf1ff7c24edf422a409aa90320dbd17ee74121079b6bf3`, NF4 weights, FP16 compute, `sdpa`, `enable_thinking=false`.
 
-## 3. Local development-only pilot
-The source has conflicting license statements; student writing can contain identifying information. The candidate must independently resolve permission for this specific hosted processing, review the 30 source rubric descriptors, and review eligible essays and privacy flags before uploading text. If clearance is absent, do not upload any corpus or packet. Use T01 audit/linkage artifacts locally, never upload them. Conservative ID proposal:
+- **Original prompt:** all three short-gate conditions (`full`, `names`, `shuffled`) returned backend success but failed structural validation with `invalid_top_level_keys` and `missing_criteria`; 0/3 score-eligible and no long-workload/batch profile was measured.
+- **`explicit_json_v2`:** short gate 3/3 eligible; `batch1_combined` 6/6 and `batch2` 6/6 eligible with schema, exact evidence and auxiliary fields valid for every case. Batch size 1 is selected (1.2903 vs 1.0953 usable requests/min single GPU for batch 2).
+- **Execution caveat:** measured on 1× Tesla T4 (`gpu_count=1`). Two independent GPU replicas is the planned T05 configuration (`workers=2`), not a measured screen result. Do not claim dual-GPU throughput. See `comparison_report.md` for the full condition-level table and decision verification.
+
+If a future screen is rerun, use `notebooks/kaggle_targeted_qwen8b.ipynb` and the pinned code/checkpoint; inspect the actual JSON before selecting. Do not launch real data if no variant passes. Preserve session and cached model. If runtime fails, record the failure; do not replace it silently with a new checkpoint.
+
+## 3. Local development-only pilot preparation (authorization pending)
+The source has conflicting license statements; student writing can contain identifying information. The candidate must independently resolve permission for this specific hosted processing, review the 30 source rubric descriptors, and review eligible essays and privacy flags before uploading text. If clearance is absent, do not upload any corpus or packet. Use T01 audit/linkage artifacts locally, never upload them.
+
+**Local artifacts found (21 December 2026):** the local corpus is present under `ELLIPSE-Corpus/`; existing private T01 artifacts are `results/private/audit/linkage_private_ledger.json`, `results/private/audit/near_duplicates_private.json` and `results/private/audit/preliminary_quarantine_ledger.json`. The existing implementation generated a preliminary proposal with **102 unique development IDs** (`preliminary_clean`, no near-duplicate candidates) at Git-ignored `results/private/experiment/dev_eligible_PROPOSAL.json`. This proposal is not an approved eligibility list and does not authorize processing or upload.
+
+Reproduce the preliminary proposal locally (already generated; never commit):
 ```bash
 P=results/private/experiment
 mkdir -p "$P"
-python scripts/propose_eligible_ids.py --scope development \
+PYTHONPATH=src .venv/bin/python scripts/propose_eligible_ids.py --scope development \
   --ledger results/private/audit/linkage_private_ledger.json \
   --near-duplicates results/private/audit/near_duplicates_private.json \
   --output "$P/dev_eligible_PROPOSAL.json"
 ```
-Review/edit proposal into dev_eligible_APPROVED.json (JSON list), excluding unresolved records. Copy config/experiment_authorization.template.json into private path as experiment_authorization.json, complete it truthfully for development n=20 (or 20–30) only if all gates cleared. This is a candidate attestation, not approval by the code. Select the *measured* successful prompt and batch size (below just an example). Use the same Python environment throughout locally.
+
+Manual candidate review is required before any packet generation: inspect the proposed development records locally, exclude unresolved privacy/licensing/provenance cases, and write the resulting JSON list to `$P/dev_eligible_APPROVED.json`. Only after all gates clear, copy `config/experiment_authorization.template.json` to `$P/experiment_authorization.json` and complete it truthfully for development n=20 (or 20–30). Required development attestation fields include `authorized`, `hosted_processing_approved`, `license_reviewed`, `privacy_eligibility_reviewed` and `rubric_source_reviewed` set to true, plus non-empty `candidate`, `date_cairo`, `review_notes`, `platform="private_kaggle"`, `scope="development"` and `sample_n=20`. This is a candidate attestation, not approval by the code. **No authorization file or approved ID list has been created by this preparation.**
+
+Use the *measured* successful prompt, batch size and worker count from the integrated screen (`explicit_json_v2`, batch 1, two workers). Run the packet command from the same local environment only after authorization:
 ```bash
-export AES_PROMPT_VARIANT=original  # or explicit_json_v2 if that actually passed
-SCREEN=results/benchmark/ACTUAL_SUCCESSFUL_SCREEN.json
-python scripts/prepare_experiment_packet.py --scope development --authorization "$P/experiment_authorization.json" \
-  --eligible-ids "$P/dev_eligible_APPROVED.json" --screen "$SCREEN" --n 20 --batch-size 2 --workers 2
+P=results/private/experiment
+export AES_PROMPT_VARIANT=explicit_json_v2
+SCREEN=results/benchmark/qwen3-8b-targeted/targeted_explicit_json_v2.json
+PYTHONPATH=src .venv/bin/python scripts/prepare_experiment_packet.py --scope development \
+  --authorization "$P/experiment_authorization.json" \
+  --eligible-ids "$P/dev_eligible_APPROVED.json" --screen "$SCREEN" \
+  --n 20 --batch-size 1 --workers 2
 ```
-The script prints the private packet directory and writes aggregate provenance. Inspect selected text locally before any transfer; do not transfer if any gate unresolved. Only the approved scorer_packet.json and exact authorization JSON go to the private hosted environment. Gold, manifest, student IDs, demographics, raw-rater data and source CSVs stay local. If the private upload method itself is not permitted, stop. Attach new T05_cloud_code.zip/input and private authorized packet. Add cells from notebooks/kaggle_experiment_continuation.ipynb to the existing T04R session. Change input paths, then run. Notebook downloads only public-safe report by default. Do not publish Kaggle notebook versions containing restricted inputs or outputs. Review both score coverage (proposed 95% three-arm complete), quote/format compliance, failures, rate and runtime. Keep exact original/v2 identity across pilot and final; do not optimize on held-out data.
+The script validates the authorization and screen before opening either corpus split, prints the private packet directory and writes aggregate public provenance. Inspect selected text locally before any transfer; do not transfer if any gate is unresolved. Only the approved `scorer_packet.json` and exact authorization JSON go to the private hosted environment. Gold, manifest, student IDs, demographics, raw-rater data and source CSVs stay local. If the private upload method itself is not permitted, stop. Attach the T05 code input and private authorized packet to the existing T04R session, add cells from `notebooks/kaggle_experiment_continuation.ipynb`, change input paths, then run. The notebook downloads only the public-safe report by default. Do not publish Kaggle notebook versions containing restricted inputs or outputs. Review score coverage (proposed 95% three-arm complete), quote/format compliance, failures, rate and runtime. Keep exact `explicit_json_v2` identity across pilot and final; do not optimize on held-out data.
 
 ## 4. Precision and final freeze
 Development-only planning simulation (run separately; may take time):
@@ -44,9 +59,9 @@ Once pilot and precision results reviewed and hosted process approved, create te
 ```bash
 python scripts/prepare_experiment_packet.py --scope test --authorization "$P/test_authorization/experiment_authorization.json" \
   --eligible-ids "$P/test_eligible_APPROVED.json" --screen "$SCREEN" --pilot-report results/experiment/ACTUAL_PILOT_REPORT.json \
-  --n 200 --batch-size 2 --workers 2 --repeat-n 50
+  --n 200 --batch-size 1 --workers 2 --repeat-n 50
 ```
-Use approved actual values. Review sampled text; no data transfer without approval. Record exact provenance hashes, batch, runtime and generation, model/prompt, sample n, repeats and candidate decision in dated amendment; commit the freeze. Only after this commit, complete private final_freeze_receipt.json with actual full Git commit, hashes, signed candidate/date and all genuine gates. Original JSON remains unchanged. Then transfer only exact scorer packet, test authorization and freeze receipt privately, not gold or manifest. Run continuation notebook with FREEZE_FILE set; no tuning, no stopping based on accuracy.
+Use approved actual values: the measured successful screen is `explicit_json_v2` with batch 1 and two independent replica workers; n=200 and repeat subset 50 remain candidate-frozen proposals, not pre-authorized. Do not silently switch to batch 2 merely because it also passed eligibility—the screen measured batch 1 as faster on one T4. Review sampled text; no data transfer without approval. Record exact provenance hashes, batch, runtime and generation, model/prompt, sample n, repeats and candidate decision in dated amendment; commit the freeze. Only after this commit, complete private final_freeze_receipt.json with actual full Git commit, hashes, signed candidate/date and all genuine gates. Original JSON remains unchanged. Then transfer only exact scorer packet, test authorization and freeze receipt privately, not gold or manifest. Run continuation notebook with FREEZE_FILE set; no tuning, no stopping based on accuracy.
 
 ## 5. Local analysis, error review, demo
 Download sealed prediction file privately, only with clearance, to results/private/experiment; notebook option disabled by default. Never commit or publish it. Use local matching gold:
@@ -72,4 +87,4 @@ Manually mark supported/partial/unsupported/cannot assess, verify quote is relev
 Live demo: use the same cached GPU checkpoint and prompt variant, a fresh synthetic/consented essay, private canonical rubric from make rubric, and run scripts/demo_score.py --rubric PATH --essay PATH --writing-prompt "..." --cache-dir PATH --private-root PATH. Set AES_ALLOW_CLOUD_GPU_INSTALL=cloud-only and AES_PROMPT_VARIANT to the actual frozen choice. Demonstrate live in a prepared GPU session; not validated on local CPU and no free-session guarantee. Avoid real student text in interview.
 
 ## 6. Known limitations
-T04R/T05–T07 code was validated using local synthetic tests, not GPU execution. Tests include successful and permanently failing workers, resume and sealed mock analysis; actual full preexisting pytest suites require candidate environment. Cloud code untested on current T4 runtime. Private session loss can lose checkpoints; download authorized outputs and preserve local artifacts. Manual authorization/eligibility and qualitative evidence review require human decisions. Actual durations, sample size, power, QWK/MAE, human reliability, report and slides remain pending; no placeholder results may be presented as measured.
+T04R/T05–T07 code is integrated and validated with local synthetic tests; actual T04R 8B synthetic screen results are supplied and integrated, but no GPU inference was run by this documentation task and the two-replica execution mode remains unmeasured. Tests include successful and permanently failing workers, resume and sealed mock analysis; the integration suite was not rerun to avoid opening held-out corpus text. Private session loss can lose checkpoints; download authorized outputs and preserve local artifacts. Manual authorization/eligibility and qualitative evidence review require human decisions. Actual development pilot durations, precision, sample size, QWK/MAE, human reliability, report and slides remain pending; no placeholder results may be presented as measured. The 102-ID preliminary proposal is not an approval or a frozen sample.
