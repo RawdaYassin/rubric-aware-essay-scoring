@@ -361,7 +361,7 @@ def test_missing_fields_and_confidence_justification_failures_are_separate(
     assert result.top_level_valid is False
     assert result.retry_eligible is True
 
-    # Missing confidence keeps the valid score but marks format failure.
+    # Missing confidence keeps the valid score but marks auxiliary failure.
     criteria = _valid_criteria(essay)
     del criteria["Syntax"]["confidence"]
     result = score_response(
@@ -381,7 +381,12 @@ def test_missing_fields_and_confidence_justification_failures_are_separate(
     )
     assert result.all_scores_available is True
     assert result.all_format_valid is False
-    assert result.retry_eligible is True
+    assert result.all_auxiliary_fields_valid is False
+    # Auxiliary-field failures are recorded separately and do not trigger
+    # regeneration or make valid six-criterion scores ineligible.
+    assert result.retry_eligible is False
+    assert result.eligible_for_selection is True
+    assert should_retry_attempt(result, attempt=1) is False
 
     # Missing justification keeps the valid score but marks format failure.
     criteria = _valid_criteria(essay)

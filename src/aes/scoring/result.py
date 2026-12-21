@@ -91,14 +91,17 @@ _FAILURE_CATEGORY_BY_CODE: dict[FailureCode, FailureCategory] = {
     FailureCode.TRUNCATED_RESPONSE: FailureCategory.TRUNCATION,
 }
 
-_RETRYABLE_CATEGORIES: frozenset[FailureCategory] = frozenset(
+# Only failures that make the six-score response structurally unusable or
+# numerically invalid justify one identical-prompt regeneration. Auxiliary
+# fields (confidence, justification, quotes) are recorded separately and never
+# trigger regeneration by themselves. Transport failures are handled by the
+# bounded transport-retry loop, not by response regeneration.
+_REGENERATION_CATEGORIES: frozenset[FailureCategory] = frozenset(
     {
-        FailureCategory.TRANSPORT,
         FailureCategory.TRUNCATION,
         FailureCategory.PARSE,
         FailureCategory.SCHEMA,
         FailureCategory.SCORE,
-        FailureCategory.CONFIDENCE_JUSTIFICATION,
     }
 )
 
@@ -129,8 +132,8 @@ class Failure:
 
     @property
     def retry_eligible(self) -> bool:
-        # Evidence-only failures must never trigger regeneration or correction.
-        return self.category in _RETRYABLE_CATEGORIES
+        """Whether this failure permits one identical-prompt regeneration."""
+        return self.category in _REGENERATION_CATEGORIES
 
     @property
     def transport_retry_eligible(self) -> bool:
@@ -327,6 +330,10 @@ class ScoringResult:
 
     @property
     def retry_eligible(self) -> bool:
+        """Whether any failure permits one identical-prompt regeneration.
+
+        Auxiliary confidence/justification/quote failures never qualify.
+        """
         return any(failure.retry_eligible for failure in self.all_failures)
 
     @property
@@ -372,9 +379,16 @@ class ScoringResult:
 
     @property
     def eligible_for_selection(self) -> bool:
-        """First valid eligible output policy; evidence-only failures qualify."""
+        """Whether this attempt contributes six usable numerical scores.
+
+        Eligibility requires one parsed, structurally valid response with all
+        six valid grid scores and no parse/schema/score/truncation failure.
+        Invalid confidence, justification or quotations are recorded separately
+        and do not make an otherwise valid six-score response ineligible.
+        """
         return (
             self.parsed
+            and self.top_level_valid
             and self.all_scores_available
             and not self.retry_eligible
         )

@@ -1,10 +1,16 @@
-"""Scorer core orchestration and deterministic retry/selection policy.
+"""Scorer core validation and deterministic selection policy.
 
 No model inference is performed here. A backend adapter supplies raw response
 text; this module verifies the scoring configuration and expected/actual
-condition-payload hashes, parses/validates the response, separates score
-availability from format/evidence failures, and applies the frozen at-most-one
-regeneration policy without altering or correcting model scores.
+condition-payload hashes, parses/validates the response, separates numerical
+score eligibility from auxiliary-field compliance, and applies the frozen
+at-most-one regeneration policy without altering or correcting model scores.
+
+Numerical-score eligibility requires one parsed, structurally valid response
+with all six grid scores. Invalid confidence, justification or quotations are
+recorded separately and never make the six scores ineligible. Only parse,
+schema, score and truncation failures permit one identical-prompt regeneration.
+Transport retries are handled by the execution orchestrator, not here.
 """
 
 from __future__ import annotations
@@ -71,8 +77,9 @@ def should_retry_attempt(
     """Return whether the identical-prompt regeneration policy permits a retry.
 
     At most one identical-prompt regeneration is allowed (default maximum of
-    two attempts). Evidence-only failures never trigger a retry or score
-    correction; parse/schema/score/confidence/justification failures do.
+    two attempts). Only parse, schema, score and truncation failures qualify.
+    Confidence, justification and quote failures are auxiliary-field failures
+    and never trigger regeneration or score correction by themselves.
     """
     if max_attempts < 1:
         raise ValueError("max_attempts must be at least 1")
@@ -124,13 +131,14 @@ def select_first_eligible_attempt(
     *,
     max_attempts: int = 2,
 ) -> AttemptSelection:
-    """Select the first valid eligible output; retain first-attempt diagnostics.
+    """Select the first numerically eligible output; retain all diagnostics.
 
-    Evidence-only failures do not trigger regeneration, so a result with all
-    six scores available and only quote/evidence failures is eligible on its
-    first attempt. If the first attempt has a retryable parse/score/format
-    failure, a second attempt is eligible only when it also satisfies the
-    score/format eligibility rule.
+    Auxiliary-field failures (confidence, justification or quotations) do not
+    trigger regeneration, so a result with all six valid scores and only those
+    failures is eligible on its first attempt. If the first attempt has a
+    retryable parse/schema/score/truncation failure, a second attempt is
+    eligible only when it supplies six valid numerical scores. Scores from
+    different attempts are never combined.
     """
     if not isinstance(attempts, Sequence) or isinstance(attempts, (str, bytes)):
         raise TypeError("attempts must be a sequence of ScoringResult objects")
