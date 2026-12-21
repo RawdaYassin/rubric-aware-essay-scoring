@@ -1,0 +1,11 @@
+{
+  "batch_size": 1,
+  "manifest_sha256": "d3fe7d22248db61c1feed46ba191147dbd3b7c334e474c845b5da0faa5f1e010",
+  "packet_sha256": "18cdaf15c8b01592318a200791e77b65f46303af481d706620bf893f6dce510a",
+  "prompt_variant": "explicit_json_v2",
+  "repeat_subset_n": 50,
+  "sample_n": 500,
+  "scope": "test",
+  "test_execution_authorized": false,
+  "workers": 3
+}

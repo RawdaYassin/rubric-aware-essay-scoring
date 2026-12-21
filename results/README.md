@@ -24,9 +24,14 @@ Only privacy-safe aggregates and figures are committed here:
   measure two-replica execution.
 - `results/experiment/` — privacy-safe public aggregate experiment artifacts only:
   preliminary held-out eligibility counts (`heldout_eligibility_preliminary.json`),
-  development-only precision simulation outputs, and aggregate packet provenance.
-  Essay IDs, candidate lists, packets, gold labels and manifests remain Git-ignored
-  under `results/private/`. No final held-out packet or authorization exists.
+  development-only precision simulation outputs, development pilot report and
+  packet provenance (`development_pilot_report.json`,
+  `development_packet_provenance.json`), and final frozen test packet provenance
+  (`test_packet_provenance.json`). Essay IDs, candidate lists, packets, gold
+  labels, manifests, authorization and freeze receipt remain Git-ignored under
+  `results/private/`. The frozen transfer archive `T06_Frozen_Test_Packet.zip`
+  is private/local and contains exactly `scorer_packet.json`,
+  `experiment_authorization.json` and `final_freeze_receipt.json`.
 - `results/private/` — Git-ignored restricted local/cloud-runtime outputs:
   per-record audit ledgers/quarantine flags, descriptor-bearing canonical
   rubric/condition JSON, T03 result stores and T04 private benchmark state,

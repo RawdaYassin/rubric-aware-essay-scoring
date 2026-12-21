@@ -1,0 +1,48 @@
+{
+  "batch_size": 1,
+  "by_condition_run1": {
+    "full": {
+      "all_evidence_exact": 11,
+      "eligible": 20,
+      "scheduled": 20,
+      "schema_compliant": 20
+    },
+    "names": {
+      "all_evidence_exact": 12,
+      "eligible": 20,
+      "scheduled": 20,
+      "schema_compliant": 20
+    },
+    "shuffled": {
+      "all_evidence_exact": 9,
+      "eligible": 20,
+      "scheduled": 20,
+      "schema_compliant": 19
+    }
+  },
+  "complete_three_arm_count": 20,
+  "complete_three_arm_coverage": 1.0,
+  "configuration_sha256": "ac912075f187071799cab35ebf8856ee6ec2b3b0217d1dc2ec3cb390a96f8a59",
+  "eligible_requests": 60,
+  "execution_complete": true,
+  "manifest_sha256": "46954c19696da04b313e7475787df2dc288c6f5bf7890afbeb5eee7dcd0b1765",
+  "model_key": "qwen3-8b",
+  "packet_sha256": "16f3a0f580e6840b0f5727ae0d1c56e1d544b030bcf00f60e6d2a7c686bd3b47",
+  "pilot_score_gate_passed": true,
+  "prompt_variant": "explicit_json_v2",
+  "quality_metrics_computed": false,
+  "regenerations": 0,
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sample_n": 20,
+  "scheduled_requests": 60,
+  "scope": "development",
+  "screen_sha256": "380ab378ac566158b24d1ec38665a31511291a2d2d0736e9ad32e7f2836d431c",
+  "timing_note": "Max recorded worker duration; excludes setup/load; lower-bound if interrupted/resumed, not an exact wall clock.",
+  "transport_retries": 0,
+  "usable_requests_per_minute_estimate": 2.1246007830854983,
+  "worker_recorded_seconds_lower_bound": [
+    1493.345199937,
+    1694.4359752950013
+  ],
+  "workers": 2
+}

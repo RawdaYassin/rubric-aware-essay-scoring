@@ -1,7 +1,8 @@
 {
   "schema_version": "aes.main_evaluation_config.v2",
-  "status": "approved_distributed_configuration_pending_development_pilot_review",
+  "status": "frozen_final_test_configuration",
   "created_date_cairo": "2026-12-21",
+  "frozen_date_cairo": "2026-12-21",
   "scope": "test",
   "split": "official_test",
   "target_n": 500,
@@ -92,20 +93,24 @@
     "sha256": "c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa",
     "modified": false
   },
-  "authorization": {
-    "held_out_sampling_authorized": false,
-    "held_out_execution_authorized": false,
-    "pilot_reviewed": false,
-    "precision_reviewed": false,
-    "final_test_packet_generated": false,
-    "reason": "Development pilot execution and results review are pending; this approved distributed configuration does not authorize final sample generation, packet creation or held-out inference."
+  "development_pilot_report": "results/experiment/development_pilot_report.json",
+  "final_freeze": {
+    "packet_sha256": "18cdaf15c8b01592318a200791e77b65f46303af481d706620bf893f6dce510a",
+    "manifest_sha256": "d3fe7d22248db61c1feed46ba191147dbd3b7c334e474c845b5da0faa5f1e010",
+    "approval_sha256": "12471bba0169ee3904695c3955d6dfceb959c1279a714ef7da77d35ddddb8453",
+    "public_provenance": "results/experiment/test_packet_provenance.json",
+    "protocol_amendment_date_cairo": "2026-12-21",
+    "private_authorization": "results/private/experiment/test_authorization/experiment_authorization.json",
+    "private_freeze_receipt": "results/private/experiment/test_authorization/final_freeze_receipt.json",
+    "frozen_packet_zip": "T06_Frozen_Test_Packet.zip"
   },
-  "blocking_requirements": [
-    "Complete the development pilot and review its score/format/coverage report.",
-    "Review the development-only 300/500 sample-size simulation and record the sample-size rationale.",
-    "Resolve privacy, licensing and hosted-processing requirements for the selected final texts on both Kaggle and Colab.",
-    "Manually review the preliminary held-out eligibility pool and write an approved private test ID list.",
-    "Create a separate test authorization for platform private_kaggle_colab with sample_n 500, repeat_subset_n 50, reviewed pilot/precision flags and held_out_sampling_authorized=true.",
-    "Generate the T06 frozen test packet, manifest hashes and final-freeze receipt only after the pilot passes and is reviewed."
-  ]
+  "authorization": {
+    "held_out_sampling_authorized": true,
+    "held_out_execution_authorized": true,
+    "pilot_reviewed": true,
+    "precision_reviewed": true,
+    "final_test_packet_generated": true,
+    "reason": "Development pilot passed and was verified/reviewed; precision and sample-size rationale reviewed; local eligibility/privacy review completed; private Kaggle+Colab processing authorized; dated final experiment freeze committed and packet hashes recorded in the protocol amendment and private final_freeze_receipt.json."
+  },
+  "blocking_requirements": []
 }
