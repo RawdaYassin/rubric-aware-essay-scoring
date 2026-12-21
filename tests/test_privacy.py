@@ -205,3 +205,48 @@ def test_output_paths_reject_traversal_absolute_and_symlink_escapes(tmp_path: Pa
     linked_paths.results_private.symlink_to(outside, target_is_directory=True)
     with pytest.raises(PrivacyViolationError):
         private_output_path(linked_paths, "audit", "leak.json")
+
+
+def test_public_output_paths_reject_raw_and_indirect_restricted_symlinks(
+    tmp_path: Path,
+) -> None:
+    paths = get_paths(root=tmp_path, results_dir=tmp_path / "results")
+    results_dir = paths.results_dir
+    results_dir.mkdir(parents=True, exist_ok=True)
+    paths.results_private.mkdir(parents=True, exist_ok=True)
+    raw_dir = results_dir / "raw"
+    raw_dir.mkdir()
+
+    # Direct symbolic link pointing into results/raw/.
+    direct_raw_alias = results_dir / "raw_alias"
+    direct_raw_alias.symlink_to(raw_dir, target_is_directory=True)
+    with pytest.raises(PrivacyViolationError, match="restricted|raw"):
+        public_output_path(paths, "raw_alias", "leak.json")
+
+    # Indirect symbolic-link chain: alias -> mid -> results/raw/.
+    raw_mid = results_dir / "raw_mid"
+    raw_mid.symlink_to(raw_dir, target_is_directory=True)
+    indirect_raw_alias = results_dir / "raw_indirect"
+    indirect_raw_alias.symlink_to(raw_mid, target_is_directory=True)
+    with pytest.raises(PrivacyViolationError, match="restricted|raw"):
+        public_output_path(paths, "raw_indirect", "leak.json")
+
+    # Same containment applies to indirect links into results/private/ and to
+    # a symlink that points directly at a nested restricted subdirectory.
+    private_mid = results_dir / "private_mid"
+    private_mid.symlink_to(paths.results_private, target_is_directory=True)
+    indirect_private_alias = results_dir / "private_indirect"
+    indirect_private_alias.symlink_to(private_mid, target_is_directory=True)
+    with pytest.raises(PrivacyViolationError, match="restricted|private"):
+        public_output_path(paths, "private_indirect", "leak.json")
+
+    nested_raw_alias = results_dir / "audit_dir" / "raw_nested"
+    nested_raw_alias.parent.mkdir(parents=True, exist_ok=True)
+    nested_raw_alias.symlink_to(raw_dir, target_is_directory=True)
+    with pytest.raises(PrivacyViolationError, match="restricted|raw"):
+        public_output_path(paths, "audit_dir", "raw_nested", "leak.json")
+
+    # Ordinary public paths continue to resolve.
+    assert public_output_path(paths, "audit", "summary.json") == (
+        results_dir / "audit" / "summary.json"
+    ).resolve(strict=False)

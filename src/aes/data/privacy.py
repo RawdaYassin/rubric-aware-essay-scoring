@@ -137,6 +137,15 @@ def _resolve_contained_output_path(
         raise PrivacyViolationError(
             f"{context}: path escapes or equals protected root: {target}"
         )
+    if forbidden_segments:
+        resolved_relative = resolved_target.relative_to(canonical_root)
+        if any(
+            segment.casefold() in forbidden_segments
+            for segment in resolved_relative.parts
+        ):
+            raise PrivacyViolationError(
+                f"{context}: resolved path enters restricted directory: {resolved_target}"
+            )
     return resolved_target
 
 
@@ -165,11 +174,19 @@ def public_output_path(paths: ProjectPaths, *parts: str) -> Path:
         context="Public output",
         forbidden_segments=_FORBIDDEN_PUBLIC_SEGMENTS,
     )
-    logical_private_root = results_root / "private"
-    if target == logical_private_root or logical_private_root in target.parents:
-        raise PrivacyViolationError(
-            f"Public output targets restricted private directory: {target}"
-        )
+    # Reject resolved targets inside logical or resolved restricted roots even
+    # when reached through a chain of symbolic links whose names are innocent.
+    for restricted_name in ("private", "raw"):
+        logical_restricted_root = results_root / restricted_name
+        restricted_roots = {
+            logical_restricted_root,
+            logical_restricted_root.resolve(strict=False),
+        }
+        for restricted_root in restricted_roots:
+            if target == restricted_root or restricted_root in target.parents:
+                raise PrivacyViolationError(
+                    f"Public output targets restricted {restricted_name} directory: {target}"
+                )
     return target
 
 
