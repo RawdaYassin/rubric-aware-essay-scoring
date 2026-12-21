@@ -1,6 +1,6 @@
 # T02 — Official Rubric Extraction and Experimental Prompt Generation
 
-**Status:** T02 implementation complete and validated on 20 December 2026 (Cairo).  
+**Status:** T02 implementation complete and validated on 20 December 2026 (Cairo); mandatory post-review integrity/path-containment corrections applied in commits `d675dc3` and `8c4fa1f` on 21 December 2026 (see [T03 Scorer Core](T03_Scorer_Core.md) §1).
 **Boundary:** This task implements T01 data-isolation/path-containment hardening, official ELLIPSE rubric extraction/validation, deterministic generation and integrity checking of the three experimental rubric conditions, the shared response contract and a backend-independent deterministic prompt builder with synthetic tests. No LLM inference, API call, model download, response parser, scorer, pilot, simulation or held-out evaluation was run. No held-out essay was used for prompt development. No held-out sample was selected or frozen and no Git remote was pushed.
 
 This document supplements the methodological sources of truth in `docs/03_Pre_Registration.md` through `docs/11_Final_Freeze_Checklist.md`. The initial preregistration configuration `config/protocol.initial.json` is unchanged, and the initial design documents are not rewritten. Operational choices and hash values are recorded in `docs/Protocol_Amendments.md`.
@@ -131,7 +131,7 @@ The shared contract specifies one top-level JSON object with only `criteria`, ex
 
 `build_prompt(essay_text=..., writing_prompt=..., condition=..., rubric_payload=...)` is keyword-only, backend-independent and returns immutable `BuiltPrompt`/`PromptMessage` records plus serialized fields and hashes. It accepts no essay ID, label, demographics, split indicator, rater field, lexical features, model/backend option or condition/mapping metadata. It:
 
-1. validates condition and payload structure (rejecting hidden metadata/condition/mapping fields and malformed descriptors/levels);
+1. validates condition and payload structure (rejecting hidden metadata/condition/mapping fields and malformed descriptors/levels) and verifies the payload SHA-256 is bound to the requested experimental condition (post-review correction `d675dc3`), rejecting full/shuffled substitution and modified descriptor blocks;
 2. serializes the payload as canonical compact JSON and verifies exact JSON round-trip;
 3. serializes the writing prompt and essay as JSON string literals with `ensure_ascii=False`, preserving every character including quotes, backslashes, newlines, CRLF, tabs, leading/trailing whitespace, Unicode/emoji and instruction-like text; verifies exact decoded round-trip and that the serialized literals appear in the rendered user message;
 4. inserts them into the common template and verifies the result; no truncation or text cleaning occurs.
@@ -148,7 +148,7 @@ The builder itself does not render or persist essays; future T03/T04 runners wil
 
 - `load_development_only(...)` returns a `DevelopmentDataset` exposing development-only views (`essays`, `prompts`, `labels`, `metadata`, `scorer_inputs`, `scorer_records`). It loads/validates only the development split file and never opens or hash-checks the held-out test CSV or raw-rater CSV. `source_paths` contains only `"development"`, and the object has no `test`/`raw` attributes. Existing `load_ellipse(...)` behavior is unchanged for T01 descriptive operations.
 - `private_output_path` now rejects empty, absolute and `..` components, resolves the complete target (not only its parent), requires strict containment under `results/private/`, and rejects protected-root symlinks, directory symlinks and leaf symlinks escaping the root.
-- `public_output_path` now requires strict containment under `results/`, rejects absolute/traversal/empty components and `private`/`raw` segments, resolves symlinks, and rejects paths resolving into the private output directory.
+- `public_output_path` now requires strict containment under `results/`, rejects absolute/traversal/empty components and `private`/`raw` segments, validates resolved path components, and rejects paths resolving into the private or raw output directories, including direct and indirect symbolic-link chains (post-review correction `8c4fa1f`).
 - Regression tests use synthetic corpora with deleted test/raw inputs, hash-call tracking, traversal/absolute components and directory/leaf/root symlink escapes.
 
 ## 6. Tests and actual validation results

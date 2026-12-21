@@ -40,13 +40,15 @@
 
 **T02 status (20 December 2026):** T02 rubric extraction, condition generation and prompt builder are implemented and validated locally: source DOCX hash verified, 30/30 descriptors extracted and re-verified, deterministic full/names/shuffled payloads and 18 integrity checks passing, exact shared templates/response contract and backend-independent builder tested, and T01 dev-only loader/path containment hardened. Canonical descriptor JSON and descriptor-bearing payloads remain Git-ignored `results/private/rubric/` because licensing is unresolved; public provenance/integrity hashes are provisional pending final freeze. No box above is newly checked by T02: response parser/validator, mock scorer, inference runner, privacy/license clearance, development-only feasibility/token policy, final prompt/rubric/schema freeze, eligibility/human-linkage rules, sample/manifest freeze and dated final amendment remain open. No model scoring, pilot or held-out inference has run. See [T02 Rubric and Prompt Generation](implementation/T02_Rubric_and_Prompt_Generation.md).
 
+**T03 status (21 December 2026):** T02 regression corrections are complete: condition payloads are bound to verified SHA-256 hashes with expected/actual checks, full/shuffled substitution and descriptor tampering fail closed before scoring, resolved public output components reject raw/private access including indirect symlinks, and scoring configuration identity includes rubric, condition, mapping, prompt-template and response-contract hashes. T03 scorer core/result schema is implemented and mock-tested: strict deterministic parsing, six-criterion score/format/evidence validation, exact vs normalized quote diagnostics, privacy-safe result serialization and at-most-one-attempt retry/selection policy. No inference adapter, model call, pilot, held-out scoring or model results exist; all pre-inference/final-freeze gates above remain open. No box above is newly checked by T03. See [T03 Scorer Core](implementation/T03_Scorer_Core.md).
+
 ## Challenge compliance mapping
 | Brief requirement | Where documented | Execution status |
 |---|---|---|
 | 1 Literature/gap | 01–02 | Synthesis complete |
 | 2 Pre-register | 03, amendments, initial local Git commit | Initial drafted; candidate review and final amendment pending |
 | 3 Design and split | 04–05, 07 | Design specified; sample/feasibility freeze pending |
-| 4 Scorer | 06 | Specification only (T01 data loader/audit/sampling utilities; T02 rubric extraction, controlled conditions, response contract and prompt builder implemented; no response parser, scorer or inference yet) |
+| 4 Scorer | 06 | Core implemented and mock-tested (T01 data loader/audit/sampling utilities; T02 rubric extraction, controlled conditions, response contract and prompt builder; T03 verified scoring configuration, deterministic response parser/validator, result schema and separate score/evidence failures; no inference adapter or model call yet) |
 | 5 Analysis | 07 | Plan only |
 | 6 Errors/evidence | 08 | Plan only |
 | 7 Interpretation | 02, 07–08 | Prespecified rules; results pending |

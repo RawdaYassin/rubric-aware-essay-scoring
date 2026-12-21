@@ -44,6 +44,33 @@ Preserve initial Git history. Do not backdate changes. Add one dated entry per m
 - Actual implementation and configuration hashes: protocol config unchanged `c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa`; `config/rubric.json` `b3e89c60996b70e423ec11f76d78082251d79f2d37cd13534acf9510165709c6`; source/rubric/condition/prompt hashes listed above; implementation record `docs/implementation/T02_Rubric_and_Prompt_Generation.md`; test results recorded there (unit and integration).
 - Candidate review/commit: implementation committed in logically separated commits without rewriting initial history; no remote push. Candidate still must review/verify final rubric/prompt/schema/context hashes, licensing/privacy/hosted terms, T03 response validation and all remaining final-freeze gates before inference.
 
+## T02 mandatory regression corrections — 2026-12-21 (Cairo)
+- Commit or previous protocol hash: on top of `c6fa0e7`; commits `d675dc3` (`fix: enforce experimental condition payload integrity`) and `8c4fa1f` (`fix: prevent public output access to restricted directories`); `config/protocol.initial.json` unchanged (`c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa`).
+- Reason (feasibility/data integrity/bug/other): correct independently verified T02 security/integrity gaps before T03.
+- Evidence available at decision time: existing T01/T02 unit and local-corpus integration tests; public `results/rubric/integrity_report.json`; synthetic mutation/symlink regression fixtures; no model outputs.
+- Test essay/prediction/outcome access: no held-out inference, predictions, metrics or sample selection; no rubric/prompt tuning on essay outcomes.
+- Previous setting: prompt builder validated payload structure only and could accept a shuffled payload as full or modified descriptor blocks; public output path validator checked literal components but could accept symlinks resolving into `results/raw/`; scoring configuration identity did not yet exist.
+- New setting (operational details only):
+  - Condition payloads are bound to verified canonical payload SHA-256 values (official full `9d5344be...32f2d1`, names `55099b61...02f46e8`, shuffled `021a3241...e26d9`; canonical rubric `889e17b7...cd977b`); canonical rubric, preregistered mapping and deterministic regeneration are validated; full/shuffled substitution and modified descriptor blocks fail closed before prompt construction or scoring; scoring configuration identity pins rubric, condition-payload, mapping, system-instruction, user-template and response-contract hashes. Rubric text, mapping and prompt wording unchanged.
+  - Public output paths validate resolved path components and reject resolved targets inside `results/raw/` or `results/private/`, including direct and indirect symlink chains and nested restricted links.
+- Effect on hypothesis, sample, metric, tests or interpretation: none; no changes to hypotheses, conditions, mapping, prompts, rubric text, split, metrics or sample plans.
+- Confirmatory or exploratory: implementation/integrity corrections only.
+- Actual implementation and configuration hashes: protocol config unchanged `c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa`; implementation record updated in `docs/implementation/T02_Rubric_and_Prompt_Generation.md` context and T03 record; verified test counts recorded in T03 implementation record.
+- Candidate review/commit: committed separately in `d675dc3` and `8c4fa1f`; no history rewrite, no push.
+
+## T03 scorer core and result schema operational decisions — 2026-12-21 (Cairo)
+- Commit or previous protocol hash: implemented on top of `8c4fa1f`; initial preregistration `f7c5d29` and T01/T02 history preserved; `config/protocol.initial.json` unchanged (`c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa`).
+- Reason (feasibility/data integrity/bug/other): implement approved T03 deterministic scorer core, result schema, failure/evidence separation and scoring configuration identity without model inference.
+- Evidence available at decision time: frozen docs/06 output/failure contract, docs/08 evidence checks, T02 prompt/condition artifacts and synthetic mock-response tests; no model outputs.
+- Test essay/prediction/outcome access: none; all T03 tests use synthetic essays/responses; no held-out essay, label or prediction was read or generated.
+- Previous setting: docs/06 specified response/evidence contract, failure separation and retry rules without implementation; T02 ended before parser/validator/result schema.
+- New setting (operational details only):
+  - `src/aes/scoring/` implements immutable scoring configuration identity (canonical rubric, verified condition payloads, preregistered mapping, system instruction, user template, response-contract hashes; official identity SHA-256 `6c09455025ac59d82307a4ca61d0bea51fa100926c992ce34ce7161265a2b702`), expected/actual payload-hash verification before scoring, deterministic single-JSON-object extraction allowing one wrapping fence and no repair, strict six-criterion grid/confidence/justification/quote validation, exact vs normalized quote diagnostics, separate score availability/format/evidence flags, failure categories/codes, privacy-safe public serialization, and at-most-one identical-prompt regeneration policy with first-eligible attempt selection retaining first attempt diagnostics. Evidence-only failures never trigger retry or score correction.
+- Effect on hypothesis, sample, metric, tests or interpretation: none; no prompts, rubric, mapping, hypotheses, conditions, sample, metrics or analysis changes.
+- Confirmatory or exploratory: implementation/operational only.
+- Actual implementation and configuration hashes: protocol config unchanged; canonical rubric/payload/prompt hashes unchanged from T02; scoring implementation and tests recorded in `docs/implementation/T03_Scorer_Core.md`; local synthetic unit tests 136 passed and integration tests 8 passed on 21 Dec 2026.
+- Candidate review/commit: implementation and documentation committed without history rewrite or push; no model inference performed; candidate still must complete remaining freeze gates before any held-out scoring.
+
 ## Amendment template (copy before each change)
 - Date and time (Cairo):
 - Commit or previous protocol hash:
