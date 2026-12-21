@@ -2,7 +2,7 @@ PYTHON ?= .venv/bin/python
 PYTEST ?= .venv/bin/pytest
 PYTHONPATH := src
 
-.PHONY: help install test test-integration validate-data audit eda linkage data-pipeline rubric-extract rubric-conditions rubric test-all
+.PHONY: help install test test-integration validate-data audit eda linkage data-pipeline rubric-extract rubric-conditions rubric model-check benchmark-pending test-all
 
 help:
 	@echo "Available targets:"
@@ -17,6 +17,8 @@ help:
 	@echo "  rubric-extract   Extract official rubric DOCX to private JSON and public provenance"
 	@echo "  rubric-conditions Generate controlled conditions and public integrity report"
 	@echo "  rubric           Run rubric extraction and condition generation"
+	@echo "  model-check      Verify pinned T04 model registry/protocol policy (no downloads)"
+	@echo "  benchmark-pending Write clearly labelled pending T04 cloud GPU feasibility report"
 	@echo "  test-all         Run unit and integration tests"
 
 install:
@@ -55,5 +57,11 @@ rubric-conditions:
 	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/run_rubric_conditions.py
 
 rubric: rubric-extract rubric-conditions
+
+model-check:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/check_model_checkpoints.py
+
+benchmark-pending:
+	PYTHONPATH=$(PYTHONPATH) $(PYTHON) scripts/consolidate_benchmark.py --pending-template --output-dir results/benchmark
 
 test-all: test test-integration
