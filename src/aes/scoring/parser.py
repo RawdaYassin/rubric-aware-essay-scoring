@@ -150,6 +150,29 @@ def _unavailable_criterion(
     )
 
 
+def _safe_finite_number(value: Any) -> tuple[float | None, str | None]:
+    """Convert a JSON numeric value without ever raising OverflowError.
+
+    Returns ``(number, None)`` for finite numbers and ``(None, reason)`` for
+    booleans, non-numeric values, overflowing integers or non-finite floats.
+    The reason is a fixed diagnostic token, never the generated value.
+    """
+    if isinstance(value, bool):
+        return None, "boolean"
+    if isinstance(value, int):
+        try:
+            number = float(value)
+        except (OverflowError, ValueError):
+            return None, "numeric_overflow"
+    elif isinstance(value, float):
+        number = value
+    else:
+        return None, "non_numeric"
+    if not math.isfinite(number):
+        return None, "non_finite"
+    return number, None
+
+
 def _validate_score(
     entry: MappingABC[str, Any], criterion: str
 ) -> tuple[float | None, bool, Failure | None]:
@@ -163,20 +186,22 @@ def _validate_score(
                 criterion=criterion,
             ),
         )
-    value = entry["score"]
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    number, reason = _safe_finite_number(entry["score"])
+    if reason is not None:
         return (
             None,
             False,
             make_failure(
                 FailureCode.INVALID_SCORE,
-                "Score must be a JSON number on the allowed grid; "
-                "string coercion and booleans are forbidden",
+                "Score must be a finite JSON number on the frozen half-point "
+                "grid; string coercion, booleans, overflow, rounding and "
+                "clamping are forbidden",
                 criterion=criterion,
+                details={"reason": reason},
             ),
         )
-    number = float(value)
-    if not math.isfinite(number) or number not in SCORE_GRID:
+    assert number is not None
+    if number not in SCORE_GRID:
         return (
             None,
             False,
@@ -185,6 +210,7 @@ def _validate_score(
                 "Score is not on the frozen nine-point grid; rounding and "
                 "clamping are forbidden",
                 criterion=criterion,
+                details={"reason": "off_grid"},
             ),
         )
     return number, True, None
@@ -203,26 +229,22 @@ def _validate_confidence(
                 criterion=criterion,
             ),
         )
-    value = entry["confidence"]
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+    number, reason = _safe_finite_number(entry["confidence"])
+    if reason is not None or number < 0.0 or number > 1.0:
         return (
             None,
             False,
             make_failure(
                 FailureCode.INVALID_CONFIDENCE,
-                "Confidence must be a finite JSON number in [0, 1]",
+                "Confidence must be a finite JSON number in [0, 1]; "
+                "booleans, strings, overflow and out-of-range values are "
+                "forbidden",
                 criterion=criterion,
-            ),
-        )
-    number = float(value)
-    if not math.isfinite(number) or number < 0.0 or number > 1.0:
-        return (
-            None,
-            False,
-            make_failure(
-                FailureCode.INVALID_CONFIDENCE,
-                "Confidence must be a finite JSON number in [0, 1]",
-                criterion=criterion,
+                details={
+                    "reason": reason
+                    if reason is not None
+                    else "out_of_range"
+                },
             ),
         )
     return number, True, None
@@ -367,8 +389,10 @@ def _evaluate_criterion(
         failures.append(
             make_failure(
                 FailureCode.INVALID_CRITERION_KEYS,
-                f"Criterion entry has unexpected keys: {extra_keys}",
+                "Criterion entry has unexpected keys; expected exactly "
+                "score, confidence, justification and quotes",
                 criterion=criterion,
+                details={"extra_keys": extra_keys},
             )
         )
 
@@ -473,7 +497,9 @@ def evaluate_response(
         top_failures.append(
             make_failure(
                 FailureCode.INVALID_TOP_LEVEL_KEYS,
-                f"Top-level keys mismatch (missing={missing}, extra={extra})",
+                "Top-level object must contain exactly the criteria key; "
+                "unexpected keys are forbidden",
+                details={"missing_keys": missing, "extra_keys": extra},
             )
         )
         top_level_valid = False
@@ -549,11 +575,13 @@ def evaluate_response(
 
     for key in sorted(set(criteria_value) - set(CRITERIA)):
         top_level_valid = False
+        # The generated key is retained only in private details; the public
+        # failure record carries no arbitrary model-generated key or value.
         top_failures.append(
             make_failure(
                 FailureCode.UNEXPECTED_CRITERION,
-                f"Unexpected criterion key {key!r} in criteria",
-                criterion=key,
+                "Criteria object contains an unexpected criterion key",
+                details={"unexpected_key": key},
             )
         )
 
