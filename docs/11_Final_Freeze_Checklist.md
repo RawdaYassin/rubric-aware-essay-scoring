@@ -53,3 +53,6 @@
 | 6 Errors/evidence | 08 | Plan only |
 | 7 Interpretation | 02, 07–08 | Prespecified rules; results pending |
 | 8 Reproduce/demo | 09–10 | Plan only |
+
+### Single-model amendment
+Original checklist remains in effect. Additionally verify the selected 8B pinned revision, actual synthetic report and exact prompt variant, private authorized pilot, development precision/runtime tradeoff, repeat subset size, sealed test packet/manifest hashes, and final commit. No authorization or checklist completion is implied by the new templates.

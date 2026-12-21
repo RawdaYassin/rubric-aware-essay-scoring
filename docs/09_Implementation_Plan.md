@@ -39,3 +39,6 @@ Time budget in the brief is approximately 20–25 hours over one week. Remaining
 
 ## Definition of implementation-ready
 Initial protocol committed and reviewed; local data access verified; licenses/processing restrictions understood; T01–T03 mock/synthetic infrastructure and audit tasks are implemented without real model calls. Definition of held-out-ready is stronger: all [freeze gates](11_Final_Freeze_Checklist.md) cleared or scope reduced with documented preregistered amendment, and a real reviewed inference adapter/runner must be validated before any held-out execution.
+
+### Resource-constrained execution update (2026-12-21)
+Single-model T04R/T05–T07 software is prepared with synthetic tests; actual feasibility, pilot, freeze, test execution, statistical results, evidence review and live demo remain pending. See docs/implementation/T04R_T05_T07_Single_Model.md and the dated amendment. Do not mark earlier freeze checklist items complete solely because software exists.

@@ -137,3 +137,12 @@ lightning_logs/
 Thumbs.db
 .idea/
 .vscode/
+
+# Private single-model research artifacts and candidate receipts
+scorer_packet*.json
+gold_LOCAL_ONLY*.json
+manifest_LOCAL_ONLY*.json
+PRIVATE_predictions*.json
+experiment_authorization.json
+final_freeze_receipt.json
+human_reference_PRIVATE.json

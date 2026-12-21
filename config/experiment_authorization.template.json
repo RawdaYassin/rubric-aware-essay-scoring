@@ -1,0 +1,18 @@
+{
+  "authorized": false,
+  "scope": "development",
+  "platform": "private_kaggle",
+  "candidate": "",
+  "date_cairo": "",
+  "review_notes": "",
+  "hosted_processing_approved": false,
+  "license_reviewed": false,
+  "privacy_eligibility_reviewed": false,
+  "rubric_source_reviewed": false,
+  "sample_n": 20,
+  "held_out_sampling_authorized": false,
+  "pilot_reviewed": false,
+  "precision_reviewed": false,
+  "sample_size_rationale": "",
+  "repeat_subset_n": 50
+}

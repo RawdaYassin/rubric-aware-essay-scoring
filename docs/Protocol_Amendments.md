@@ -117,3 +117,13 @@ Preserve initial Git history. Do not backdate changes. Add one dated entry per m
 - Confirmatory or exploratory:
 - Actual implementation and configuration hashes:
 - Candidate review/commit:
+
+## 2026-12-21 — Resource-constrained single-model proposal (candidate review/freeze pending)
+
+Candidate requested a single complete controlled study instead of attempting four models within the deadline and free GPU limits. The original preregistration and initial protocol JSON remain intact. Historical Qwen3-14B synthetic aggregate is retained: 48 scheduled requests, 80 attempts, 64 generated responses missing the required top-level criteria object and 16 OOM outcomes, zero eligible scores, approximately 61.2 minutes. This was feasibility evidence, not essay-scoring accuracy.
+
+Proposed primary checkpoint: Qwen/Qwen3-8B, revision b968826d9c46dd6066d109eabc6255188de91218, 4-bit T4 inference. First test original prompt on short/long synthetic cases. Only if score-feasibility fails, evaluate explicit structural JSON guidance (same three conditions, no sample scores); then record actual chosen variant/hash before development pilot. Neither variant may be selected using held-out labels or predictions. Cross-model comparisons deferred. Qwen3-4B is a possible future contingency requiring a separate pinned model amendment and feasibility check; not silently switched by this code.
+
+Maintain official 3911/2571 split, paired three-arm design, fixed mapping, six analytic criteria, development mean baseline, run-1 QWK and MAE, paired 10,000 vector swaps, Holm correction for two directional tests, 10,000 bootstrap replicates and human-reference/error review. Proposed n=200; n=100 is an explicitly justified resource/precision contingency, not pre-authorized. Aim for 50 repeat essays, each scored twice more in all arms. Development-only simulation and pilot feasibility must precede sample selection; final n, repeat count, prompt, runtime and private eligibility set require candidate freeze with actual commit and hashes. Auxiliary validation remains separate from score eligibility. Criterion-name condition differs in prompt length by design; full versus shuffled preserves descriptor content while exchanging blocks. No criteria-specific conclusions or model results asserted by this amendment.
+
+**Status:** Infrastructure and synthetic fixtures only. Real synthetic 8B screen, development pilot, privacy/licensing/hosted processing clearance, precision review, and final signed freeze all pending. This entry is not permission to process student text.
