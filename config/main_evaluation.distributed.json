@@ -1,0 +1,111 @@
+{
+  "schema_version": "aes.main_evaluation_config.v2",
+  "status": "approved_distributed_configuration_pending_development_pilot_review",
+  "created_date_cairo": "2026-12-21",
+  "scope": "test",
+  "split": "official_test",
+  "target_n": 500,
+  "unique_held_out_essays": 500,
+  "conditions": ["full", "names", "shuffled"],
+  "repeat_subset_n": 50,
+  "repeat_total_runs": 3,
+  "primary_run": 1,
+  "workers": 3,
+  "platform": "private_kaggle_colab",
+  "batch_size": 1,
+  "seed": 42,
+  "model": {
+    "key": "qwen3-8b",
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "prompt": {
+    "variant": "explicit_json_v2",
+    "screen": "results/benchmark/qwen3-8b-targeted/targeted_explicit_json_v2.json"
+  },
+  "rubric": {
+    "canonical_rubric_sha256": "889e17b7d8710d4b96f82169c719ef87bf7a12108656d780dafc9cd6c9cd977b",
+    "fixed_protocol_mapping": true,
+    "same_conditions_same_prompt_and_generation_settings_as_pilot": true
+  },
+  "generation": {
+    "max_new_tokens": 1024,
+    "seed": 42,
+    "do_sample": false,
+    "same_as_t04r_screen_and_t05_pilot": true
+  },
+  "allocation": {
+    "kaggle_gpu_0": {
+      "worker": 0,
+      "platform": "private_kaggle",
+      "unique_essays": 150,
+      "repeated_essays": 25,
+      "scheduled_requests": 600
+    },
+    "kaggle_gpu_1": {
+      "worker": 1,
+      "platform": "private_kaggle",
+      "unique_essays": 150,
+      "repeated_essays": 25,
+      "scheduled_requests": 600
+    },
+    "colab_gpu": {
+      "worker": 2,
+      "platform": "private_colab",
+      "unique_essays": 200,
+      "repeated_essays": 0,
+      "scheduled_requests": 600
+    },
+    "total_scheduled_requests": 1800,
+    "disjoint_worker_essay_assignments": true,
+    "repeats_assessed_on_kaggle_only": true,
+    "predesignated_kaggle_fallback": {
+      "essays": 300,
+      "workers": [0, 1],
+      "trigger": "operational failure only, recorded before inspecting scores"
+    }
+  },
+  "sampling": {
+    "strata": ["prompt", "proficiency_stratum"],
+    "seed": 42,
+    "rng": "python random.Random (MT19937, seed version 2)",
+    "nested_kaggle_300_seed_derivation": "derive_seed(42, 'kaggle_fallback_300')",
+    "repeat_subset_seed_derivation": "derive_seed(42, 'repeat')",
+    "kaggle_worker_partition_seed_derivations": [
+      "derive_seed(42, 'kaggle_gpu0_repeats')",
+      "derive_seed(42, 'kaggle_gpu0_other')"
+    ],
+    "sample_without_replacement": true
+  },
+  "eligibility": {
+    "rule": "main_scoring",
+    "official_final_essays_and_labels": true,
+    "exact_raw_rater_text_required": false,
+    "raw_average_label_agreement_required": false,
+    "retain_privacy_quarantine_and_near_duplicate_exclusions": true,
+    "human_reliability_linkage_remains_strict": true,
+    "preliminary_public_summary": "results/experiment/heldout_eligibility_preliminary.json",
+    "preliminary_private_candidate_pool": "results/private/experiment/test_eligible_PROPOSAL.json"
+  },
+  "preregistration": {
+    "file": "config/protocol.initial.json",
+    "sha256": "c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa",
+    "modified": false
+  },
+  "authorization": {
+    "held_out_sampling_authorized": false,
+    "held_out_execution_authorized": false,
+    "pilot_reviewed": false,
+    "precision_reviewed": false,
+    "final_test_packet_generated": false,
+    "reason": "Development pilot execution and results review are pending; this approved distributed configuration does not authorize final sample generation, packet creation or held-out inference."
+  },
+  "blocking_requirements": [
+    "Complete the development pilot and review its score/format/coverage report.",
+    "Review the development-only 300/500 sample-size simulation and record the sample-size rationale.",
+    "Resolve privacy, licensing and hosted-processing requirements for the selected final texts on both Kaggle and Colab.",
+    "Manually review the preliminary held-out eligibility pool and write an approved private test ID list.",
+    "Create a separate test authorization for platform private_kaggle_colab with sample_n 500, repeat_subset_n 50, reviewed pilot/precision flags and held_out_sampling_authorized=true.",
+    "Generate the T06 frozen test packet, manifest hashes and final-freeze receipt only after the pilot passes and is reviewed."
+  ]
+}
