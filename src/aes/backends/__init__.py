@@ -1,7 +1,9 @@
-"""Model-independent inference backend contract and deterministic mocks.
+"""Inference backend contract, deterministic mocks and T04 Hugging Face adapter.
 
-No actual inference provider is integrated. Future adapters implement the
-``InferenceBackend`` protocol without changing scoring orchestration.
+The base contract and mock backends remain model-independent. T04 adds an
+open-weight Hugging Face Transformers adapter whose torch/transformers imports
+are lazy so local unit tests and CPU-only environments do not require GPU
+dependencies or model downloads.
 """
 
 from aes.backends.base import (
@@ -28,6 +30,33 @@ from aes.backends.mock import (
     record_requests,
     scripted,
 )
+from aes.backends.hf_models import (
+    MODEL_ORDER,
+    MODEL_SPECS,
+    ModelSpec,
+    get_model_spec,
+    model_specs_public,
+)
+from aes.backends.huggingface import (
+    HF_CONFIGURATION_MISMATCH,
+    HF_CONTEXT_LENGTH_EXCEEDED,
+    HF_CUDA_ERROR,
+    HF_CUDA_OOM,
+    HF_GENERATION_ERROR,
+    HF_GENERATION_INCOMPLETE,
+    HF_PERMANENT_ERROR,
+    HF_SYSTEM_INSTRUCTION_DROPPED,
+    HF_TEMPLATE_ERROR,
+    HF_TOKENIZER_ERROR,
+    HF_USER_MESSAGE_DROPPED,
+    HuggingFaceBackend,
+    HuggingFaceLoadError,
+    ModelRuntimeConfig,
+    inference_memory_snapshot,
+    load_huggingface_backend,
+    render_chat_prompt,
+    reset_inference_peak_memory,
+)
 
 __all__ = [
     "BackendFailure",
@@ -37,14 +66,37 @@ __all__ = [
     "ExecutionStatus",
     "FailureKind",
     "GenerationConfig",
+    "HF_CONFIGURATION_MISMATCH",
+    "HF_CONTEXT_LENGTH_EXCEEDED",
+    "HF_CUDA_ERROR",
+    "HF_CUDA_OOM",
+    "HF_GENERATION_ERROR",
+    "HF_GENERATION_INCOMPLETE",
+    "HF_PERMANENT_ERROR",
+    "HF_SYSTEM_INSTRUCTION_DROPPED",
+    "HF_TEMPLATE_ERROR",
+    "HF_TOKENIZER_ERROR",
+    "HF_USER_MESSAGE_DROPPED",
+    "HuggingFaceBackend",
+    "HuggingFaceLoadError",
     "InferenceBackend",
+    "MODEL_ORDER",
+    "MODEL_SPECS",
     "ModelIdentity",
+    "ModelRuntimeConfig",
+    "ModelSpec",
     "ScriptedMockBackend",
     "StaticMockBackend",
     "failure_response",
+    "get_model_spec",
+    "inference_memory_snapshot",
+    "load_huggingface_backend",
     "messages_from_dicts",
+    "model_specs_public",
     "permanent_failure",
     "record_requests",
+    "render_chat_prompt",
+    "reset_inference_peak_memory",
     "resource_failure",
     "scripted",
     "success_response",
