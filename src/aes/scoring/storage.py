@@ -593,3 +593,63 @@ class ScoringResultStore:
                 identifiers.append(path.name)
         identifiers.sort()
         return identifiers
+
+    def public_summary(self, request_id: str) -> dict[str, Any]:
+        """Aggregate-only status summary; never includes text or scores."""
+        checkpoint = self.load_checkpoint(request_id)
+        if checkpoint is None:
+            raise MissingCheckpointError("Request checkpoint is missing")
+        attempts = self.load_attempts(request_id)
+        status_counts: dict[str, int] = {}
+        failure_code_counts: dict[str, int] = {}
+        for attempt in attempts:
+            response = attempt.get("backend_response") or {}
+            status = str(response.get("status", "unknown"))
+            status_counts[status] = status_counts.get(status, 0) + 1
+            failure = response.get("failure")
+            if isinstance(failure, Mapping):
+                code = str(failure.get("code", "unknown"))
+                failure_code_counts[code] = failure_code_counts.get(code, 0) + 1
+        return {
+            "request_id": request_id,
+            "status": checkpoint["status"],
+            "completed": checkpoint["completed"],
+            "selected_attempt": checkpoint.get("selected_attempt"),
+            "backend_call_count": checkpoint["backend_call_count"],
+            "transport_retry_count": checkpoint["transport_retry_count"],
+            "regeneration_count": checkpoint["regeneration_count"],
+            "attempt_status_counts": dict(sorted(status_counts.items())),
+            "failure_code_counts": dict(sorted(failure_code_counts.items())),
+        }
+
+    def aggregate_public_summary(self, request_ids: Sequence[str]) -> dict[str, Any]:
+        """Aggregate only counts across multiple requests."""
+        statuses: dict[str, int] = {}
+        failure_codes: dict[str, int] = {}
+        status_counts: dict[str, int] = {}
+        totals = {
+            "request_count": 0,
+            "completed_count": 0,
+            "backend_call_count": 0,
+            "transport_retry_count": 0,
+            "regeneration_count": 0,
+        }
+        for request_id in request_ids:
+            summary = self.public_summary(request_id)
+            totals["request_count"] += 1
+            totals["completed_count"] += int(bool(summary["completed"]))
+            totals["backend_call_count"] += summary["backend_call_count"]
+            totals["transport_retry_count"] += summary["transport_retry_count"]
+            totals["regeneration_count"] += summary["regeneration_count"]
+            status = summary["status"]
+            statuses[status] = statuses.get(status, 0) + 1
+            for key, value in summary["attempt_status_counts"].items():
+                status_counts[key] = status_counts.get(key, 0) + value
+            for key, value in summary["failure_code_counts"].items():
+                failure_codes[key] = failure_codes.get(key, 0) + value
+        return {
+            **totals,
+            "status_counts": dict(sorted(statuses.items())),
+            "attempt_status_counts": dict(sorted(status_counts.items())),
+            "failure_code_counts": dict(sorted(failure_codes.items())),
+        }
