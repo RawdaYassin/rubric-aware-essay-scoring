@@ -1,0 +1,62 @@
+{
+  "schema_version": "aes.main_evaluation_config.v1",
+  "status": "candidate_prepared_pending_development_pilot_review",
+  "created_date_cairo": "2026-12-21",
+  "scope": "test",
+  "split": "official_test",
+  "target_n": 300,
+  "conditions": ["full", "names", "shuffled"],
+  "repeat_subset_n": 50,
+  "repeat_total_runs": 3,
+  "primary_run": 1,
+  "model": {
+    "key": "qwen3-8b",
+    "id": "Qwen/Qwen3-8B",
+    "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+  },
+  "prompt": {
+    "variant": "explicit_json_v2",
+    "screen": "results/benchmark/qwen3-8b-targeted/targeted_explicit_json_v2.json"
+  },
+  "batch_size": 1,
+  "workers": 2,
+  "seed": 42,
+  "eligibility": {
+    "rule": "main_scoring",
+    "official_final_essays_and_labels": true,
+    "exact_raw_rater_text_required": false,
+    "raw_average_label_agreement_required": false,
+    "retain_privacy_quarantine_and_near_duplicate_exclusions": true,
+    "human_reliability_linkage_remains_strict": true,
+    "preliminary_public_summary": "results/experiment/heldout_eligibility_preliminary.json",
+    "preliminary_private_candidate_pool": "results/private/experiment/test_eligible_PROPOSAL.json"
+  },
+  "sampling": {
+    "strata": ["prompt", "proficiency_stratum"],
+    "seed": 42,
+    "rng": "python random.Random (MT19937, seed version 2)",
+    "repeat_subset_seed_derivation": "derive_seed(42, 'repeat')",
+    "sample_without_replacement": true
+  },
+  "preregistration": {
+    "file": "config/protocol.initial.json",
+    "sha256": "c0c62469c6a08d66d190cf386809add8cb3848260b685ed85951709ff60ecdfa",
+    "modified": false
+  },
+  "authorization": {
+    "held_out_sampling_authorized": false,
+    "held_out_execution_authorized": false,
+    "pilot_reviewed": false,
+    "precision_reviewed": false,
+    "final_test_packet_generated": false,
+    "reason": "Development pilot execution and results review are pending; this configuration does not authorize packet generation or held-out inference."
+  },
+  "blocking_requirements": [
+    "Complete the development pilot and review its score/format/coverage report.",
+    "Review the development-only 300/500 sample-size simulation and record the sample-size rationale.",
+    "Resolve privacy, licensing and hosted-processing requirements for the selected final texts.",
+    "Manually review the preliminary held-out eligibility pool and write an approved private test ID list.",
+    "Create a separate test authorization with held_out_sampling_authorized=true and reviewed pilot/precision flags.",
+    "Generate and freeze the final test packet, manifest hashes and final-freeze receipt only after the pilot is reviewed."
+  ]
+}

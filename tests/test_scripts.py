@@ -308,3 +308,119 @@ def test_rubric_conditions_script_requires_extracted_canonical_rubric(
     assert "Canonical rubric JSON not found" in result.stderr
     assert not (results_dir / "rubric" / "integrity_report.json").exists()
     assert not (results_dir / "private" / "rubric" / "conditions").exists()
+
+
+def test_propose_eligible_ids_main_scoring_rule_is_separate_from_strict_linkage(
+    tmp_path: Path,
+) -> None:
+    ledger = {
+        "records": [
+            {
+                "split": "test",
+                "text_id_kaggle": "TEST-A",
+                "preliminary_status": "preliminary_clean",
+                "quarantine_reasons": [],
+                "review_reasons": [],
+            },
+            {
+                "split": "test",
+                "text_id_kaggle": "TEST-B",
+                "preliminary_status": "review_required",
+                "quarantine_reasons": [],
+                "review_reasons": ["raw_text_not_exact"],
+            },
+            {
+                "split": "test",
+                "text_id_kaggle": "TEST-C",
+                "preliminary_status": "quarantined",
+                "quarantine_reasons": ["privacy_flag_positive"],
+                "review_reasons": [],
+            },
+            {
+                "split": "test",
+                "text_id_kaggle": "TEST-D",
+                "preliminary_status": "preliminary_clean",
+                "quarantine_reasons": [],
+                "review_reasons": [],
+            },
+            {
+                "split": "test",
+                "text_id_kaggle": "TEST-E",
+                "preliminary_status": "review_required",
+                "quarantine_reasons": [],
+                "review_reasons": ["raw_average_disagrees_with_final_label"],
+            },
+            {
+                "split": "development",
+                "text_id_kaggle": "DEV-X",
+                "preliminary_status": "preliminary_clean",
+                "quarantine_reasons": [],
+                "review_reasons": [],
+            },
+        ]
+    }
+    near = {
+        "near_duplicate_candidates": [
+            {"development_id": "DEV-X", "test_id": "TEST-D", "jaccard": 0.5}
+        ]
+    }
+    ledger_path = tmp_path / "ledger.json"
+    near_path = tmp_path / "near.json"
+    ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
+    near_path.write_text(json.dumps(near), encoding="utf-8")
+    private_out = tmp_path / "private" / "test_PROPOSAL.json"
+    summary_out = tmp_path / "heldout_eligibility.json"
+
+    main_result = _run_script(
+        "propose_eligible_ids.py",
+        [
+            "--scope",
+            "test",
+            "--rule",
+            "main_scoring",
+            "--ledger",
+            str(ledger_path),
+            "--near-duplicates",
+            str(near_path),
+            "--output",
+            str(private_out),
+            "--summary-output",
+            str(summary_out),
+        ],
+        tmp_path,
+    )
+    assert main_result.returncode == 0, main_result.stderr
+    assert json.loads(private_out.read_text()) == ["TEST-A", "TEST-B", "TEST-E"]
+    summary = json.loads(summary_out.read_text())
+    assert summary["eligible_records_n"] == 3
+    assert summary["excluded_records_n"] == 2
+    assert summary["exclusion_reason_counts_nonexclusive"] == {
+        "privacy_flag_positive": 1,
+        "missing_raw_link": 0,
+        "duplicate_raw_identifier": 0,
+        "invalid_or_missing_raw_rating": 0,
+        "near_duplicate_candidate": 1,
+    }
+    assert summary["strict_human_reliability_pool_n"] == 1
+    assert summary["authorization_granted"] is False
+    assert "TEST-" not in summary_out.read_text()
+
+    strict_out = tmp_path / "private" / "strict_PROPOSAL.json"
+    strict_result = _run_script(
+        "propose_eligible_ids.py",
+        [
+            "--scope",
+            "test",
+            "--rule",
+            "strict_preliminary_clean",
+            "--ledger",
+            str(ledger_path),
+            "--near-duplicates",
+            str(near_path),
+            "--output",
+            str(strict_out),
+        ],
+        tmp_path,
+    )
+    assert strict_result.returncode == 0, strict_result.stderr
+    assert json.loads(strict_out.read_text()) == ["TEST-A"]

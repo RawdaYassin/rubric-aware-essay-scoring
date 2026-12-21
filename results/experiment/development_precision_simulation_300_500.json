@@ -1,0 +1,73 @@
+{
+  "assumptions": "Empirical dev label vectors sampled with replacement; correlated Gaussian noise, rounded/clipped, no missingness; assumed comparator QWK .45; calibration approximate, model errors not measured.",
+  "central_target_delta": 0.05,
+  "note": "Planning sensitivity only; limited Monte Carlo precision. Final n chosen and justified by candidate before test sampling.",
+  "replicates_per_simulation": 199,
+  "rows": [
+    {
+      "baseline_noise_sd": 1.022012578616352,
+      "full_noise_sd": 0.9628930817610063,
+      "joint_holm_rejection_rate": 0.16,
+      "mean_achieved_delta": 0.027088319315658572,
+      "median_delta_ci_half_width": 0.037585863476809415,
+      "sample_n": 300,
+      "simulation_mc_se": 0.03666060555964672,
+      "target_delta": 0.03
+    },
+    {
+      "baseline_noise_sd": 1.022012578616352,
+      "full_noise_sd": 0.9628930817610063,
+      "joint_holm_rejection_rate": 0.32,
+      "mean_achieved_delta": 0.028434920624733753,
+      "median_delta_ci_half_width": 0.02908042005377584,
+      "sample_n": 500,
+      "simulation_mc_se": 0.0466476151587624,
+      "target_delta": 0.03
+    },
+    {
+      "baseline_noise_sd": 1.0515723270440251,
+      "full_noise_sd": 0.9333333333333333,
+      "joint_holm_rejection_rate": 0.7,
+      "mean_achieved_delta": 0.05285603908040626,
+      "median_delta_ci_half_width": 0.03765543136573311,
+      "sample_n": 300,
+      "simulation_mc_se": 0.045825756949558406,
+      "target_delta": 0.05
+    },
+    {
+      "baseline_noise_sd": 1.0515723270440251,
+      "full_noise_sd": 0.9333333333333333,
+      "joint_holm_rejection_rate": 0.94,
+      "mean_achieved_delta": 0.05284735963390748,
+      "median_delta_ci_half_width": 0.028919411098893368,
+      "sample_n": 500,
+      "simulation_mc_se": 0.023748684174075843,
+      "target_delta": 0.05
+    },
+    {
+      "baseline_noise_sd": 1.0515723270440251,
+      "full_noise_sd": 0.8446540880503145,
+      "joint_holm_rejection_rate": 0.98,
+      "mean_achieved_delta": 0.09971947744384778,
+      "median_delta_ci_half_width": 0.036689445699601295,
+      "sample_n": 300,
+      "simulation_mc_se": 0.014000000000000005,
+      "target_delta": 0.1
+    },
+    {
+      "baseline_noise_sd": 1.0515723270440251,
+      "full_noise_sd": 0.8446540880503145,
+      "joint_holm_rejection_rate": 1.0,
+      "mean_achieved_delta": 0.09649635429346716,
+      "median_delta_ci_half_width": 0.028623397424494504,
+      "sample_n": 500,
+      "simulation_mc_se": 0.0,
+      "target_delta": 0.1
+    }
+  ],
+  "scope": "development_only_simulation",
+  "seed": 20261221,
+  "simulation_count": 100,
+  "target_half_width": 0.05,
+  "target_joint_power": 0.8
+}

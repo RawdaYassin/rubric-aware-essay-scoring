@@ -22,6 +22,11 @@ Only privacy-safe aggregates and figures are committed here:
   `shuffled` on one Tesla T4 (batch size 1 recommended). The screen used
   synthetic placeholder data only, computed no quality metrics and did not
   measure two-replica execution.
+- `results/experiment/` — privacy-safe public aggregate experiment artifacts only:
+  preliminary held-out eligibility counts (`heldout_eligibility_preliminary.json`),
+  development-only precision simulation outputs, and aggregate packet provenance.
+  Essay IDs, candidate lists, packets, gold labels and manifests remain Git-ignored
+  under `results/private/`. No final held-out packet or authorization exists.
 - `results/private/` — Git-ignored restricted local/cloud-runtime outputs:
   per-record audit ledgers/quarantine flags, descriptor-bearing canonical
   rubric/condition JSON, T03 result stores and T04 private benchmark state,
