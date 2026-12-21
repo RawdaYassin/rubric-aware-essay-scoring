@@ -1,10 +1,10 @@
 # T04 — Model Integration and GPU Feasibility Benchmarking
 
-**Status (21 December 2026): implementation and cloud workflows prepared; real GPU measurements pending cloud execution.**
+**Status (21 December 2026): implementation and four-model cloud workflows prepared; four-model GPU measurements pending cloud execution. The separate T04R targeted Qwen/Qwen3-8B synthetic screen has actual supplied aggregate results integrated under `results/benchmark/qwen3-8b-targeted/` (see §7).**
 
 T04 integrates real pinned open-weight Hugging Face checkpoints behind the existing T03 `InferenceBackend` / `ScoringOrchestrator` / `ScoringResultStore` pipeline and prepares reproducible Kaggle (2x Tesla T4) and Colab (1x Tesla T4) synthetic-feasibility benchmark workflows.
 
-No model weights were downloaded into the repository or local environment, no model inference or real student-essay scoring has run, no held-out data was accessed, no held-out sample was selected, and no QWK/MAE/accuracy or other quality metric was computed. The repository feasibility report remains explicitly **pending cloud GPU measurement**; no GPU numbers have been fabricated.
+No model weights were downloaded into the repository or local environment, no local model inference or real student-essay scoring has run, no held-out data was accessed, no held-out sample was selected, and no QWK/MAE/accuracy or other quality metric was computed. The supplied T04R targeted Qwen3-8B JSON files are synthetic-only external screen aggregates integrated separately; they contain no student essays, raw responses or quality metrics. The four-model T04 feasibility report remains explicitly **pending cloud GPU measurement**; no GPU numbers have been fabricated.
 
 The public pending artifact is [results/benchmark/T04_feasibility_pending.md](../../results/benchmark/T04_feasibility_pending.md) (machine-readable copy: [T04_feasibility_pending.json](../../results/benchmark/T04_feasibility_pending.json)). It is replaced for a given run only by privacy-safe exports from `scripts/consolidate_benchmark.py` after actual measured worker runs.
 
@@ -238,17 +238,25 @@ Benchmark-level fail-closed guards:
 
 ## 7. Results and verification status
 
-### GPU feasibility results: pending
+### T04 four-model GPU feasibility results: pending
 
-- **Measured cloud GPU results:** none yet. T04 GPU feasibility is **not complete** until candidate runs actual cloud measurements on Kaggle/Colab T4 hardware and consolidates real exports. No fabricated numbers are present.
+- **Measured four-model cloud GPU results:** none yet. T04 GPU feasibility is **not complete** until candidate runs actual cloud measurements on Kaggle/Colab T4 hardware and consolidates real exports. No fabricated numbers are present.
 - **Pending report:** `results/benchmark/T04_feasibility_pending.md` and `.json` explicitly report `status=pending_cloud_gpu_benchmark`, all four planned models, and "pending cloud GPU measurement" for every feasibility column. No runtime projections are computed without measured inputs.
 - **Colab limitation:** 1x T4 cannot execute Qwen3-30B-A3B-Instruct-2507 (requires 2 GPUs); only Kaggle 2x T4 can measure that model.
 - **Gemma deviation:** NF4+FP32 compute is the prepared T4 fallback and requires approval before confirmatory use. If not approved, only the three Qwen checkpoints are confirmatory/exploratory candidates under the original FP16 profile.
 
+### T04R targeted Qwen3-8B synthetic screen: actual supplied results
+
+The single-model T04R targeted screen is separate from the pending four-model T04 report. Its supplied aggregate JSON files and comparison report are preserved under [results/benchmark/qwen3-8b-targeted/](../../results/benchmark/qwen3-8b-targeted/comparison_report.md):
+
+- Model `Qwen/Qwen3-8B`, revision `b968826d9c46dd6066d109eabc6255188de91218`; runtime configuration SHA-256 `81f27cd0895acb1c43bf1ff7c24edf422a409aa90320dbd17ee74121079b6bf3`; NF4 weights, FP16 compute, `sdpa`, `enable_thinking=false`.
+- Original prompt: backend calls succeeded, but all three short-gate conditions (`full`, `names`, `shuffled`) failed structural validation (`invalid_top_level_keys`, `missing_criteria`), 0/3 score-eligible; no long-workload or batch profiles were measured.
+- `explicit_json_v2`: short gate 3/3 eligible, `batch1_combined` 6/6 and `batch2` 6/6 eligible; schema, exact evidence and auxiliary fields valid in every case. Batch size 1 was recommended (1.2903 versus 1.0953 usable requests/min single GPU for batch 2).
+- Measured on 1× Tesla T4 (`gpu_count=1`); **two independent GPU replica throughput was not measured** and remains a development-pilot execution configuration. Synthetic placeholder workloads only; no student essays, held-out execution or scoring-quality metrics.
+
 ### Local validation performed (no model weights, no GPU inference)
 
-- `PYTHONPATH=src .venv/bin/pytest -m "not integration" -q` → **217 passed, 8 deselected** (T01–T03 regression plus T04 mocked backend/pipeline/CLI/notebook/requirements tests).
-- `PYTHONPATH=src .venv/bin/pytest -m integration -q` → **8 passed, 217 deselected** (existing local-corpus T01–T03 integration tests; no real model inference).
+- `PYTHONPATH=src .venv/bin/pytest -m "not integration" -q` → **221 passed, 8 deselected** on 21 Dec 2026 after T04R/T05 integration (T01–T04 regression plus 4 T05 single-model synthetic tests). The 8 local-corpus integration tests were not rerun in this preparation pass to avoid opening both corpus splits, including held-out text; the prior documented integration result was 8 passed and no test was changed.
 - `PYTHONPATH=src .venv/bin/python scripts/check_model_checkpoints.py` (and `--check-remote-metadata`) → passed pinned revision/gating/protocol checks for all four registered models.
 - `PYTHONPATH=src .venv/bin/python scripts/consolidate_benchmark.py --pending-template --output-dir results/benchmark` → wrote the clearly labelled pending JSON/Markdown report; public payload/privacy/quality-metric guards passed.
 - `scripts/cloud/verify_gpu_environment.py --help` → usage shown, no CPU bypass flag; `install_gpu_stack.sh` without guard → refused with exit 2; `prefetch_model.py` without cloud guard/CUDA → refused with exit 2 and downloaded nothing (also covered by a local guard test).
@@ -265,4 +273,4 @@ Benchmark-level fail-closed guards:
 5. **Gemma gating and disk footprint** may require accepting license/token; BF16 downloads before NF4 quantization are large and may exceed free runtime disk. Record failures as feasibility results; do not substitute checkpoints or modify planned settings silently.
 6. **No held-out execution**: `held_out_execution_authorized` stays `false`; no final sample selection, no dev-set pilot, no student-essay inference, no quality evaluation, and no hypothesis/preregistration changes are performed by T04. Any later held-out use requires the frozen protocol/freeze gates.
 7. **Cloud artifacts privacy:** raw model responses and private benchmark/state directories stay in the disposable cloud runtime and must not be committed or uploaded to public locations. Only privacy-safe aggregate exports belong in `results/benchmark/`; notebook/runtime repository access must remain private.
-8. **Candidate next step:** run the prepared Kaggle (2x T4) and Colab (1x T4) notebooks or explicit cloud commands, download only public aggregate exports, consolidate/record actual measured feasibility, and update the feasibility section by replacing the pending report with measured results once available (never fabricate). No paid resources are used.
+8. **Candidate next step:** the separate T04R targeted Qwen3-8B synthetic screen is already recorded in `results/benchmark/qwen3-8b-targeted/`; the remaining four-model T04 work is to run the prepared Kaggle (2x T4) and Colab (1x T4) notebooks or explicit cloud commands, download only public aggregate exports, consolidate/record actual measured feasibility, and update the pending four-model feasibility section once available (never fabricate). T05 development pilot preparation is documented separately and requires explicit privacy/licensing/hosted-processing and experiment authorization before packet generation or upload. No paid resources are used.

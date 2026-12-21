@@ -8,11 +8,20 @@ Only privacy-safe aggregates and figures are committed here:
 - `results/rubric/` — public non-sensitive rubric extraction provenance and
   condition integrity report (hashes/counts/structure/mapping only; no
   descriptor text).
-- `results/benchmark/` — privacy-safe public T04 aggregate feasibility reports.
-  `T04_feasibility_pending.*` is explicitly marked pending cloud GPU execution
-  and contains no measured numbers. Real cloud runs may add only
-  privacy-safe aggregate JSON/Markdown/CSV under a run/model directory after
-  verified consolidation; no raw responses, prompts, essays or tokens.
+- `results/benchmark/` — privacy-safe public T04/T04R aggregate feasibility reports.
+  `T04_feasibility_pending.*` remains explicitly marked pending cloud GPU
+  execution for the four-model T04 plan and contains no measured numbers. Real
+  cloud runs may add only privacy-safe aggregate JSON/Markdown/CSV under a
+  run/model directory after verified consolidation; no raw responses, prompts,
+  essays or tokens.
+- `results/benchmark/qwen3-8b-targeted/` — supplied actual T04R targeted
+  `Qwen/Qwen3-8B` synthetic-only screen outputs (`targeted_original.json`,
+  `targeted_explicit_json_v2.json`) and `comparison_report.md`. The original
+  prompt failed structural validation; `explicit_json_v2` passed short-gate and
+  batch profiles with schema/evidence/eligibility valid for `full`, `names` and
+  `shuffled` on one Tesla T4 (batch size 1 recommended). The screen used
+  synthetic placeholder data only, computed no quality metrics and did not
+  measure two-replica execution.
 - `results/private/` — Git-ignored restricted local/cloud-runtime outputs:
   per-record audit ledgers/quarantine flags, descriptor-bearing canonical
   rubric/condition JSON, T03 result stores and T04 private benchmark state,
@@ -21,6 +30,8 @@ Only privacy-safe aggregates and figures are committed here:
   output, model weights or tokens. Private T04 worker stores live under
   `results/private/benchmark/`.
 
-T01/T02 results contain no model predictions or held-out outcomes. T04 cloud
-GPU feasibility measurements are pending; no student essays or quality metrics
-(QWK/MAE/accuracy) are used in synthetic benchmark reports.
+T01/T02 results contain no model predictions or held-out outcomes. The T04
+four-model cloud GPU benchmark remains pending; the supplied T04R targeted
+Qwen3-8B synthetic screen is integrated under
+`results/benchmark/qwen3-8b-targeted/` with no student essays or quality metrics
+(QWK/MAE/accuracy) computed.
