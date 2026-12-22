@@ -30,12 +30,14 @@ Only privacy-safe aggregates and figures are committed here:
   (`test_packet_provenance.json`), plus T07 final statistical analysis of the
   sealed 300-essay Kaggle operational fallback (`main_execution_report.json`,
   `final_analysis.json`, `final_error_analysis.json`,
-  `T07_statistical_results_summary.md`, `T07_error_analysis.md`, 11 Markdown
-  tables in `tables/` and 7 figures in `figures/`). T07 public outputs contain
-  only aggregate counts/estimates, confusion matrices, development-derived
-  prompt-topic names, hashes and model identifiers; qualitative manual evidence
-  review is explicitly unavailable and human-linked reliability uses only n=9
-  verified rows with documented instability. Essay IDs, candidate lists, worker
+  `T07_statistical_results_summary.md`, `T07_hypothesis_conclusions.md`,
+  `T07_human_reliability.md`, `T07_error_analysis.md`,
+  `T07_verification_report.md`, 11 Markdown tables in `tables/` and 7 figures in
+  `figures/`). T07 public outputs contain only aggregate counts/estimates,
+  confusion matrices, development-derived prompt-topic names, hashes and model
+  identifiers; qualitative manual evidence review is explicitly unavailable and
+  human-linked reliability uses only n=9 verified rows with documented
+  instability. Essay IDs, candidate lists, worker
   bundles, packets, predictions, gold labels, manifests, human-reference rows,
   authorization and freeze receipt remain Git-ignored under `results/private/`.
   The frozen transfer archive `T06_Frozen_Test_Packet.zip` is private/local and
