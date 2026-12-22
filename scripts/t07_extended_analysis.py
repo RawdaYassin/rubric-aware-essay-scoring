@@ -249,6 +249,41 @@ def _common_note():
     )
 
 
+def _validate_human_reference(human, gold):
+    """Validate the verified human-reference linkage and return its row count."""
+    if human is None:
+        return 0
+    if (
+        human.get("packet_sha256") != gold.get("packet_sha256")
+        or human.get("verified_linkage") is not True
+    ):
+        raise ValueError("Human reference binding mismatch")
+    if not isinstance(human.get("rows"), list):
+        raise ValueError("Human reference rows missing")
+    gold_by_key = {r["record_key"]: r for r in gold["rows"]}
+    seen_human = set()
+    for row in human["rows"]:
+        key = row.get("record_key")
+        if key in seen_human or key not in gold_by_key:
+            raise ValueError("Invalid or duplicate human-reference linkage key")
+        r1 = row.get("rater1")
+        r2 = row.get("rater2")
+        if not isinstance(r1, list) or not isinstance(r2, list) or len(r1) != 6 or len(r2) != 6:
+            raise ValueError("Human-reference rater score shape mismatch")
+        if not all(
+            isinstance(v, (int, float)) and not isinstance(v, bool) and v in SCORE_GRID
+            for v in (*r1, *r2)
+        ):
+            raise ValueError("Human-reference rater scores off the frozen grid")
+        if any(
+            abs((a + b) / 2.0 - g) > 1e-9
+            for a, b, g in zip(r1, r2, gold_by_key[key]["scores"])
+        ):
+            raise ValueError("Human-reference rater average disagrees with sealed gold")
+        seen_human.add(key)
+    return len(seen_human)
+
+
 def _load_and_validate(args):
     packet = json.loads(args.packet.read_text())
     verify_packet(packet)
@@ -326,31 +361,7 @@ def _load_and_validate(args):
     human = None
     if args.human_reference and args.human_reference.exists():
         human = json.loads(args.human_reference.read_text())
-        if human.get("packet_sha256") != gold["packet_sha256"] or human.get("verified_linkage") is not True:
-            raise ValueError("Human reference binding mismatch")
-        if not isinstance(human.get("rows"), list):
-            raise ValueError("Human reference rows missing")
-        gold_by_key = {r["record_key"]: r for r in gold["rows"]}
-        seen_human = set()
-        for row in human["rows"]:
-            key = row.get("record_key")
-            if key in seen_human or key not in gold_by_key:
-                raise ValueError("Invalid or duplicate human-reference linkage key")
-            r1 = row.get("rater1")
-            r2 = row.get("rater2")
-            if not isinstance(r1, list) or not isinstance(r2, list) or len(r1) != 6 or len(r2) != 6:
-                raise ValueError("Human-reference rater score shape mismatch")
-            if not all(
-                isinstance(v, (int, float)) and not isinstance(v, bool) and v in SCORE_GRID
-                for v in (*r1, *r2)
-            ):
-                raise ValueError("Human-reference rater scores off the frozen grid")
-            if any(
-                abs((a + b) / 2.0 - g) > 1e-9
-                for a, b, g in zip(r1, r2, gold_by_key[key]["scores"])
-            ):
-                raise ValueError("Human-reference rater average disagrees with sealed gold")
-            seen_human.add(key)
+        _validate_human_reference(human, gold)
     return packet, gold, pred, gd, table, keys, repeat_keys, final_analysis, execution, human
 
 
