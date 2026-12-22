@@ -1,59 +1,100 @@
-# Rubric-aware automated essay scoring
-**Candidate:** Rawda Yassin Ali | **Challenge:** CIS-AI-MER-01, Nile University | **Protocol date:** 20 December 2026 (Cairo)
+# Does rubric-aware prompting improve essay scoring?
 
-**Status: initial pre-experiment protocol with T01 data infrastructure, T02 rubric extraction/prompt generation, T03 deterministic scorer/backend interface/orchestration/persistence/checkpoint recovery, T04 pinned Hugging Face model integration plus prepared four-model cloud GPU feasibility workflows, T04R/T05 single-model targeted feasibility and development-pilot execution/review, T06 distributed final freeze completed (21 December 2026), and T07 final statistical analysis completed on the sealed 300-essay Kaggle operational fallback (22 December 2026). The supplied actual T04R targeted Qwen/Qwen3-8B synthetic screen is integrated under [results/benchmark/qwen3-8b-targeted/](results/benchmark/qwen3-8b-targeted/comparison_report.md): the original prompt failed structural validation and `explicit_json_v2` passed schema/evidence/eligibility checks for `full`/`names`/`shuffled` on one Tesla T4 with batch size 1; synthetic-only, no scoring-quality metrics. The development pilot passed its score gate and was integrated/reviewed (`results/experiment/development_pilot_report.json`): 60/60 score-eligible, 20/20 complete three-arm coverage, 59/60 schema-compliant, 0 regenerations/transport retries, ~29 min max recorded worker duration; evidence-validation limitation: only 32/60 run-1 responses had all six exact evidence quotes and no quality metrics were computed. The revised 2,518-essay `main_scoring` eligibility pool was locally reviewed (53 privacy-flag quarantines excluded, 0 near-duplicate candidates) and a stratified 500-essay test packet was generated and verified: Kaggle GPU 0/1 = 150 each with 25 repeated each, Colab GPU = 200 different with no additional repetitions, 600 requests per worker / 1,800 total, predesignated 300-essay Kaggle operational fallback. Private Kaggle+Colab authorization and the dated final freeze are recorded in the protocol amendment, `config/main_evaluation.distributed.json`, public provenance and private receipt; `T06_Frozen_Test_Packet.zip` contains exactly `scorer_packet.json`, `experiment_authorization.json` and `final_freeze_receipt.json`. Held-out inference was executed externally on Kaggle workers 0/1 only; Colab worker 2 was unavailable for the recorded operational reason `Colab GPU quota exhaustion and inability to start a second Kaggle GPU session.` The predesignated 300-essay Kaggle fallback was consolidated and analyzed with the unchanged registered code (300 unique essays, 1,200 scheduled requests, 1,192 score-eligible, 296/300 complete three-condition essays, 50 repeats). T07 results are public aggregates under `results/experiment/` and the implementation record [T07 Final Statistical Analysis](docs/implementation/T07_Final_Statistical_Analysis.md): H1 (full vs names) supported with Δmacro QWK +0.0898 (nominal 95% CI [0.0569, 0.1217], Holm p=0.00020); H2 (full vs shuffled) not supported with Δ −0.0268 (CI [−0.0492, −0.0048], Holm p=0.99020, direction contradicted; no equivalence claim). No inference was rerun, no scorer/methodology was modified, and the original preregistration remains unchanged. Qualitative manual evidence review is unavailable because raw quotes/justifications/T03 stores were not exported before session expiry; human-linked subset is only n=9/300 with unstable macro-QWK bootstrap.** T01–T03 use deterministic mocks. T04 adds a real open-weight adapter behind the same backend contract; the four-model T04 feasibility report remains explicitly labelled pending, and two-replica T05 throughput is unmeasured. Dataset audit findings are descriptive checks, not model results. This is the research planning repository, not a completed submission. See the final-freeze checklist and T07 records for limitations.
+Rawda Yassin Ali — Nile University CIS, AI Research Assistant take-home challenge.
 
-## Research objective
-Evaluate whether correctly aligned expert rubric descriptors improve zero-shot criterion-level scoring against human ratings on ELLIPSE. Compare full rubric, criterion names only, and semantically shuffled rubric on identical held-out essays within each model.
+A paired evaluation of Qwen3-8B on six ELLIPSE writing criteria. We compared the original expert rubric (Full), criterion names alone (Names), and the same descriptor blocks assigned to incorrect criteria (Shuffled). All conditions scored the same essays.
 
-## Read in order
+## Results at a glance
+
+| Condition | Eligible essays (run 1) | Macro QWK ↑ | Macro MAE ↓ |
+|---|---:|---:|---:|
+| Full | 300 | 0.1819 | 0.8356 |
+| Names | 296 | 0.0912 | 1.0507 |
+| Shuffled | 300 | 0.2087 | 0.7953 |
+
+Full outperformed Names (paired ΔQWK +0.0898, Holm p = 0.00020), but did not outperform Shuffled (ΔQWK −0.0268, directional Holm p = 0.99020). The development-mean baseline had lower absolute error (MAE 0.4972). These are bounded findings, not a claim of reliable classroom grading. See [results](results/README.md) and [protocol](docs/Research_Protocol.md).
+
+## Project structure
+
 | File | Purpose |
 |---|---|
-| [01 Literature Review](docs/01_Literature_Review.md) | Synthesis of eight reviewed papers and bounded research gap |
-| [02 Research Formulation](docs/02_Research_Formulation.md) | Title, question, hypotheses, scope |
-| [03 Pre-Registration](docs/03_Pre_Registration.md) | Initial confirmatory commitments, decision rules and gates |
-| [04 Dataset Audit and EDA](docs/04_Dataset_Audit_and_EDA.md) | Verified file audit, leakage and reliability protocol |
-| [05 Experimental Design](docs/05_Experimental_Design.md) | Paired sample, models, conditions, feasibility and repeats |
-| [06 Scorer Technical Specification](docs/06_Scorer_Technical_Specification.md) | Rubric, prompt, output and failure contract |
-| [07 Statistical Analysis Plan](docs/07_Statistical_Analysis_Plan.md) | QWK, MAE, CIs, tests, effect sizes and IRR |
-| [08 Error Analysis Protocol](docs/08_Error_Analysis_Protocol.md) | Diagnostic and evidence-validity plans |
-| [09 Implementation Plan](docs/09_Implementation_Plan.md) | Ordered engineering tasks and acceptance gates |
-| [10 Reproducibility and Demo](docs/10_Reproducibility_and_Demo.md) | Reproduction contract and live interview plan |
-| [11 Freeze Checklist](docs/11_Final_Freeze_Checklist.md) | Items remaining before test scoring |
-| [AI Declaration](docs/AI_Tools_Declaration.md) | Living disclosure, to be finalized before submission |
-| [Amendments](docs/Protocol_Amendments.md) | Transparent deviations and feasibility decisions |
-| [T01 Data Infrastructure](docs/implementation/T01_Data_Infrastructure.md) | Implemented loader, audit/EDA/linkage outputs, sampling utilities, tests and reproduction record |
-| [T02 Rubric and Prompt Generation](docs/implementation/T02_Rubric_and_Prompt_Generation.md) | Official rubric extraction, controlled conditions, shared response contract, prompt builder, hashes, tests and hardening |
-| [T03 Scorer Core](docs/implementation/T03_Scorer_Core.md) | Verified scoring configuration identity, hardened parsing/validation and privacy, result schema, eligibility/retry policy, backend contract/mocks, orchestration, deterministic request IDs, atomic persistence and checkpoint recovery |
-| [T04 Model Integration and Benchmarking](docs/implementation/T04_Model_Integration_and_Benchmarking.md) | Pinned open-weight Hugging Face adapter, synthetic benchmark pipeline/recovery, cloud-only Kaggle/Colab Tesla T4 workflows, privacy-safe consolidation and pending four-model GPU feasibility report |
-| [T04R/T05 Single-Model Runbook](docs/implementation/T04R_T05_T07_Single_Model.md) | Actual Qwen3-8B targeted synthetic feasibility results, T05–T07 verification, development pilot preparation and exact pending commands |
-| [T06 Distributed Execution](docs/implementation/T06_Distributed_Execution.md) | Approved 500-essay Kaggle×2 + Colab schedule, worker assignment/transfer/consolidation, predesignated 300-essay Kaggle fallback and executed fallback record |
-| [T07 Final Statistical Analysis](docs/implementation/T07_Final_Statistical_Analysis.md) | Sealed 300-essay Kaggle fallback import/verification, registered analysis, hypothesis decisions, human reliability, extended error/evidence diagnostics, tables/figures, reproduction, verification and limitations |
-| [Protocol configuration](config/protocol.initial.json) | Machine-readable draft; not an executable scoring config |
+| `rubric.py` | Extract official rubric JSON locally; generate Full, Names, Shuffled. |
+| `scorer.py` | Frozen prompt, Qwen inference, score/confidence/quote validation; live demo. |
+| `experiment.py` | Short reference implementation of the frozen worker schedule, for a separate new run. |
+| `analyze.py` | Registered QWK, MAE, paired bootstrap, permutation test, Holm correction, mean baseline, repeats and human reference; restores original predictions if needed. |
+| `reproduce_all.sh` | One-command replay of the exact historical extended analysis from Git. |
+| `config/` | Original registration and final frozen evaluation configuration. |
+| `docs/` | Literature synthesis, original registration, final protocol and AI disclosure. |
+| `results/` | Original aggregate JSON, provenance, figures and concise interpretation. |
 
-## Data and licenses
-Obtain ELLIPSE from https://github.com/scrosseye/ELLIPSE-Corpus. Use the official development and test partitions. The supplied challenge and dataset README state different CC licenses; clarify before redistribution. Keep the source data, raw outputs, verbatim essay quotes, sensitive fields, and private credentials outside the public repository. The full eight-paper literature review and original rubric DOCX are separate supplied references, not redistributed in this package.
+No package scaffold, Makefile, development tests, or redundant dependency files. This is a **post-experiment cleanup**, not the code revision used during the completed GPU experiment. The actual inference implementation and full original analysis are preserved in Git history. No scores, hypotheses, or original results were changed.
 
-## Starting work
-The package is prepared with a local initial documentation commit. Inspect that commit and the documents, then preserve its history when moving to your own Git repository. No remote has been configured or pushed. The initial commit precedes all future model experiments in this workflow; the candidate must ensure no earlier scoring has occurred and record the actual timeline. Review and commit amendments before using test results. Do not rewrite history to imply earlier registration.
+## Reproduce the completed analysis (CPU only)
 
-T01 data infrastructure is implemented and tested: `make validate-data`, `make audit`, `make eda`, `make linkage`, `make data-pipeline`, `make test` (synthetic unit tests) and `make test-integration` (local ELLIPSE corpus). Public aggregate outputs are under `results/audit`, `results/eda` and `results/linkage`; restricted local ledgers stay in Git-ignored `results/private/`. No held-out manifest exists. See [T01 Data Infrastructure](docs/implementation/T01_Data_Infrastructure.md) for verified findings, decisions and limitations.
+Use the existing local virtual environment (the original analysis used Python 3.14.4), and retain your ignored private files in their original locations:
 
-T02 rubric extraction and prompt/condition infrastructure is implemented and tested: `make rubric` verifies the official DOCX against its documented SHA-256, extracts the 30 analytic descriptors and generates the deterministic full/names/shuffled conditions with integrity checks. Public non-sensitive hashes/counts/provenance are under `results/rubric/`; descriptor-bearing canonical JSON and condition payloads stay in Git-ignored `results/private/rubric/`. Prompt templates, shared response contract and builder are covered by synthetic unit and local-corpus integration tests. Mandatory T02 corrections bind each condition to its verified payload SHA-256, reject condition substitution/modified descriptors before scoring, validate resolved public output paths against raw/private symlink access, and include rubric/prompt-template/response-contract hashes in scoring configuration identity.
+    results/private/experiment/
+      test/18cdaf15c8b01592/scorer_packet.json
+      test/18cdaf15c8b01592/gold_LOCAL_ONLY.json
+      distributed/PRIVATE_predictions_300.json
+      human_reference_PRIVATE.json
+      PRIVATE_kaggle_worker_bundle.zip
 
-T03 scoring infrastructure is implemented and tested with deterministic mock backends only. It includes verified scoring configuration identity and pre-backend condition/config/prompt hash checks; exception-safe deterministic response parsing/validation with overflow/non-finite handling, sanitized public failure messages and private diagnostics; separation of six-score eligibility from auxiliary fields (invalid confidence/justification/quotes never invalidate scores or trigger regeneration); model-independent `InferenceBackend` contract with immutable model revisions, effective generation-config hashing, five backend outcome/failure classes and scripted/static mocks; a common full/names/shuffled orchestration workflow with max-two transient transport retries, bounded injectable backoff, at-most-one identical-prompt regeneration for parse/schema/score/truncation failures and separate counters; deterministic request IDs; atomic private file storage with integrity envelopes, containment and no overwrite of completed results; and checkpoint/resume that refuses unknown in-flight completion unless explicitly restarted within preserved budgets. Local validation: `PYTHONPATH=src .venv/bin/pytest -m "not integration" -q` => 217 passed, 8 deselected; `PYTHONPATH=src .venv/bin/pytest -m integration -q` => 8 passed, 217 deselected. No real model inference or actual model scoring has occurred. See [T02 Rubric and Prompt Generation](docs/implementation/T02_Rubric_and_Prompt_Generation.md) and [T03 Scorer Core](docs/implementation/T03_Scorer_Core.md) for hashes, controls, recovery semantics, future adapter integration and limitations.
+If recreating the original CPU environment, install the single requirements file with Python 3.14:
 
-T04 model integration and cloud GPU benchmarking workflows are implemented and locally validated without downloading model weights or running GPU inference. The pinned model registry (`Qwen/Qwen3-14B`, `Qwen/Qwen3-8B`, `google/gemma-3-12b-it`, `Qwen/Qwen3-30B-A3B-Instruct-2507`) and lazy Hugging Face adapter, synthetic benchmark runner/replay/recovery, multi-worker replica and sharded consolidation, privacy-safe exports, pinned cloud-only GPU requirements and prepared [Kaggle 2x Tesla T4](notebooks/kaggle_model_benchmark.ipynb) and [Colab Tesla T4](notebooks/colab_model_benchmark.ipynb) notebooks are covered by mocked tests. Run `make model-check` for the local pinned-registry/protocol check (no downloads) and `make benchmark-pending` to regenerate the explicitly pending feasibility report at [results/benchmark/T04_feasibility_pending.md](results/benchmark/T04_feasibility_pending.md). **The four-model T04 GPU feasibility measurements remain pending; the actual supplied T04R targeted Qwen3-8B synthetic screen is integrated separately under [results/benchmark/qwen3-8b-targeted/](results/benchmark/qwen3-8b-targeted/comparison_report.md).** Gemma-3 is gated and requires an accepted license plus runtime `HF_TOKEN`; its T4 NF4+FP32-compute compatibility deviation requires approval before confirmatory use. See [T04 Model Integration and Benchmarking](docs/implementation/T04_Model_Integration_and_Benchmarking.md) for architecture, cloud-only commands, failure codes, privacy rules and limitations.
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
 
-T04R/T05–T07 single-model code is integrated and validated locally (253 non-integration tests passed, 8 deselected; includes 4 T05 single-model tests, 1 T06 distributed synthetic test and 30 new T07 helper/privacy/human-validation tests). Supplied actual targeted Qwen/Qwen3-8B synthetic feasibility results are integrated under [results/benchmark/qwen3-8b-targeted/](results/benchmark/qwen3-8b-targeted/comparison_report.md): the original prompt failed the short gate (0/3 eligible; `invalid_top_level_keys`, `missing_criteria` in all three conditions) while `explicit_json_v2` passed with schema/evidence/auxiliary/eligibility valid across `full`, `names` and `shuffled` on one Tesla T4 (batch 1 recommended: 1.2903 vs 1.0953 single-GPU usable requests/min for batch 2). The screen used synthetic data only, computed no quality metrics and did not measure two-replica execution. Existing local T01 audit/linkage artifacts and the corpus were located; the historical 102-ID preliminary development eligibility proposal and private development authorization/pilot packet exist only in Git-ignored storage; the pilot was subsequently reviewed, the final freeze completed, and T07 analyzed the sealed 300-essay Kaggle fallback. See [T04R/T05 Single-Model Runbook](docs/implementation/T04R_T05_T07_Single_Model.md) for commands and the T07 section.
+For the main analysis:
 
-The intended commands `make reproduce`, `make experiment` and `make demo` are **planned interfaces**, not implemented. T03 orchestration is testable through Python APIs with mocks; T04 cloud benchmark commands/notebooks must be run only in a disposable cloud GPU runtime, not locally. Data/plotting/test dependencies are installed in the local `.venv`; no model/GPU inference dependencies were installed, no model weights were downloaded, and no LLM inference was rerun in this repository—the sealed T07 Kaggle fallback was executed externally and only privacy-safe aggregates were analyzed and committed.
+```bash
+.venv/bin/python analyze.py
+```
 
-## Submission deadline
-Tuesday 22 December 2026, 23:59 Cairo. Submit repository link, technical report PDF (≤6 pages), slides PDF (≤10 slides), and an AI tools declaration. The interview includes 15 minutes presentation, 5 minutes live demo, 10 minutes questions.
+This verifies the sealed input file hashes and checks the recomputed aggregate against the original final analysis. If the consolidated predictions file is absent, it restores the exact original predictions in memory from the verified Kaggle worker bundle. Optional file-path and output arguments are available with `--help`. Output goes to `results/reproduced_analysis.json` by default, not the archived result.
 
-### Resource-constrained single-model execution (2026-12-21)
-See [execution runbook](docs/implementation/T04R_T05_T07_Single_Model.md) and dated protocol amendments. Actual supplied targeted Qwen3-8B synthetic results are integrated at [results/benchmark/qwen3-8b-targeted/](results/benchmark/qwen3-8b-targeted/comparison_report.md) (`explicit_json_v2`, NF4, batch 1, conditions full/names/shuffled, single T4; no quality metrics). T04R/T05 code is validated locally. Held-out preparation is also documented: simplified main-scoring eligibility retains privacy/quarantine/near-duplicate exclusions but not exact raw-rater text correspondence (strict linkage remains for human reliability); preliminary eligible pool is 2,518/2,571 test records with only aggregate counts public; development-only 300/500 simulation is recorded; the earlier candidate configuration [config/main_evaluation.candidate.json](config/main_evaluation.candidate.json) (n=300, workers 2) is preserved, and the approved distributed configuration [config/main_evaluation.distributed.json](config/main_evaluation.distributed.json) specifies 500 unique held-out essays, Kaggle GPU 0/1 = 150 each with 25 repeated each, Colab GPU = 200 different with no additional repetitions, 50 repeat essays total, 600 requests per GPU / 1,800 total, Qwen3-8B, `explicit_json_v2`, batch 1, workers 3, seed 42 and predesignated 300-essay Kaggle fallback for recorded operational failure. At central +0.05, simulated joint rejection was 0.70 for n=300 (below proposed 0.80) and 0.94 for n=500; candidate review is required. The final freeze is now completed: the development pilot passed and was verified/reviewed, the 2,518-ID `main_scoring` pool was locally reviewed, the stratified 500-essay packet was generated and verified (150/150/200 unique essays, 25/25/0 repeats, disjoint, 600 requests per worker / 1,800 total), and private Kaggle+Colab authorization plus dated final freeze are recorded. `T06_Frozen_Test_Packet.zip` contains exactly the scorer packet, authorization and freeze receipt; gold, manifests, IDs and source data remain local. No raw held-out inference outputs, test predictions or student data are included in the repository.
+For the complete original extended diagnostics, tables and figures (requires the existing Git history and private consolidated predictions):
 
-### T07 final statistical analysis on the sealed 300-essay Kaggle fallback (2026-12-22)
-Only Kaggle workers 0 and 1 completed; the operational fallback reason is recorded as `Colab GPU quota exhaustion and inability to start a second Kaggle GPU session.` The sealed worker bundle was verified/imported privately, the predesignated nested 300-essay Kaggle fallback was consolidated (300 unique essays, 1,200 scheduled requests, 1,192 score-eligible, 296/300 complete three-condition essays, 50 repeated essays), and the unchanged registered analysis plus extended aggregate diagnostics were run without re-executing inference. Full results are in [T07 Statistical Results Summary](results/experiment/T07_statistical_results_summary.md), [T07 Hypothesis Conclusions](results/experiment/T07_hypothesis_conclusions.md), [T07 Human Reliability](results/experiment/T07_human_reliability.md) and [T07 Error Analysis](results/experiment/T07_error_analysis.md), with implementation/reproduction details in [T07 Final Statistical Analysis](docs/implementation/T07_Final_Statistical_Analysis.md), verification in [T07 Verification Report](results/experiment/T07_verification_report.md), tables under `results/experiment/tables/` and figures under `results/experiment/figures/`. H1 (descriptor usefulness, full vs names) is supported under the registered rule (Δ macro QWK +0.0898, nominal 95% CI [0.0569, 0.1217], Holm p=0.00020) while H2 (semantic alignment, full vs shuffled) is not supported (Δ −0.0268, nominal CI [−0.0492, −0.0048], Holm p=0.99020; direction contradicted, no equivalence claim). All three conditions exceed the constant baseline on QWK but have higher MAE than baseline; repeated-run score vectors are identical across runs; human-linked reliability covers only n=9/300 with unstable macro-QWK bootstrap; qualitative manual evidence review is unavailable and not fabricated. Only privacy-safe aggregates are committed; raw predictions, gold, bundle contents, human-reference rows and scoring stores remain local Git-ignored artifacts.
+```bash
+bash reproduce_all.sh
+```
+
+This extracts the historical analysis code into a temporary directory and re-executes it with your local sealed inputs. No model inference is required. Outputs are written to `results/reproduced/`; original results remain unchanged. If the private predictions file is missing, retain or restore it from the original local pipeline before full replay.
+
+## Live demo (CUDA GPU)
+
+Use a private Kaggle/Colab T4 or other suitable CUDA runtime, Python 3.12. The laptop's small GPU is not sufficient for the frozen 8B configuration. Install the original inference versions (not the Python 3.14 CPU analysis environment):
+
+```bash
+python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install transformers==4.57.6 accelerate==1.12.0 bitsandbytes==0.48.2 sentencepiece==0.2.1 protobuf==6.32.1 huggingface-hub==0.36.0 safetensors==0.6.2 tokenizers==0.22.1
+```
+
+Obtain the official rubric DOCX from [ELLIPSE Corpus](https://github.com/scrosseye/ELLIPSE-Corpus). Do not add the corpus or descriptor JSON to Git.
+
+```bash
+python rubric.py ELLIPSE-Corpus/ELL_Rubrics.docx
+python scorer.py --rubric results/private/rubric/canonical_rubric.json \
+  --essay demo_essay.txt --writing-prompt "Should schools have gardens? Explain your view." \
+  --condition full
+```
+
+The CLI returns six scores, confidence estimates, justifications and quotes, with separate score/format/exact-evidence status. Use `--condition names` or `--condition shuffled` to demonstrate the controls. The synthetic example was written specifically for the demo and is not a held-out essay.
+
+**Demo status:** the simplified scorer's prompt and rubric payload match the original hashes and the parser has been checked using synthetic responses; a real GPU demo run in this cleaned version is still needed. The original model was already executed successfully on Kaggle. Quota availability is not guaranteed.
+
+## Original execution and reproducibility
+
+The actual experiment used a frozen 500-essay packet with a predesignated 300-essay Kaggle fallback and 200 assigned to Colab. Colab quota exhaustion prevented its arm from running. Both Kaggle replicas completed their schedules, including the repeat subset. The analysis uses only the prespecified fallback and retains all failures.
+
+- Original final freeze: `a7180197b88191e372ab2a9be494ff41985c7c30`.
+- Final original analysis implementation and reports: `f0837b8e40eabb06c1e04effe6e966ef068afd98`.
+- Original source for exact historical inference: the above freeze commit and `notebooks/T06_Distributed_Kaggle_Colab.ipynb` in history. Use `git show`, `git archive` or an isolated worktree, not a destructive checkout.
+
+For a separate reference rerun, use `python experiment.py --packet <private-packet> --worker 0 --gpu 0` (worker 1 on GPU 1; worker 2 only on an authorized GPU). This is a simplified runner, not the historically validated checkpoint/orchestration system; fresh inference may differ with environment or interruptions. It writes only under `results/private/reference_rerun/`. Do not mix fresh output with the sealed original observations.
+
+## Data and privacy
+
+ELLIPSE is publicly available, but individual student text, labels tied to IDs, raw ratings, quotes, manifests, authorization files, rubric descriptors and model responses remain local and ignored. Only aggregate results are shared. The original project's dataset licensing discrepancy was documented; this repository does not redistribute corpus files or rubric wording. See the historical registration and protocol for chronology.

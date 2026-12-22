@@ -1,22 +1,10 @@
-# AI tools declaration — living draft
+# AI tools declaration
 
-**Candidate:** Rawda Yassin Ali  
-**Challenge:** CIS-AI-MER-01  
-**Status:** draft to complete truthfully at submission.
+Candidate: Rawda Yassin Ali — CIS-AI-MER-01. Update/verify this declaration personally before submission.
 
-## Assistance used so far
-| Tool | Use | Candidate responsibility |
-|---|---|---|
-| OpenAI ChatGPT | Literature-review assistance and organization of supplied papers; discussion of research question, hypotheses, experimental design, model/resource planning, statistical methods, interpretation and documentation; preparation of initial documentation package and descriptive corpus checks using Python tools. | Review source citations and every technical/methodological claim, validate dataset audit, understand and own decisions, verify code and results later. |
-| Python/pandas, Git and document text extraction tools used by ChatGPT | Descriptive CSV and rubric/source audit, documentation generation, versioning and packaging. These are non-LLM utilities. | Verify actual outputs and preserve original source material. |
+- **ChatGPT (OpenAI):** assisted with literature-review organization, research formulation, preregistration, experimental design, planning, code generation and troubleshooting, rubric and statistical analysis implementation, error interpretation, preparation of notebooks and documentation, and post-experiment simplification of the repository. Python and Git were used as supporting utilities.
+- **Local AI coding assistant:** implemented/integrated repository changes, wrote and ran local tests, checked data and artifact integrity, prepared GPU execution, consolidated model results and produced statistical diagnostics. Candidate should add the actual assistant name/model used, if known, and verify this scope.
+- **Qwen/Qwen3-8B**, revision `b968826d9c46dd6066d109eabc6255188de91218`: evaluated model, not a writing assistant; executed synthetic feasibility, 20-essay development pilot and 300-essay held-out fallback on Kaggle with NF4 quantization. Exact model settings are in the protocol and config.
+- No paid APIs were needed for the completed experiment. No claim is made that the post-experiment simplified scorer was separately run on a GPU.
 
-## To complete when used (not yet claimed as executed)
-- Scoring models: exact names, versions, providers/backend, purpose and inference settings of each actual model.
-- AI coding assistant(s): which code/tests they helped generate or debug; candidate validation.
-- Any AI help with statistical code, figures, report/slides, demo, editing/translation; document actual scope.
-- Reused code/methods/tools: link/cite and note modifications. Record relevant access dates/versions.
-
-Candidate must be able to explain every line and take responsibility for the research and conclusions. Do not represent AI-generated results or examples as empirical observations. No model experiments were conducted in this documentation task. Update this disclosure before sending the final submission email; do not list optional tools as actually used unless they were used.
-
-### 2026-12-21 resource-constrained implementation
-ChatGPT assisted in generating and reviewing the single-model experiment implementation, targeted synthetic benchmark notebook, statistical-analysis code, mock tests, documentation and run instructions. The assistant did not perform actual Qwen3-8B GPU inference or inspect student essays for this implementation. Candidate must verify actual execution, review research decisions and report AI assistance transparently.
+The candidate must review, understand and be able to explain the code, methodology, results and limitations; AI assistance is disclosed rather than presented as solely unaided work. No model outputs or manual evidence-review results were invented.

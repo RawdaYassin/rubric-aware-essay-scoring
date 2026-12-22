@@ -1,5 +1,5 @@
-# Minimal runtime dependencies for dataset processing, auditing and EDA.
-# Exact full environment pins (including transitive dependencies) are in requirements.lock.
+# CPU analysis (original local analysis environment: Python 3.14.4).
 numpy==2.5.5
+# Used only by the historical extended-analysis replay:
 pandas==3.1.2
 matplotlib==3.11.2
