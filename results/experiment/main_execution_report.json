@@ -1,0 +1,55 @@
+{
+  "batch_size": 1,
+  "by_condition_run1": {
+    "full": {
+      "all_evidence_exact": 154,
+      "eligible": 300,
+      "scheduled": 300,
+      "schema_compliant": 295
+    },
+    "names": {
+      "all_evidence_exact": 110,
+      "eligible": 296,
+      "scheduled": 300,
+      "schema_compliant": 291
+    },
+    "shuffled": {
+      "all_evidence_exact": 144,
+      "eligible": 300,
+      "scheduled": 300,
+      "schema_compliant": 296
+    }
+  },
+  "complete_three_arm_count": 296,
+  "complete_three_arm_coverage": 0.9866666666666667,
+  "completed_workers": [
+    0,
+    1
+  ],
+  "configuration_sha256": "ac912075f187071799cab35ebf8856ee6ec2b3b0217d1dc2ec3cb390a96f8a59",
+  "eligible_requests": 1192,
+  "execution_complete": true,
+  "execution_scope": "kaggle_fallback_300",
+  "manifest_sha256": "d3fe7d22248db61c1feed46ba191147dbd3b7c334e474c845b5da0faa5f1e010",
+  "model_key": "qwen3-8b",
+  "operational_fallback_reason": "Colab GPU quota exhaustion and inability to start a second Kaggle GPU session.",
+  "packet_sha256": "18cdaf15c8b01592318a200791e77b65f46303af481d706620bf893f6dce510a",
+  "pilot_score_gate_passed": false,
+  "planned_sample_n": 500,
+  "prompt_variant": "explicit_json_v2",
+  "quality_metrics_computed": false,
+  "regenerations": 8,
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "sample_n": 300,
+  "scheduled_requests": 1200,
+  "scope": "test",
+  "screen_sha256": "380ab378ac566158b24d1ec38665a31511291a2d2d0736e9ad32e7f2836d431c",
+  "timing_note": "Max recorded worker duration; excludes setup/load; lower-bound if interrupted/resumed, not an exact wall clock.",
+  "transport_retries": 0,
+  "usable_requests_per_minute_estimate": 2.056242769210564,
+  "worker_recorded_seconds_lower_bound": [
+    34781.88522820099,
+    34266.99157801404
+  ],
+  "workers": 2
+}
