@@ -27,11 +27,20 @@ Only privacy-safe aggregates and figures are committed here:
   development-only precision simulation outputs, development pilot report and
   packet provenance (`development_pilot_report.json`,
   `development_packet_provenance.json`), and final frozen test packet provenance
-  (`test_packet_provenance.json`). Essay IDs, candidate lists, packets, gold
-  labels, manifests, authorization and freeze receipt remain Git-ignored under
-  `results/private/`. The frozen transfer archive `T06_Frozen_Test_Packet.zip`
-  is private/local and contains exactly `scorer_packet.json`,
-  `experiment_authorization.json` and `final_freeze_receipt.json`.
+  (`test_packet_provenance.json`), plus T07 final statistical analysis of the
+  sealed 300-essay Kaggle operational fallback (`main_execution_report.json`,
+  `final_analysis.json`, `final_error_analysis.json`,
+  `T07_statistical_results_summary.md`, `T07_error_analysis.md`, 11 Markdown
+  tables in `tables/` and 7 figures in `figures/`). T07 public outputs contain
+  only aggregate counts/estimates, confusion matrices, development-derived
+  prompt-topic names, hashes and model identifiers; qualitative manual evidence
+  review is explicitly unavailable and human-linked reliability uses only n=9
+  verified rows with documented instability. Essay IDs, candidate lists, worker
+  bundles, packets, predictions, gold labels, manifests, human-reference rows,
+  authorization and freeze receipt remain Git-ignored under `results/private/`.
+  The frozen transfer archive `T06_Frozen_Test_Packet.zip` is private/local and
+  contains exactly `scorer_packet.json`, `experiment_authorization.json` and
+  `final_freeze_receipt.json`.
 - `results/private/` — Git-ignored restricted local/cloud-runtime outputs:
   per-record audit ledgers/quarantine flags, descriptor-bearing canonical
   rubric/condition JSON, T03 result stores and T04 private benchmark state,
@@ -44,4 +53,7 @@ T01/T02 results contain no model predictions or held-out outcomes. The T04
 four-model cloud GPU benchmark remains pending; the supplied T04R targeted
 Qwen3-8B synthetic screen is integrated under
 `results/benchmark/qwen3-8b-targeted/` with no student essays or quality metrics
-(QWK/MAE/accuracy) computed.
+(QWK/MAE/accuracy) computed. T07 final results under `results/experiment/` are
+aggregates from the sealed held-out 300-essay Kaggle fallback executed
+externally; no essay text, IDs, gold labels, raw responses or private files are
+included, and no inference was rerun in this repository.
